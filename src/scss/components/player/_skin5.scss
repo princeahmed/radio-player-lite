@@ -1,0 +1,87 @@
+.radio-player.skin5.shortcode {
+  flex-flow: row;
+  align-items: center;
+  padding: 0;
+  flex-wrap: wrap;
+
+  .radio-player-thumbnail {
+    margin: 0;
+    height: 100%;
+    border-radius: var(--radio-player-border-radius);
+    aspect-ratio: 1;
+    max-width: 35%;
+  }
+
+  .details-wrap {
+    flex: 1;
+    display: flex;
+    flex-flow: column;
+    align-items: flex-start;
+    padding: 9px 10px;
+    justify-content: space-between;
+    width: 65%;
+  }
+
+  .radio-player-details {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+
+    .radio-player-title {
+      flex: none;
+      overflow: hidden;
+    }
+
+    .radio-player-status {
+      margin: 0 0 0 10px;
+    }
+
+    .radio-player-song-title {
+      width: 100%;
+      margin: 0 10px 0 0;
+      text-align: left;
+
+      span {
+        margin-top: 7px;
+        margin-bottom: 0;
+      }
+    }
+
+    .title-wrap {
+      display: flex;
+      max-width: 100%;
+
+      .radio-player-title {
+        flex: 1;
+      }
+
+      .radio-player-status {
+        padding-right: 5px;
+      }
+
+    }
+
+  }
+
+  .radio-player-controls {
+    margin-top: 10px;
+    padding-top: 5px;
+    column-gap: 15px;
+    justify-content: space-around;
+
+    &:has(.radio-prev, .radio-next, .playlist-icon, .history-icon, .radio-player-volume, .popup-icon) {
+      column-gap: 8px;
+    }
+
+  }
+
+  .radio-player-playlist {
+    margin-top: 0;
+
+    .playlist-item {
+      margin: 3px 10px;
+    }
+
+  }
+
+}

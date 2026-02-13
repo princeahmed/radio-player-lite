@@ -1,0 +1,2982 @@
+# Copyright (C) 2026 SoftLab
+# This file is distributed under the GPL v2 or later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Radio Player 2.0.92\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/radio-player\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-02-13T15:50:03+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.11.0\n"
+"X-Domain: radio-player\n"
+
+#. Plugin Name of the plugin
+#: plugin.php
+#: elementor/class-elementor-player-widget.php:15
+#: elementor/class-elementor-player-widget.php:34
+#: includes/class-admin.php:210
+#: includes/class-admin.php:211
+#: includes/views/getting-started/index.php:61
+#: assets/js/admin.js:38
+msgid "Radio Player"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: plugin.php
+msgid "https://softlabbd.com/radio-player"
+msgstr ""
+
+#. Description of the plugin
+#: plugin.php
+msgid "Adds live audio streaming to WordPress, supporting Shoutcast, Icecast, and more for easy broadcasting."
+msgstr ""
+
+#. Author of the plugin
+#: plugin.php
+msgid "SoftLab"
+msgstr ""
+
+#. Author URI of the plugin
+#: plugin.php
+msgid "https://softlabbd.com/"
+msgstr ""
+
+#: elementor/class-elementor-player-widget.php:44
+msgid "No Player Found"
+msgstr ""
+
+#: elementor/class-elementor-player-widget.php:49
+#: elementor/class-elementor-player-widget.php:53
+#: includes/views/getting-started/basic-usage.php:194
+#: assets/js/admin.js:38
+msgid "Select Player"
+msgstr ""
+
+#: elementor/class-elementor-player-widget.php:60
+msgid "Alignment"
+msgstr ""
+
+#: elementor/class-elementor-player-widget.php:64
+msgid "Left"
+msgstr ""
+
+#: elementor/class-elementor-player-widget.php:68
+msgid "Center"
+msgstr ""
+
+#: elementor/class-elementor-player-widget.php:72
+msgid "Right"
+msgstr ""
+
+#: elementor/class-elementor-player-widget.php:91
+msgid "Please select a player."
+msgstr ""
+
+#: includes/class-admin.php:220
+#: assets/js/admin.js:38
+msgid "All Players"
+msgstr ""
+
+#: includes/class-admin.php:223
+msgid "Getting Started - Radio Player"
+msgstr ""
+
+#: includes/class-admin.php:223
+msgid "Getting Started"
+msgstr ""
+
+#: includes/class-admin.php:229
+msgid "Settings - Radio Player"
+msgstr ""
+
+#: includes/class-admin.php:229
+#: assets/js/admin.js:38
+msgid "Settings"
+msgstr ""
+
+#: includes/class-admin.php:237
+msgid "Statistics - Radio Player"
+msgstr ""
+
+#: includes/class-admin.php:237
+msgid "Statistics"
+msgstr ""
+
+#: includes/class-ajax.php:34
+#: includes/class-ajax.php:64
+#: includes/class-ajax.php:119
+#: includes/class-ajax.php:129
+msgid "Permission denied."
+msgstr ""
+
+#: includes/class-ajax.php:100
+msgid "No URL provided!"
+msgstr ""
+
+#. translators: Site URL
+#: includes/class-ajax.php:140
+msgid "Feedback: %s"
+msgstr ""
+
+#. translators: Site URL
+#: includes/class-ajax.php:143
+msgid "Website URL: %s"
+msgstr ""
+
+#. translators: Plugin Name
+#: includes/class-ajax.php:147
+msgid "Feedback for %s"
+msgstr ""
+
+#: includes/class-ajax.php:166
+msgid "You do not have permission to import data"
+msgstr ""
+
+#: includes/class-ajax.php:217
+msgid "You do not have permission to export data"
+msgstr ""
+
+#: includes/class-ajax.php:242
+msgid "You do not have permission to get players"
+msgstr ""
+
+#: includes/class-ajax.php:280
+msgid "You do not have permission to update this player"
+msgstr ""
+
+#: includes/class-ajax.php:326
+msgid "You do not have permission to delete this player"
+msgstr ""
+
+#: includes/class-ajax.php:345
+msgid "You do not have permission to update settings"
+msgstr ""
+
+#: includes/class-email-report__premium_only.php:46
+msgid "Once Monthly"
+msgstr ""
+
+#. translators: %s is the number of days (e.g. "1 day", "5 days").
+#: includes/class-email-report__premium_only.php:102
+msgid " %s day"
+msgid_plural " %s days"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-email-report__premium_only.php:103
+msgid "Radio player statistics of last "
+msgstr ""
+
+#: includes/class-hooks.php:61
+msgid "Invalid player ID."
+msgstr ""
+
+#: includes/class-statistics__premium_only.php:107
+#: includes/class-statistics__premium_only.php:129
+msgid "Unauthorized action."
+msgstr ""
+
+#: includes/class-statistics__premium_only.php:117
+msgid "Statistics cleared successfully."
+msgstr ""
+
+#: includes/class-statistics__premium_only.php:137
+#: includes/class-statistics__premium_only.php:247
+msgid "Invalid date range."
+msgstr ""
+
+#: includes/class-statistics__premium_only.php:166
+msgid "Invalid export type."
+msgstr ""
+
+#: includes/class-statistics__premium_only.php:527
+msgid "Anonymous"
+msgstr ""
+
+#: includes/class-statistics__premium_only.php:657
+msgid "Missing required fields."
+msgstr ""
+
+#: includes/class-statistics__premium_only.php:700
+msgid "Log saved"
+msgstr ""
+
+#: includes/class-statistics__premium_only.php:719
+msgid "Radio Player Stats"
+msgstr ""
+
+#. translators: %s is the number of days (e.g. "1 Day", "5 Days").
+#: includes/views/email-report.php:24
+msgid "%s Day"
+msgid_plural "%s Days"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/views/email-report.php:26
+msgid "Radio Player Statistics — Last"
+msgstr ""
+
+#: includes/views/email-report.php:80
+msgid "Most Played Players"
+msgstr ""
+
+#: includes/views/email-report.php:85
+#: includes/views/email-report.php:126
+#: includes/views/getting-started/ads-player-addon.php:226
+#: assets/js/admin.js:38
+msgid "Player"
+msgstr ""
+
+#: includes/views/email-report.php:86
+#: includes/views/email-report.php:127
+#: includes/views/email-report.php:169
+#: includes/views/email-report.php:199
+msgid "Unique Listeners"
+msgstr ""
+
+#: includes/views/email-report.php:87
+#: includes/views/email-report.php:128
+#: assets/js/admin.js:38
+msgid "Play Count"
+msgstr ""
+
+#: includes/views/email-report.php:88
+#: includes/views/email-report.php:129
+#: assets/js/admin.js:38
+msgid "Play Duration"
+msgstr ""
+
+#: includes/views/email-report.php:110
+#: includes/views/email-report.php:152
+msgid "0s"
+msgstr ""
+
+#: includes/views/email-report.php:120
+msgid "Most Played Stations"
+msgstr ""
+
+#: includes/views/email-report.php:125
+#: assets/js/admin.js:38
+msgid "Station"
+msgstr ""
+
+#: includes/views/email-report.php:162
+msgid "Play Count by Date"
+msgstr ""
+
+#: includes/views/email-report.php:167
+#: includes/views/email-report.php:197
+#: assets/js/admin.js:38
+msgid "Date"
+msgstr ""
+
+#: includes/views/email-report.php:168
+#: assets/js/admin.js:38
+msgid "Total Plays"
+msgstr ""
+
+#: includes/views/email-report.php:192
+msgid "Play Duration by Date"
+msgstr ""
+
+#: includes/views/email-report.php:198
+#: assets/js/admin.js:38
+msgid "Total Duration"
+msgstr ""
+
+#: includes/views/email-report.php:219
+msgid "This email was generated by Radio Player on"
+msgstr ""
+
+#: includes/views/getting-started/add-ons.php:9
+msgid "Radio Player Proxy"
+msgstr ""
+
+#: includes/views/getting-started/add-ons.php:10
+msgid "Enable seamless playback of HTTP (non-SSL) radio streams on HTTPS websites. The Proxy Add-on also resolves metadata issues including now-playing titles, artist details, and artwork ideal for servers that struggle to fetch stream data."
+msgstr ""
+
+#: includes/views/getting-started/add-ons.php:18
+msgid "Radio Player Ads"
+msgstr ""
+
+#: includes/views/getting-started/add-ons.php:19
+msgid "Boost your radio streaming strategy with the Ads Add-on. Easily integrate targeted ads, manage campaigns, and track performance with in-depth analytics—designed to increase audience engagement and revenue effortlessly."
+msgstr ""
+
+#: includes/views/getting-started/add-ons.php:35
+msgid "Radio Player Enhancements"
+msgstr ""
+
+#: includes/views/getting-started/add-ons.php:36
+msgid "Enhance your Radio Player with powerful add-ons crafted to expand features, improve performance, and elevate the overall listening experience."
+msgstr ""
+
+#: includes/views/getting-started/add-ons.php:48
+msgid "Installed"
+msgstr ""
+
+#: includes/views/getting-started/add-ons.php:82
+#: includes/views/getting-started/help.php:125
+#: includes/views/getting-started/help.php:128
+#: includes/views/getting-started/help.php:134
+#: includes/views/getting-started/index.php:72
+msgid "Documentation"
+msgstr ""
+
+#: includes/views/getting-started/add-ons.php:94
+msgid "Learn More"
+msgstr ""
+
+#. translators: Button text to purchase/download the add-on
+#: includes/views/getting-started/add-ons.php:101
+#: includes/views/notice/radio-player-proxy-addon.php:48
+msgid "Get Now"
+msgstr ""
+
+#: includes/views/getting-started/ads-player-addon.php:15
+msgid "Radio Ads Player Addon - Quick Overview"
+msgstr ""
+
+#: includes/views/getting-started/ads-player-addon.php:22
+#: includes/views/getting-started/basic-usage.php:79
+#: includes/views/getting-started/basic-usage.php:122
+#: includes/views/getting-started/basic-usage.php:153
+msgid "Display Player"
+msgstr ""
+
+#: includes/views/getting-started/ads-player-addon.php:24
+#: includes/views/getting-started/ads-player-addon.php:228
+#: includes/views/getting-started/basic-usage.php:25
+#: includes/views/getting-started/basic-usage.php:81
+#: includes/views/getting-started/basic-usage.php:124
+#: includes/views/getting-started/basic-usage.php:155
+#: includes/views/getting-started/introduction.php:125
+#: includes/views/getting-started/proxy-player-addon.php:25
+msgid "Play Icon"
+msgstr ""
+
+#: includes/views/getting-started/ads-player-addon.php:30
+msgid ""
+"The Radio Player Ads Addon offers you the ability to monetize your radio player by allowing you to play\n"
+"                audio advertisements and other promotional content while your users listen to the radio."
+msgstr ""
+
+#: includes/views/getting-started/ads-player-addon.php:36
+msgid ""
+"You can now easily manage and create your own audio campaigns, target your desired audience, and\n"
+"                increase your revenue stream."
+msgstr ""
+
+#: includes/views/getting-started/ads-player-addon.php:43
+msgid ""
+"With its user-friendly interface and easy integration with the existing\n"
+"                Radio Player plugin, you can quickly and effortlessly create a professional audio campaign.\n"
+"                Radio Player Ads is an excellent tool that can help you take your radio website to the next level and\n"
+"                improve your overall user experience."
+msgstr ""
+
+#: includes/views/getting-started/ads-player-addon.php:57
+msgid "How to Play Custom Audio Ads and Promos Using Radio Player Ads Addon"
+msgstr ""
+
+#: includes/views/getting-started/ads-player-addon.php:62
+msgid "To play custom audio ads and promos, follow these steps:"
+msgstr ""
+
+#: includes/views/getting-started/ads-player-addon.php:72
+msgid "Create Audio Ads"
+msgstr ""
+
+#: includes/views/getting-started/ads-player-addon.php:78
+msgid "To create audio ads, follow these steps:"
+msgstr ""
+
+#: includes/views/getting-started/ads-player-addon.php:169
+msgid "Adjust Ad Settings"
+msgstr ""
+
+#: includes/views/getting-started/ads-player-addon.php:174
+msgid "To adjust ad settings, follow these steps:"
+msgstr ""
+
+#: includes/views/getting-started/ads-player-addon.php:212
+msgid "When anyone plays the radio, the ads will keep displaying depending on the settings you have customized so far."
+msgstr ""
+
+#: includes/views/getting-started/ads-player-addon.php:220
+msgid "Video Tutorial"
+msgstr ""
+
+#: includes/views/getting-started/basic-usage.php:16
+#: includes/views/getting-started/basic-usage.php:18
+#: assets/js/admin.js:38
+msgid "Add New Player"
+msgstr ""
+
+#: includes/views/getting-started/basic-usage.php:23
+#: includes/views/getting-started/introduction.php:117
+#: includes/views/getting-started/introduction.php:122
+#: includes/views/getting-started/introduction.php:130
+msgid "Radio Player Quick Overview"
+msgstr ""
+
+#: includes/views/getting-started/basic-usage.php:34
+msgid ""
+"From the Stations tab, you need to add the stations that you want to play in the player.\n"
+"                You have to insert the name, stream URL, and logo image for the station.\n"
+"                You can add multiple stations in the same."
+msgstr ""
+
+#: includes/views/getting-started/basic-usage.php:41
+msgid ""
+"Form the Player Skins tab, you can select the player skin from the available 10+ skins with different\n"
+"                layouts and styles."
+msgstr ""
+
+#: includes/views/getting-started/basic-usage.php:47
+msgid ""
+"From the Controls tab, you can show or hide the player controls like popup icon, playlist icon, volume\n"
+"                icon, live/ offline player status, etc."
+msgstr ""
+
+#: includes/views/getting-started/basic-usage.php:53
+msgid ""
+"From the appearance tab, you can customize the player appearance like player background color, player\n"
+"                text color, player width, border radius, box shadow, etc."
+msgstr ""
+
+#: includes/views/getting-started/basic-usage.php:59
+msgid "While you are editing the player, you can see the player preview in realtime in the preview section."
+msgstr ""
+
+#: includes/views/getting-started/basic-usage.php:64
+msgid "Once you are done with the player settings, you can save the player and use it anywhere on your website."
+msgstr ""
+
+#: includes/views/getting-started/basic-usage.php:74
+#: includes/views/getting-started/basic-usage.php:75
+msgid "Display Radio Player"
+msgstr ""
+
+#: includes/views/getting-started/basic-usage.php:86
+msgid "After adding a new player, you can display the player in your website in various ways."
+msgstr ""
+
+#: includes/views/getting-started/basic-usage.php:94
+msgid ""
+"You can also display the Radio Player in any page or post by using the Radio Player Gutenberg block and\n"
+"                Elementor widget."
+msgstr ""
+
+#: includes/views/getting-started/basic-usage.php:99
+msgid ""
+"For displaying the Radio Player using the Gutenberg block, you need to search and insert the Radio\n"
+"                Player block in the page or post.\n"
+"                In the Radio Player block, you have to select the player from the player list dropdown."
+msgstr ""
+
+#: includes/views/getting-started/basic-usage.php:105
+msgid ""
+"For displaying the Radio Player using the Elementor widget, you need to search and insert the Radio\n"
+"                Player widget in the page or post.\n"
+"                In the Radio Player widget, you have to select the player from the player list dropdown."
+msgstr ""
+
+#: includes/views/getting-started/basic-usage.php:117
+#: includes/views/getting-started/basic-usage.php:118
+msgid "Display Sticky Player"
+msgstr ""
+
+#: includes/views/getting-started/basic-usage.php:129
+msgid ""
+"This plugin provides a sticky player feature with multiple styles (Fullwidth, Mini-Fullwidth and\n"
+"                Floating) that will be displayed at the bottom or top of the website in\n"
+"                the all pages."
+msgstr ""
+
+#: includes/views/getting-started/basic-usage.php:137
+msgid ""
+"You can also display the sticky player only on specific pages. From the Exclude Pages settings, you\n"
+"                can select the pages where you don't want to display the sticky player."
+msgstr ""
+
+#: includes/views/getting-started/basic-usage.php:148
+#: includes/views/getting-started/basic-usage.php:149
+msgid "Display Player at Specific Times"
+msgstr ""
+
+#: includes/views/getting-started/basic-usage.php:160
+msgid "If your station isn't live 24/7 or broadcasts only at set times, scheduling your player to display during these periods can greatly benefit both you and your listeners."
+msgstr ""
+
+#: includes/views/getting-started/basic-usage.php:164
+msgid "Radio Player offers you a variety of scheduling options to match your player's unique requirements."
+msgstr ""
+
+#: includes/views/getting-started/basic-usage.php:166
+msgid "Here's a quick rundown of the modes available:"
+msgstr ""
+
+#: includes/views/getting-started/basic-usage.php:171
+#: assets/js/admin.js:38
+msgid "Always"
+msgstr ""
+
+#: includes/views/getting-started/basic-usage.php:172
+msgid "The player will always be displayed."
+msgstr ""
+
+#: includes/views/getting-started/basic-usage.php:175
+#: assets/js/admin.js:38
+msgid "Daily"
+msgstr ""
+
+#: includes/views/getting-started/basic-usage.php:176
+msgid "Use the \"Daily\" mode to set specific times of a day to show/ hide the player."
+msgstr ""
+
+#: includes/views/getting-started/basic-usage.php:179
+#: assets/js/admin.js:38
+msgid "Weekly"
+msgstr ""
+
+#: includes/views/getting-started/basic-usage.php:180
+msgid "Use the \"Weekly\" mode to set specific days and times of the days to show/ hide the player."
+msgstr ""
+
+#: includes/views/getting-started/basic-usage.php:183
+#: assets/js/admin.js:38
+msgid "Monthly"
+msgstr ""
+
+#: includes/views/getting-started/basic-usage.php:184
+msgid "Use the \"Monthly\" mode to set specific dates and times of the dates to show/ hide the player."
+msgstr ""
+
+#: includes/views/getting-started/basic-usage.php:189
+msgid "To set the schedule for any player, follow the steps below:"
+msgstr ""
+
+#: includes/views/getting-started/basic-usage.php:195
+msgid "Next, select the player for which you want to set the schedule."
+msgstr ""
+
+#: includes/views/getting-started/basic-usage.php:198
+msgid "Set Schedule"
+msgstr ""
+
+#: includes/views/getting-started/basic-usage.php:199
+msgid "Now, click on the \"Schedules\" tab and set your preferred schedule type from daily, weekly, monthly or always. from the \"Schedule Type\" dropdown."
+msgstr ""
+
+#: includes/views/getting-started/basic-usage.php:202
+msgid "Set Times, Days or Dates"
+msgstr ""
+
+#: includes/views/getting-started/basic-usage.php:203
+msgid "After selecting the schedule type, set the times, days or dates for which you want to display the player."
+msgstr ""
+
+#: includes/views/getting-started/basic-usage.php:206
+#: assets/js/admin.js:38
+msgid "Save Changes"
+msgstr ""
+
+#: includes/views/getting-started/basic-usage.php:207
+msgid "Finally, click on the \"Save Changes\" button to save the schedule."
+msgstr ""
+
+#: includes/views/getting-started/get-pro.php:8
+#: includes/views/getting-started/introduction.php:14
+msgid "Shortcode Player"
+msgstr ""
+
+#: includes/views/getting-started/get-pro.php:13
+msgid "MP3 + AAC + M3U8 Compatibility"
+msgstr ""
+
+#: includes/views/getting-started/get-pro.php:18
+msgid "Current Song Title"
+msgstr ""
+
+#: includes/views/getting-started/get-pro.php:23
+#: includes/views/getting-started/introduction.php:36
+msgid "Add Multiple Players"
+msgstr ""
+
+#: includes/views/getting-started/get-pro.php:28
+#: includes/views/getting-started/introduction.php:26
+msgid "Player Duplicator"
+msgstr ""
+
+#: includes/views/getting-started/get-pro.php:33
+msgid "Live Player Editing Preview"
+msgstr ""
+
+#: includes/views/getting-started/get-pro.php:38
+msgid "Multiple Player Instance"
+msgstr ""
+
+#: includes/views/getting-started/get-pro.php:43
+#: includes/views/getting-started/introduction.php:31
+msgid "Mobile Media Notification"
+msgstr ""
+
+#: includes/views/getting-started/get-pro.php:48
+msgid "Gutenberg Editor Block"
+msgstr ""
+
+#: includes/views/getting-started/get-pro.php:53
+msgid "Elementor Page Builder Widget"
+msgstr ""
+
+#: includes/views/getting-started/get-pro.php:58
+#: includes/views/getting-started/introduction.php:46
+#: assets/js/admin.js:38
+msgid "Custom CSS"
+msgstr ""
+
+#: includes/views/getting-started/get-pro.php:63
+msgid "Full-width Sticky Player"
+msgstr ""
+
+#: includes/views/getting-started/get-pro.php:68
+msgid "Sticky Player on Specific Pages"
+msgstr ""
+
+#: includes/views/getting-started/get-pro.php:73
+msgid "Multiple Stations in a Player"
+msgstr ""
+
+#: includes/views/getting-started/get-pro.php:78
+#: includes/views/getting-started/introduction.php:199
+msgid "Multiple Player Skins"
+msgstr ""
+
+#: includes/views/getting-started/get-pro.php:83
+#: assets/js/admin.js:38
+msgid "Stations Playlist"
+msgstr ""
+
+#: includes/views/getting-started/get-pro.php:88
+msgid "Recent Play History"
+msgstr ""
+
+#: includes/views/getting-started/get-pro.php:93
+msgid "Artist + Artwork Display"
+msgstr ""
+
+#: includes/views/getting-started/get-pro.php:98
+#: includes/views/getting-started/introduction.php:55
+msgid "Play Statistics"
+msgstr ""
+
+#: includes/views/getting-started/get-pro.php:103
+#: includes/views/getting-started/introduction.php:238
+msgid "Popup Player"
+msgstr ""
+
+#: includes/views/getting-started/get-pro.php:108
+msgid "Player Embed"
+msgstr ""
+
+#: includes/views/getting-started/get-pro.php:113
+msgid "Size Customizations"
+msgstr ""
+
+#: includes/views/getting-started/get-pro.php:118
+#: includes/views/getting-started/introduction.php:51
+msgid "Color Customizations"
+msgstr ""
+
+#: includes/views/getting-started/get-pro.php:125
+msgid "“Best Radio Player Available"
+msgstr ""
+
+#: includes/views/getting-started/get-pro.php:126
+msgid "We spent several days reviewing the available Wordpress radio players for streaming and this was by far the best one available that could work on every Wordpress theme. Highly recommended!”"
+msgstr ""
+
+#: includes/views/getting-started/get-pro.php:127
+msgid "Collabo"
+msgstr ""
+
+#: includes/views/getting-started/get-pro.php:131
+msgid "#1 Radio Player Plugin"
+msgstr ""
+
+#: includes/views/getting-started/get-pro.php:132
+msgid "This plugin works as advertised! Most importantly the support team was very responsive to my emails and helped me figure out why my stream URL didn’t worked and provided a solution."
+msgstr ""
+
+#: includes/views/getting-started/get-pro.php:133
+msgid "Tom Pennington"
+msgstr ""
+
+#: includes/views/getting-started/get-pro.php:137
+msgid "PERFECT!"
+msgstr ""
+
+#: includes/views/getting-started/get-pro.php:138
+msgid "Perfect! The pro version helped me to get rid of some https problems and now everyone can hear my broadcasts!"
+msgstr ""
+
+#: includes/views/getting-started/get-pro.php:139
+msgid "Per Kindwall"
+msgstr ""
+
+#: includes/views/getting-started/get-pro.php:143
+msgid "PERFECTO, FUNCIONA MUY BIEN!"
+msgstr ""
+
+#: includes/views/getting-started/get-pro.php:144
+msgid "Merece la pena la versión pro, funciona de maravilla!"
+msgstr ""
+
+#: includes/views/getting-started/get-pro.php:145
+msgid "CentroWebs S.C."
+msgstr ""
+
+#: includes/views/getting-started/get-pro.php:156
+msgid "Simple Pricing, Unbeatable Value"
+msgstr ""
+
+#: includes/views/getting-started/get-pro.php:159
+msgid "Join 10000+ User's Happy Community"
+msgstr ""
+
+#: includes/views/getting-started/get-pro.php:536
+msgid "7-day money back guarantee"
+msgstr ""
+
+#: includes/views/getting-started/get-pro.php:538
+msgid "We guarantee our help & support service. However, if you have any bug/issues with our plugin and we are unable to resolve the issue, we’ll happily refund the full amount of your money within 7 days of your purchase. Read More"
+msgstr ""
+
+#: includes/views/getting-started/get-pro.php:549
+msgid "Unlock the full power of the Radio Player"
+msgstr ""
+
+#: includes/views/getting-started/get-pro.php:554
+msgid "Upgrade to the Pro version to get more powerful features and premium support."
+msgstr ""
+
+#: includes/views/getting-started/get-pro.php:563
+#: includes/views/getting-started/get-pro.php:583
+msgid "Free"
+msgstr ""
+
+#: includes/views/getting-started/get-pro.php:568
+#: includes/views/getting-started/get-pro.php:588
+msgid "Pro"
+msgstr ""
+
+#: includes/views/getting-started/get-pro.php:578
+msgid "Feature List"
+msgstr ""
+
+#: includes/views/getting-started/get-pro.php:616
+msgid "What People Think About Our Products"
+msgstr ""
+
+#: includes/views/getting-started/get-pro.php:621
+msgid "We Ensuring high-quality products is one way to  help you get consumers to appreciate"
+msgstr ""
+
+#: includes/views/getting-started/get-pro.php:655
+msgid "Don't waste time, get the PRO version now!"
+msgstr ""
+
+#: includes/views/getting-started/get-pro.php:660
+msgid "Upgrade to the PRO version of the plugin and unlock all the amazing Google Drive Integration features for your website."
+msgstr ""
+
+#: includes/views/getting-started/get-pro.php:668
+#: includes/views/getting-started/index.php:81
+msgid "Upgrade Now"
+msgstr ""
+
+#: includes/views/getting-started/get-pro.php:677
+msgid "Want to try live demo, before purchase?"
+msgstr ""
+
+#: includes/views/getting-started/get-pro.php:682
+msgid "You can try our instant ready-made demo. The demo allows you to experiment with all the functionality of the plugins on both Front-End and Back-End."
+msgstr ""
+
+#: includes/views/getting-started/get-pro.php:691
+msgid "Try Live Demo"
+msgstr ""
+
+#. translators: FAQ question about whether HTTP streams can play on HTTPS sites
+#: includes/views/getting-started/help.php:10
+msgid "Can I play HTTP stream on my HTTPS website?"
+msgstr ""
+
+#. translators: FAQ answer explaining HTTP/HTTPS stream compatibility
+#: includes/views/getting-started/help.php:12
+msgid "Browsers no longer accept mixed requests. That means you can't play an HTTP stream on an HTTPS website. However, this plugin uses a proxy system to play most HTTP streams on your HTTPS website."
+msgstr ""
+
+#. translators: FAQ question about song title display not working
+#: includes/views/getting-started/help.php:16
+msgid "Why is the current song title not displaying in the player?"
+msgstr ""
+
+#. translators: FAQ answer about troubleshooting song title display issues
+#: includes/views/getting-started/help.php:18
+msgid ""
+"There could be several reasons why the current song title isn't displaying on your player. One common reason is that the player is not receiving the stream metadata from the server. This can happen if the server doesn't provide the metadata, or if the player is not configured to display it.\n"
+"\n"
+"To troubleshoot this issue, you can try the following steps:\n"
+"\n"
+"1. Check if the stream has metadata: If the metadata is not present, then it won't be possible to display the current song title on the player. \n"
+"\n"
+"2. Make sure the \"Show Track Title\" setting is enabled in the player controls settings.\n"
+"\n"
+"3. Make sure allow_url_fopen is enabled on the server: If allow_url_fopen is disabled on the server, the player won't be able to retrieve the metadata from the stream. You can contact your web host to enable this setting or modify the server configuration yourself if you have access.\n"
+"\n"
+"4. If the stream title still not showing then try to enable the Metadata Proxy settings from the HTTP player settings tab in the plugin settings page.\n"
+"\n"
+"5. If you've tried these steps and still can't display the current song title on your player, please don't hesitate to contact us for further assistance."
+msgstr ""
+
+#. translators: FAQ question about multiple radio stations support
+#: includes/views/getting-started/help.php:34
+msgid "Can I add and display multiple radio stations in the same player?"
+msgstr ""
+
+#. translators: FAQ answer about configuring multiple stations
+#: includes/views/getting-started/help.php:36
+msgid "Yes, you can add and display multiple radio stations in the same player. While you create a new player, you can add multiple radio stations with Title, Stream URL and Image from the stations tab. They will display as stations playlist in the player."
+msgstr ""
+
+#. translators: FAQ question about configuring sticky player
+#: includes/views/getting-started/help.php:40
+msgid "How can I display the sticky player?"
+msgstr ""
+
+#. translators: FAQ answer about enabling sticky player functionality
+#: includes/views/getting-started/help.php:42
+msgid "To display the sticky player, you need to select the Player that you want to display as a sticky player from the \"Radio Player > Sticky Player Settings\"."
+msgstr ""
+
+#. translators: FAQ question about page-specific sticky player
+#: includes/views/getting-started/help.php:46
+msgid "How can I display the sticky player only on specific pages?"
+msgstr ""
+
+#. translators: FAQ answer about configuring sticky player page visibility
+#: includes/views/getting-started/help.php:48
+msgid "By default, the sticky player will be displayed on all pages. But, You can also show the sticky player only on specific pages by excluding the pages from the \"Radio Player > Settings > Sticky Player Settings\"."
+msgstr ""
+
+#. translators: FAQ question about popup player functionality
+#: includes/views/getting-started/help.php:52
+msgid "How can I display the popup player?"
+msgstr ""
+
+#. translators: FAQ answer about configuring popup player
+#: includes/views/getting-started/help.php:54
+msgid "There is a popup icon option for the player. You can show/hide the player's popup control, and when users click on it, the player will open within a new popup window."
+msgstr ""
+
+#. translators: FAQ question about embedding player on other sites
+#: includes/views/getting-started/help.php:58
+msgid "Can I embed a radio player on another website?"
+msgstr ""
+
+#. translators: FAQ answer about player embedding functionality
+#: includes/views/getting-started/help.php:60
+msgid "Yes, you can embed a radio player on another website. You can find the embed code on the player listing page. Just click on the Embed button and copy the embed code. Then paste the embed code on any website."
+msgstr ""
+
+#. translators: FAQ question about viewing player statistics
+#: includes/views/getting-started/help.php:64
+msgid "How can I view the play statistics for my radio player?"
+msgstr ""
+
+#. translators: FAQ answer about accessing player statistics
+#: includes/views/getting-started/help.php:66
+msgid "To view the play statistics for your radio player, navigate to \"Radio Player > Statistics\". Here, you can see the number of plays, the total play duration, and the top played stations."
+msgstr ""
+
+#. translators: FAQ question about customizing player appearance
+#: includes/views/getting-started/help.php:70
+msgid "How can I customize the appearance of the radio player?"
+msgstr ""
+
+#. translators: FAQ answer about player customization options
+#: includes/views/getting-started/help.php:72
+msgid "You can customize the appearance of the radio player using custom CSS. Navigate to \"Radio Player > Settings > Custom CSS\" to add your CSS code. You can also choose from multiple player skins and customize the popup player size, header, and footer content, and color scheme from the settings page."
+msgstr ""
+
+#. translators: FAQ question about mobile device compatibility
+#: includes/views/getting-started/help.php:76
+msgid "Is the radio player compatible with mobile devices?"
+msgstr ""
+
+#. translators: FAQ answer about mobile support and responsiveness
+#: includes/views/getting-started/help.php:78
+msgid "Yes, the radio player is compatible with mobile devices and supports mobile media notifications. The player will automatically adjust its size and appearance based on the device's screen size."
+msgstr ""
+
+#. translators: Section heading for FAQs
+#: includes/views/getting-started/help.php:88
+msgid "Frequently Asked Questions"
+msgstr ""
+
+#: includes/views/getting-started/help.php:90
+msgid "Find quick answers to common queries in our FAQ section."
+msgstr ""
+
+#: includes/views/getting-started/help.php:118
+msgid "Need Help?"
+msgstr ""
+
+#: includes/views/getting-started/help.php:119
+msgid "Read our knowledge base documentation or you can contact us directly."
+msgstr ""
+
+#: includes/views/getting-started/help.php:130
+msgid "Check out our online documentation and video tutorials to find out more about what you can do."
+msgstr ""
+
+#: includes/views/getting-started/help.php:141
+msgid "Contact"
+msgstr ""
+
+#: includes/views/getting-started/help.php:144
+msgid "Support"
+msgstr ""
+
+#: includes/views/getting-started/help.php:145
+msgid "We have dedicated support team to provide you fast, friendly & top-notch customer support."
+msgstr ""
+
+#: includes/views/getting-started/help.php:148
+msgid "Get Support"
+msgstr ""
+
+#: includes/views/getting-started/index.php:15
+msgid "Home"
+msgstr ""
+
+#: includes/views/getting-started/index.php:22
+msgid "Add-ons"
+msgstr ""
+
+#: includes/views/getting-started/index.php:28
+msgid "Help"
+msgstr ""
+
+#: includes/views/getting-started/index.php:34
+msgid "Changelog"
+msgstr ""
+
+#: includes/views/getting-started/index.php:44
+msgid "Get Pro"
+msgstr ""
+
+#: includes/views/getting-started/index.php:58
+msgid "Radio Player Logo"
+msgstr ""
+
+#: includes/views/getting-started/index.php:62
+msgid "Live Shoutcast, Icecast & Audio Stream Player"
+msgstr ""
+
+#: includes/views/getting-started/index.php:71
+msgid "Documentation Icon"
+msgstr ""
+
+#: includes/views/getting-started/index.php:80
+msgid "Upgrade Icon"
+msgstr ""
+
+#: includes/views/getting-started/introduction.php:8
+msgid "MP3 + AAC + M3U8 Compatible"
+msgstr ""
+
+#: includes/views/getting-started/introduction.php:10
+msgid "Radio Player is compatible with MP3, AAC, and M3U8 streams. It also supports HLS streams."
+msgstr ""
+
+#: includes/views/getting-started/introduction.php:16
+msgid "Radio Player comes with a shortcode player that you can use to display your player anywhere on your site."
+msgstr ""
+
+#: includes/views/getting-started/introduction.php:20
+msgid "Stream Data Display"
+msgstr ""
+
+#: includes/views/getting-started/introduction.php:22
+msgid "Radio Player can grab and display the stream metadata including current track title, artist and artwork, and recent play history on the player."
+msgstr ""
+
+#: includes/views/getting-started/introduction.php:27
+msgid "Radio Player comes with a player duplicator that allows you to duplicate your previously created players with all the settings."
+msgstr ""
+
+#: includes/views/getting-started/introduction.php:32
+msgid "Radio Player shows a media notification on mobile devices, allowing users to easily play or pause from the notification bar."
+msgstr ""
+
+#: includes/views/getting-started/introduction.php:37
+msgid "Radio Player allows you to create upto 10 players in the free version and and can create unlimited players in the PRO version."
+msgstr ""
+
+#: includes/views/getting-started/introduction.php:41
+msgid "Multiple Instances"
+msgstr ""
+
+#: includes/views/getting-started/introduction.php:42
+msgid "Radio Player allows you to display multiple players on the same page."
+msgstr ""
+
+#: includes/views/getting-started/introduction.php:47
+msgid "Radio Player provides a Custom CSS feature to customize the player looks and styles."
+msgstr ""
+
+#: includes/views/getting-started/introduction.php:52
+msgid "Radio Player allows you to customize the player text, button, background, and box-shadow colors."
+msgstr ""
+
+#: includes/views/getting-started/introduction.php:56
+msgid "Radio Player allows you to track the play statistics of your players. You can see the total number of play count, total number of listeners, and the most played players."
+msgstr ""
+
+#: includes/views/getting-started/introduction.php:59
+msgid "Gutenberg Block"
+msgstr ""
+
+#: includes/views/getting-started/introduction.php:60
+msgid "Radio Player comes with a Gutenberg block that you can use to display your player on any page or post."
+msgstr ""
+
+#: includes/views/getting-started/introduction.php:63
+msgid "Elementor Widget"
+msgstr ""
+
+#: includes/views/getting-started/introduction.php:64
+msgid "Radio Player comes with an Elementor widget that you can use to display your player on any page or post."
+msgstr ""
+
+#: includes/views/getting-started/introduction.php:74
+msgid "Complete Google Drive integration for WordPress."
+msgstr ""
+
+#: includes/views/getting-started/introduction.php:82
+msgid "Smooth Dark Mode & Better Accessibility for WordPress."
+msgstr ""
+
+#: includes/views/getting-started/introduction.php:90
+msgid "50+ Fields, Features & Integrations Add-ons for Contact Form 7."
+msgstr ""
+
+#: includes/views/getting-started/introduction.php:98
+msgid "Play Audio, Video & Podcasts Easily in WordPress."
+msgstr ""
+
+#: includes/views/getting-started/introduction.php:110
+msgid "Quick Overview"
+msgstr ""
+
+#: includes/views/getting-started/introduction.php:111
+msgid "Live Shoutcast, Icecast and Audio Stream Player for WordPress"
+msgstr ""
+
+#: includes/views/getting-started/introduction.php:121
+msgid "Play Overview Video"
+msgstr ""
+
+#: includes/views/getting-started/introduction.php:134
+msgid "Radio Player is a user-friendly and easily customizable web radio player tailored for WordPress websites. It effortlessly connects to live MP3, Shoutcast, IceCast, and various other audio streams, providing a smooth listening experience for your visitors."
+msgstr ""
+
+#: includes/views/getting-started/introduction.php:138
+msgid "Incorporate the player into your site using simple options like shortcodes, Gutenberg blocks, Elementor widgets, sticky players, or popup players. With Radio Player, you can effortlessly enhance your WordPress website's appeal to users seeking an enjoyable web radio experience."
+msgstr ""
+
+#: includes/views/getting-started/introduction.php:147
+msgid "Never miss a valuable features"
+msgstr ""
+
+#: includes/views/getting-started/introduction.php:149
+msgid "Let's explore the powerful features of the plugin"
+msgstr ""
+
+#: includes/views/getting-started/introduction.php:157
+#: assets/js/admin.js:38
+msgid "Sticky Player"
+msgstr ""
+
+#: includes/views/getting-started/introduction.php:162
+msgid "Radio Player provides a Sticky Player feature that allows you to display the player on the bottom of the screen. You can choose to display the Sticky Player on all pages or specific pages."
+msgstr ""
+
+#: includes/views/getting-started/introduction.php:169
+msgid "Sticky Player Demo"
+msgstr ""
+
+#: includes/views/getting-started/introduction.php:177
+msgid "Player Display Schedule"
+msgstr ""
+
+#: includes/views/getting-started/introduction.php:182
+msgid "You can schedule the player visibility by setting the start date and end date. The player will be displayed on your website during the scheduled time."
+msgstr ""
+
+#: includes/views/getting-started/introduction.php:189
+msgid "Player Schedule Settings"
+msgstr ""
+
+#: includes/views/getting-started/introduction.php:204
+msgid "Radio Player provides 10+ player skins with different layouts and styles to choose from. You can choose any player skin from the skins library and display it anywhere on your website using the shortcode."
+msgstr ""
+
+#: includes/views/getting-started/introduction.php:211
+msgid "Player Skins Preview"
+msgstr ""
+
+#: includes/views/getting-started/introduction.php:219
+msgid "Multiple Stations Playlist"
+msgstr ""
+
+#: includes/views/getting-started/introduction.php:224
+msgid "You can add and display multiple radio stations in the same player. Users can play the stations by using the next/ previous button in the player."
+msgstr ""
+
+#: includes/views/getting-started/introduction.php:230
+msgid "Multiple Stations Demo"
+msgstr ""
+
+#: includes/views/getting-started/introduction.php:241
+msgid "Radio Player provides a Popup Player feature that allows you to display the player in a popup window. You can choose to display the Popup Player on all pages or specific pages."
+msgstr ""
+
+#: includes/views/getting-started/introduction.php:248
+msgid "Popup Player Demo"
+msgstr ""
+
+#: includes/views/getting-started/introduction.php:256
+msgid "Player Embed Code"
+msgstr ""
+
+#: includes/views/getting-started/introduction.php:261
+msgid "You can embed the player anywhere on your website using the embed code. You can also customize the player appearance with the embed code."
+msgstr ""
+
+#: includes/views/getting-started/introduction.php:268
+msgid "Embed Code Example"
+msgstr ""
+
+#: includes/views/getting-started/introduction.php:275
+msgid "Realtime Player Editing Preview"
+msgstr ""
+
+#: includes/views/getting-started/introduction.php:276
+msgid "You can customize the player appearance with a real-time preview. You can change the player colors, background color, background image, width, border radius, box shadow, and more."
+msgstr ""
+
+#: includes/views/getting-started/introduction.php:281
+msgid "Real-time Preview Demo"
+msgstr ""
+
+#: includes/views/getting-started/introduction.php:288
+msgid "Explore More Features"
+msgstr ""
+
+#: includes/views/getting-started/introduction.php:298
+msgid "More powerful features"
+msgstr ""
+
+#: includes/views/getting-started/introduction.php:299
+msgid "More extra valuable features to power up your website readability."
+msgstr ""
+
+#: includes/views/getting-started/introduction.php:307
+msgid "%s Feature Icon"
+msgstr ""
+
+#: includes/views/getting-started/introduction.php:317
+msgid "Show More Features"
+msgstr ""
+
+#: includes/views/getting-started/proxy-player-addon.php:15
+msgid "Radio Player Proxy Add-on - Quick Overview"
+msgstr ""
+
+#: includes/views/getting-started/proxy-player-addon.php:23
+msgid "Overview"
+msgstr ""
+
+#: includes/views/getting-started/proxy-player-addon.php:31
+msgid ""
+"Recent updates in Google Chrome have introduced stringent rules against mixed content.\n"
+"As a result, if a stream link isn't SSL-encrypted but your website is, it won't play on Chrome.\n"
+"Notably, many browsers are following Chrome's lead. Therefore, it's crucial to ensure your stream links are SSL-secured.\n"
+""
+msgstr ""
+
+#: includes/views/getting-started/proxy-player-addon.php:40
+msgid "Radio Player Proxy Add-on facilitates the playback of HTTP (non-SSL) radio streams on HTTPS-enabled websites. Serving as a bridge, it retrieves the radio stream and delivers it to the player as an HTTPS stream."
+msgstr ""
+
+#: includes/views/getting-started/proxy-player-addon.php:45
+msgid "The add-n use an external VPS proxy server that allow you to play most of the HTTP streams in your HTTPS website."
+msgstr ""
+
+#: includes/views/getting-started/proxy-player-addon.php:51
+msgid "Additionally, if your website server struggles to retrieve stream data, the plugin can display the current song title for you."
+msgstr ""
+
+#: includes/views/getting-started/proxy-player-addon.php:64
+msgid "How to Play HTTP streams on HTTPS website"
+msgstr ""
+
+#: includes/views/getting-started/proxy-player-addon.php:73
+msgid "To play HTTP streams on an HTTPS (SSL-enabled) website, follow these steps:"
+msgstr ""
+
+#: includes/views/getting-started/proxy-player-addon.php:106
+#: includes/views/getting-started/proxy-player-addon.php:150
+msgid "Note: "
+msgstr ""
+
+#: includes/views/getting-started/proxy-player-addon.php:107
+msgid "The proxy system might not support certain HTTP streams, such as .m3u8."
+msgstr ""
+
+#: includes/views/getting-started/proxy-player-addon.php:111
+msgid "If this occurs, utilize the plugin's Popup player feature for these streams. This player operates in HTTP mode, but to use it, you must disable the HTTP to HTTPS redirection on your website."
+msgstr ""
+
+#: includes/views/getting-started/proxy-player-addon.php:114
+msgid "HTTP to HTTPS redirection can be set up in multiple ways: through the .htaccess file, SSL WordPress plugins, Cloudflare, or cPanel server settings. Ensure it's disabled in all relevant areas."
+msgstr ""
+
+#: includes/views/getting-started/proxy-player-addon.php:123
+msgid "How to Fix Metadata Display (current track title, artist, artwork)"
+msgstr ""
+
+#: includes/views/getting-started/proxy-player-addon.php:129
+msgid "Occasionally, due to server limitations, the stream data including current song title, artist name and artwork image and recent play history may not appear in the player."
+msgstr ""
+
+#: includes/views/getting-started/proxy-player-addon.php:132
+msgid "To resolve this and display the stream metadata in the player, follow the steps below"
+msgstr ""
+
+#: includes/views/getting-started/proxy-player-addon.php:153
+msgid "Not all streams may have metadata for display."
+msgstr ""
+
+#: includes/views/getting-started/what-new.php:144
+msgid "What's new in the latest changes"
+msgstr ""
+
+#: includes/views/getting-started/what-new.php:149
+msgid "Check out the latest change logs."
+msgstr ""
+
+#: includes/views/getting-started/what-new.php:170
+msgid "New Features"
+msgstr ""
+
+#: includes/views/getting-started/what-new.php:182
+msgid "Fixes"
+msgstr ""
+
+#: includes/views/getting-started/what-new.php:194
+msgid "Enhancements"
+msgstr ""
+
+#: includes/views/getting-started/what-new.php:206
+msgid "Removes"
+msgstr ""
+
+#: includes/views/notice/radio-player-ads-update.php:18
+msgid "Radio Player Ads Icon"
+msgstr ""
+
+#: includes/views/notice/radio-player-ads-update.php:25
+msgid "Update Required for the \"Radio Player Ads\" Add-on"
+msgstr ""
+
+#: includes/views/notice/radio-player-ads-update.php:29
+msgid "A new version of the Radio Player Ads Add-on is available. Please update to the latest release to maintain full compatibility and optimal performance with the Radio Player plugin."
+msgstr ""
+
+#: includes/views/notice/radio-player-ads-update.php:35
+#: includes/views/notice/radio-player-proxy-update.php:33
+msgid "Dismiss"
+msgstr ""
+
+#: includes/views/notice/radio-player-ads-update.php:42
+#: includes/views/notice/radio-player-proxy-update.php:38
+msgid "Download Latest Version"
+msgstr ""
+
+#: includes/views/notice/radio-player-proxy-addon.php:11
+msgid "Radio Player Proxy Add-on Icon"
+msgstr ""
+
+#. translators: Title for the Radio Player Proxy Add-on notice
+#: includes/views/notice/radio-player-proxy-addon.php:19
+msgid "Radio Player Proxy Add-on"
+msgstr ""
+
+#. translators: Description of the Radio Player Proxy Add-on's main feature
+#: includes/views/notice/radio-player-proxy-addon.php:25
+msgid "Radio Player Proxy Add-on allows seamless playback of HTTP radio streams on HTTPS websites."
+msgstr ""
+
+#. translators: Additional features of the Radio Player Proxy Add-on
+#: includes/views/notice/radio-player-proxy-addon.php:30
+msgid "Additionally, it can also fix the metadata display including current track title, artist, artwork, and recent play history in the player."
+msgstr ""
+
+#. translators: Button text to permanently dismiss the notice
+#: includes/views/notice/radio-player-proxy-addon.php:36
+msgid "Never show this"
+msgstr ""
+
+#. translators: Button text to view more information
+#: includes/views/notice/radio-player-proxy-addon.php:42
+msgid "More Details"
+msgstr ""
+
+#: includes/views/notice/radio-player-proxy-update.php:22
+msgid "Update Required for the \"Radio Player Proxy\" Add-on"
+msgstr ""
+
+#: includes/views/notice/radio-player-proxy-update.php:26
+msgid "A new version of the Radio Player Proxy add-on is available. Please update to the latest release to maintain full compatibility and optimal performance with the Radio Player plugin."
+msgstr ""
+
+#: assets/js/admin.js:38
+#: assets/js/frontend.js:21
+msgid "OFFLINE"
+msgstr ""
+
+#: assets/js/admin.js:38
+#: assets/js/frontend.js:21
+msgid "LIVE"
+msgstr ""
+
+#: assets/js/admin.js:38
+#: assets/js/frontend.js:21
+msgid "Expand Player"
+msgstr ""
+
+#: assets/js/admin.js:38
+#: assets/js/frontend.js:21
+msgid "Minimize Player"
+msgstr ""
+
+#: assets/js/admin.js:38
+#: assets/js/frontend.js:21
+msgid "Close Sidebar"
+msgstr ""
+
+#: assets/js/admin.js:38
+#: assets/js/frontend.js:21
+msgid "Search"
+msgstr ""
+
+#: assets/js/admin.js:38
+#: assets/js/frontend.js:21
+msgid "Playlist"
+msgstr ""
+
+#: assets/js/admin.js:38
+#: assets/js/frontend.js:21
+msgid "Toggle Sidebar"
+msgstr ""
+
+#: assets/js/admin.js:38
+#: assets/js/frontend.js:21
+msgid "Sort by:"
+msgstr ""
+
+#: assets/js/admin.js:38
+#: assets/js/frontend.js:21
+msgid "A to Z"
+msgstr ""
+
+#: assets/js/admin.js:38
+#: assets/js/frontend.js:21
+msgid "Z to A"
+msgstr ""
+
+#: assets/js/admin.js:38
+#: assets/js/frontend.js:21
+msgid "Stations"
+msgstr ""
+
+#: assets/js/admin.js:38
+#: assets/js/frontend.js:21
+msgid "Drag to move player"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Copied"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Shortcode copied to clipboard"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Upgrade to PRO to use this feature."
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Unlock PRO Features"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "GET PRO"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Skin 1"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Skin 2"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Skin 3"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Skin 4"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Skin 5"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Skin 6"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Skin 7"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Skin 8"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Skin 9"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Skin 10"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Skin 11"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Skin 12"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Error!"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Something went wrong."
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Select a Page"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Select a page to embed the shortcode."
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Search and select a page..."
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Please select a page."
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Let's Go"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Back"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Back to players list"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Edit Player"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Enter Player Title"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Shortcode Actions"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "View"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Embed"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Copy Shortcode"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Embed Code"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Insert the following code into any webpage to showcase the player."
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Copy"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Copied!"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Embed code copied to clipboard"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Upgrade to PRO to embed the player on any website or page."
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Embed in Page"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Select Existing Page"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Create New Page"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Enter the title for the new page."
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Enter page title"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Failed to create page."
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Save"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Saved"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "You can't add more than 10 players in the free version."
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Success"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Player duplicated successfully"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Item"
+msgid_plural "Items"
+msgstr[0] ""
+msgstr[1] ""
+
+#: assets/js/admin.js:38
+msgid "Columns"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Items Per Page"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Sort By"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "ID"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Name"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Date Created"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Sort Order"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Ascending"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Descending"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Item(s) selected"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Clear Selection"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "PRO Feature"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Upgrade to PRO to duplicate player."
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Duplicate"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Are you sure?"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "You will not be able to recover this shortcode!"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Yes, delete it!"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Delete"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Title"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Status"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Shortcode active/inactive status"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Shortcode"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Locations"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "The locations where the shortcode is used"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Created at"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Actions"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Player status"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Player Locations"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "0"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Edit"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Duplicate Player"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Get Embed Code"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "You won't be able to revert this!"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "No, cancel!"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "No, Players!"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "You have not created any player yet."
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Add new player"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Enter image url or select image"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Insert image"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Insert"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "It appears you're using an HTTP stream URL, which may not play on sites loaded via HTTPS."
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Sorry, it looks like the provided URL is a .pls file. In order to play the radio station, please use the direct stream URL instead of the .pls file."
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "The direct stream URL should be something like:"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Would you like to delete this station?"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Enter the station title."
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Source"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Source Type"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Stream URL"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Local Audio"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Enter the station stream url"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Select File"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Select"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Select Local Media"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Enter a playable live stream URL."
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Example:"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Provide a direct MP3 URL or select one from the media library."
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Art"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Upload a station logo or image."
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Select or create a playlist"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Create a playlist or select an existing playlist."
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Station Title"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Radio Stations"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Add your radio stations here. You can add multiple radio stations with title, stream and logo."
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Multiple Stations - Pro Feature"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Upgrade to PRO to add multiple stations in the same player."
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Add New Station"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Choose Player Skin"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Skins will be applied to the shortcode and popup players but not to the sticky player."
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Upgrade to PRO to use this skin"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "PRO"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Preview"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Player Controls"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Customize the different controls and elements of the player."
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Autoplay"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Upgrade to PRO to enable autoplay."
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Enable to start playing the radio automatically when the page loads."
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Autoplay may not work as expected, as modern browsers block it for user experience and security."
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Progressbar"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Show/hide the playback progress bar in the player."
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "The progress bar is available only for local files and not for live streams."
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Popup Icon"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Upgrade to PRO to use the popup player."
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Show/ hide the popup player icon in the player."
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Upgrade to PRO to use the playlist."
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "If player has multiple radio stations, playlist icon could be show/hide."
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Volume Control"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Show/hide the volume control button."
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Player Status"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Show/hide the player status."
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Show Track Title"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Show/ hide the currently playing track title in the player."
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Fallback Title"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Enter a default title when the stream does not provide metadata."
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Not all streams may provide metadata for the currently playing content."
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "If metadata isn't visible, ensure \"allow_url_fopen\" is enabled on your server. We advise contacting your web host to activate this setting."
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "If the \"allow_url_fopen\" is enabled on the server, but still the metadata not displaying, try to enable the \"Metadata Proxy\" option in the plugin settings page. "
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Show Artist Name"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Upgrade to PRO to show the artist name."
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Show/ hide the currently playing track artist name in the player."
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Fallback Artist"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Enter a default artist when the stream does not provide metadata."
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Artwork Image"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Upgrade to PRO to show the artwork image."
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Show/ hide the currently playing track artwork image in the player."
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Note: The artwork image will replace the station logo image."
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Player Button Text"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Enter the text for the player button."
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Reset"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Player Appearance"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Customize the player appearance."
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Station List Title"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Enter the station list title."
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Player Width"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Devices"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Desktop"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Mobile"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Set the player width on "
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Background Type"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Upgrade to PRO to customize the player background."
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Color"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Image"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Blur"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Select the player background type color/ image."
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Note:"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Blur background will be automatically applied based on the station thumbnail/ artwork."
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Background Image"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Set the player background image."
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Background Color"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Background Color Type"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Solid"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Gradient"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Select the background color type solid/ gradient."
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Upgrade to PRO to customize the player background color."
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Customize the player background color."
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Text & Button Color"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Upgrade to PRO to customize the player colors."
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Customize the player text and button color."
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Border Radius"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Set border radius in pixels."
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Box Shadow"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Horizontal"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Vertical"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Spread"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Shadow Color"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Shadow Type"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Inset"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Outset"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Set Player Box Shadow."
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Monday"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Tuesday"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Wednesday"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Thursday"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Friday"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Saturday"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Sunday"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Schedules"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Set up player display schedules for specific times."
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Display Schedule"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Pro Feature"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Upgrade to PRO to display the player at specific times."
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Select when the player will be displayed."
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Daily Play Time Slots"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Set the time when the player will be displayed."
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Start Time"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "End Time"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Add Time"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Days"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Select the days when the player will be displayed."
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Time Slots"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Dates"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Select the dates when the player will be displayed."
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Date Time Slots"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Skins"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Controls"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Appearance"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Previous step"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Next step"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Next"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Live Preview"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Player Title"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Listen Live"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Add New Player - Radio Player"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "All Players - Radio Player"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Updated!"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Player has been updated."
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Deleted!"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Player has been deleted."
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "General Settings"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Resume Local Playback"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Enable to resume playback from the last position when playing local audio files."
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Metadata Refresh Frequency"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Never"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "30 seconds"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "1 minute"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "5 minutes"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "10 minutes"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Set the frequency to refresh the metadata of the current song title."
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Metadata Scrolling Speed"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Disabled"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Slow"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Medium"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Fast"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Adjust the scrolling speed of the current song title text."
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Default Volume"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Set the default initial volume level for the radio player."
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "None"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Sticky Player Settings"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Always Play in Sticky"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Upgrade to PRO to use the sticky player feature."
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Enable this option to play all streams using the sticky player automatically."
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Default Sticky Player"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Upgrade to PRO to use Sticky Player."
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Upgrade to PRO to customize the sticky player."
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Select the default sticky player to use."
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Select the player to display as the sticky player."
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Sticky Player Style"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Upgrade to PRO to customize the sticky player style."
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Fullwidth"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Mini Fullwidth"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Floating"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Select the sticky player style."
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Sticky Player Position"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Top"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Bottom"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Set the fullwidth sticky player position."
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Floating Position"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Top Left"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Top Right"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Bottom Left"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Bottom Right"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Set the floating sticky player position."
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Draggable Floating Player"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Upgrade to PRO to make the floating player draggable."
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Make the floating sticky player draggable to let your users move it around the screen."
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Display On Mobile"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Upgrade to PRO to use the sticky player."
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Display the sticky player on mobile devices."
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Exclude Pages"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Select the posts/pages, where the sticky player will be hidden."
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Exclude All : "
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Upgrade to PRO to use Sticky Player"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Except : "
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "When Excluded All, the sticky player will only show on the exceptions posts/pages."
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Minimized Player Image"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Show the image when the sticky player is in minimized state."
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Custom Sticky Triggers"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Allow any element on your website to open and play any player in the sticky player mode when clicked."
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Element Selector"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Upgrade to PRO to use the Popup Player."
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Add New Trigger"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Statistics Settings"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Enable Statistics"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Enable/disable the radio players playing statistics."
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Enable Dashboard Widget"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Enable/disable the Dashboard statistics widget."
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Enable Email Report"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Enable/disable the statistics email reporting."
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Reporting Email"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Enter the email to receive the player statistics report."
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Email Report Interval"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Select the email reporting interval."
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Radio Player Settings"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Add custom CSS for the Radio Players."
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Popup Settings"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Always Popup"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Turn it ON to play the player always in the popup window when the user clicks on the play button."
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Customize Popup Player Size"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Upgrade to PRO to customize the popup player size."
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Turn ON to customize the popup player width and height."
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Popup Player Size"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Player Height"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Custom Popup Triggers"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Allow any element on your website to open and play any player in the popup player mode when clicked."
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Popup Header Content"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Add any custom content to the popup header. You can use HTML tags."
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Popup Footer Content"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Add any custom content to the popup footer. You can use HTML tags."
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Tools"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Export Data"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Players"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Export All ( Players, Settings )"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Select the data you want to export."
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Export"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Export the selected data to a JSON file."
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Import Data"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Imported!"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Data imported successfully."
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Select the exported JSON file you would like to import. Please note that the import will replace the current data"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Reset Settings"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "We recommend you to export your current settings before resetting them."
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Reset all settings to default."
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Opened Playlist"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Enable to keep open the station playlist by default."
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Playlist Height"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Full"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Custom"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Select the height of the station playlist."
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Playlist Custom Height"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Set the custom height of the playlist in px."
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Popup Player Settings"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Playlist Settings"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Settings saved successfully"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Radio Player Statistics"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Filter"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Export Statistics"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "All statistics data has been deleted."
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Clear Statistics"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Total Play Time"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Total Listeners"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Play Count / Day"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Top Players"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "No data found!"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Play Times (Minutes)"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Play Times / Day"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Top Stations"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Event Logs"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Description"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Page"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "IP"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Country"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Duration"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "A visitor"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "started playing"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "stopped playing"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Top Users"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "No data found"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Top Countries"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Total Users"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Top Browsers"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Browser"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Top Devices"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Device"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Last 7 days"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Last 30 days"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "View full statistics"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Upgrade to PRO to access this feature"
+msgstr ""
+
+#: block.json
+msgctxt "block title"
+msgid "Radio Player"
+msgstr ""
+
+#: block.json
+msgctxt "block description"
+msgid "Live Shoutcast, Icecast and Audio Stream Player for WordPress."
+msgstr ""

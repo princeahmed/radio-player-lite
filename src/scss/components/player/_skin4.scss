@@ -1,0 +1,92 @@
+.radio-player.skin4.shortcode {
+  padding: 15px;
+  border: none;
+  background: var(--radio-player-bg-color);
+
+  .radio-player-details {
+    display: flex;
+    flex-wrap: wrap;
+    overflow: visible;
+    margin-bottom: 15px;
+
+    .radio-player-title {
+      margin: 0 10px 0 0;
+      flex: none;
+    }
+
+    .radio-player-status {
+      margin: 0;
+
+      .status-text-live, .status-text-offline {
+        font-size: 10px;
+        line-height: 10px;
+      }
+
+    }
+
+    .radio-player-song-title {
+      width: 100%;
+      margin-top: 5px;
+      text-align: left;
+
+      span {
+        margin-bottom: 0;
+      }
+    }
+
+    .details-inner {
+      display: flex;
+      flex-wrap: wrap;
+      margin-left: auto;
+      width: calc(100% - 110px);
+
+      .title-wrap {
+        display: flex;
+        max-width: 100%;
+
+        .radio-player-title {
+          flex: 1;
+        }
+
+        .radio-player-status {
+          padding-right: 5px;
+        }
+
+      }
+
+    }
+
+    .thumbnail-wrap {
+      margin-top: -50px;
+      width: 90px;
+
+      img {
+        max-width: 100%;
+        margin-right: 0;
+        aspect-ratio: 1;
+        object-fit: cover;
+      }
+    }
+
+  }
+
+  .radio-player-controls {
+    justify-content: space-around;
+    border-radius: 15px;
+    flex-wrap: nowrap;
+
+    &:has(.radio-player-progressbar) {
+      flex-wrap: wrap;
+    }
+
+    & > * {
+      margin: 0;
+    }
+
+    .volume-bar {
+      margin-left: 3px;
+    }
+
+  }
+
+}

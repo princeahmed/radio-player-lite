@@ -1,0 +1,24 @@
+.radio-player.skin11.shortcode {
+  padding: 10px;
+  cursor: pointer;
+
+  .radio-player-controls {
+    button {
+      box-shadow: none;
+
+      &.active, &:hover {
+        background: transparent !important;
+      }
+    }
+
+    span {
+      color: var(--radio-player-text-color);
+      margin: 0;
+      font-size: 1rem;
+    }
+  }
+
+  &:hover {
+    box-shadow: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px;
+  }
+}
