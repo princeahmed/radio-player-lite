@@ -4,7 +4,9 @@
  * Plugin Name: Radio Player
  * Plugin URI:  https://softlabbd.com/radio-player
  * Description: Adds live audio streaming to WordPress, supporting Shoutcast, Icecast, and more for easy broadcasting.
- * Version:     2.0.92
+ * Version:     3.0.2
+ * Requires at least: 5.9
+ * Requires PHP: 7.4
  * Author:      SoftLab
  * Author URI:  https://softlabbd.com/
  * Text Domain: radio-player
@@ -37,7 +39,7 @@ if ( !function_exists( 'rp_fs' ) ) {
                 ],
                 'menu'             => [
                     'slug'       => 'radio-player',
-                    'first-path' => 'admin.php?page=radio-player-getting-started',
+                    'first-path' => 'admin.php?page=radio-player-dashboard',
                     'contact'    => false,
                     'support'    => false,
                 ],
@@ -49,9 +51,51 @@ if ( !function_exists( 'rp_fs' ) ) {
 
     rp_fs();
     do_action( 'rp_fs_loaded' );
+    // Deleting the plugin: scheduled jobs always go; players, statistics and settings only when the site owner asked for it
+    // (Settings > Tools), because switching between the free and PRO zip also deletes a plugin.
+    rp_fs()->add_action( 'after_uninstall', 'radio_player_uninstall_cleanup' );
+    // After activation Freemius opens the plugin's first page every time. Only the license / opt-in
+    // screen needs that; otherwise Radio_Player_Setup_Wizard::maybe_redirect() sends a new site to the
+    // setup wizard and every other activation to the dashboard.
+    rp_fs()->add_filter( 'redirect_on_activation', function ( $redirect ) {
+        return ( rp_fs()->is_activation_mode() ? $redirect : false );
+    } );
+}
+if ( !function_exists( 'radio_player_uninstall_cleanup' ) ) {
+    function radio_player_uninstall_cleanup() {
+        global $wpdb;
+        foreach ( [
+            'radio_player_cleanup_history',
+            'radio_player_collect_history',
+            'radio_player_stats_cleanup',
+            'radio_player_email_report'
+        ] as $hook ) {
+            wp_clear_scheduled_hook( $hook );
+        }
+        $settings = get_option( 'radio_player_settings', [] );
+        if ( empty( $settings['deleteDataOnUninstall'] ) ) {
+            return;
+        }
+        foreach ( ['radio_player_players', 'radio_player_statistics', 'radio_player_tracks'] as $table ) {
+            $wpdb->query( "DROP TABLE IF EXISTS {$wpdb->prefix}{$table}" );
+            // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.DirectDatabaseQuery
+        }
+        $like = $wpdb->esc_like( 'radio_player_' ) . '%';
+        // The Ads and Proxy add-ons keep their own data (radio_player_ads_*, radio_player_proxy_*).
+        $wpdb->query( $wpdb->prepare(
+            "DELETE FROM {$wpdb->options} WHERE ( option_name LIKE %s OR option_name LIKE %s OR option_name LIKE %s ) AND option_name NOT LIKE %s AND option_name NOT LIKE %s",
+            $like,
+            '_transient_' . $like,
+            '_transient_timeout_' . $like,
+            '%' . $wpdb->esc_like( 'radio_player_ads_' ) . '%',
+            '%' . $wpdb->esc_like( 'radio_player_proxy_' ) . '%'
+        ) );
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+    }
+
 }
 // Define plugin constants
-define( 'RADIO_PLAYER_VERSION', '2.0.92' );
+define( 'RADIO_PLAYER_VERSION', '3.0.2' );
 define( 'RADIO_PLAYER_FILE', __FILE__ );
 define( 'RADIO_PLAYER_PATH', dirname( RADIO_PLAYER_FILE ) );
 define( 'RADIO_PLAYER_INCLUDES', RADIO_PLAYER_PATH . '/includes' );

@@ -721,7 +721,7 @@ $reviews = [
 					planName: planName,
 					productName: "Radio Player",
 					docs: "https://softlabbd.com/docs-category/radio-player/",
-					video: "https://www.youtube.com/watch?v=60puFspgnK8&list=PLaR5hjDXnXZxHDAWtk7syboP6obo1uX3k",
+					video: "https://www.youtube.com/watch?v=jcM5ZzFOHfk&list=PLaR5hjDXnXZxHDAWtk7syboP6obo1uX3k",
 					productDescription: "Live Shoutcast, Icecast and Audio Stream Player for WordPress.",
 				};
 

@@ -26,7 +26,7 @@ if (!GradientPicker) {
 
 const {useContext, useEffect} = React;
 
-export default function Appearance() {
+export default function Appearance({embedded = false}) {
     const isPro = !!radioPlayer.isPro;
 
     const context = useContext(AppContext);
@@ -120,15 +120,15 @@ export default function Appearance() {
     }, [skin, color_type]);
 
     return (
-        <div className="settings-body">
+        <div className={embedded ? 'rp-appearance-embedded' : 'settings-body'}>
 
             <div className="settings-header">
-                <h3 className="header-title">{wp.i18n.__('Player Appearance', 'radio-player')}</h3>
-                <p>{wp.i18n.__('Customize the player appearance.', 'radio-player')}</p>
+                <h3 className="header-title">{embedded ? wp.i18n.__('Fine-tune', 'radio-player') : wp.i18n.__('Player Appearance', 'radio-player')}</h3>
+                <p>{wp.i18n.__('Background, text color, size, corners and shadow.', 'radio-player')}</p>
             </div>
 
             {/* Station list title */}
-            {'skin12' === skin &&
+            {(editData.stations || []).length > 1 &&
                 <div className="form-group">
                     <label className={`form-label`}>
                         <span>{wp.i18n.__('Station List Title', 'radio-player')}</span>

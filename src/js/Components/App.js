@@ -1,8 +1,7 @@
 import AppContext from "../contexts/AppContext";
-import Header from "./App/Header";
-import List from "./App/List";
+import PlayersList from "./App/PlayersList";
 import Placeholder from "./App/Placeholder";
-import Form from "./App/Form";
+import Builder from "./App/Builder";
 
 import {base64Encode, getIdParam, removeIdParam, useMounted} from "../includes/functions";
 
@@ -12,9 +11,13 @@ const {useEffect, useState, useRef} = React;
 export default function App() {
     const isAddNew = false;
 
-    const [initialized, setInitialized] = useState(isAddNew);
-    const [players, setPlayers] = useState([]);
+    // Players are printed into the page by PHP, so the list shows instantly (no extra request).
+    const preloaded = Array.isArray(window.radioPlayerInitialPlayers) ? window.radioPlayerInitialPlayers : null;
+
+    const [initialized, setInitialized] = useState(isAddNew || !!preloaded);
+    const [players, setPlayers] = useState(preloaded || []);
     const [edit, setEdit] = useState(isAddNew ? -1 : null);
+    const [pendingPlace, setPendingPlace] = useState(false);
     const [updating, setUpdating] = useState(false);
 
     const [perPage, setPerPage] = useState(localStorage.getItem('radio_player_list_per_page') || 10);
@@ -27,16 +30,20 @@ export default function App() {
     const initData = {
         id: '',
 
-        title: wp.i18n.__('Player Title', 'radio-player'),
+        title: '',
         sticky: false,
         status: true,
         skin: 'skin1',
+        layout: 'bar',
+        theme_mode: 'light',
+        show_history: !!radioPlayer.isPro,
+        show_share: true,
+        show_sleep: true,
+        show_links: true,
+        show_info: true,
 
-        stations: [{
-            title: wp.i18n.__('Station Title', 'radio-player'),
-            stream: '',
-            thumbnail: radioPlayer.plugin_url + '/assets/images/placeholder.png',
-        }],
+        // A new player starts empty: the builder asks for the first station.
+        stations: [],
         autoplay: false,
         popup_icon: false,
         playlist_icon: !!radioPlayer.isPro,
@@ -49,11 +56,12 @@ export default function App() {
         width: 350,
         width_mobile: 320,
         border_radius: 10,
-        bg_color: 'linear-gradient(-225deg, #E3FDF5 0%, #FFE6FA 100%)',
+        bg_color: '',
         bg_image: `${radioPlayer.plugin_url}/assets/images/player-bg.png`,
         bg_type: 'color',
         color_type: 'solid',
         text_color: '',
+        border_radius: 14,
     }
 
     const prevDataRef = useRef(initData);
@@ -66,8 +74,8 @@ export default function App() {
 
         return wp.ajax
             .post('rp_get_players', {
-                page,
-                per_page: perPage,
+                page: 1,
+                per_page: 9999,
                 sort_by: sortBy,
                 sort_order: sortOrder,
                 nonce: radioPlayer.nonce,
@@ -83,6 +91,12 @@ export default function App() {
     // Get Players on mount
     useEffect(() => {
         if (isAddNew) return;
+
+        if (preloaded) {
+            window.radioPlayerInitialPlayers = null;
+            if (getIdParam()) setEdit(getIdParam());
+            return;
+        }
 
         getPlayers().then(() => {
             if (getIdParam()) {
@@ -104,10 +118,13 @@ export default function App() {
 
         if (edit == '-1') {
             setEditData(initData);
+            prevDataRef.current = initData;
             return;
         }
 
-        const editData = {...players.find(item => item.id == edit)['config'], id: parseInt(edit)}
+        const record = players.find(item => item.id == edit) || {};
+        const config = record['config'] || {};
+        const editData = {...config, id: parseInt(edit), ...(config.status === undefined ? {status: record.status === undefined ? true : !!parseInt(record.status)} : {})}
         setEditData(editData);
 
         prevDataRef.current = editData;
@@ -195,16 +212,14 @@ export default function App() {
             })
             .done((response) => {
 
-                prevDataRef.current = {...playerData};
+                // Keep the new id in the saved copy, or a just-created player looks unsaved.
+                prevDataRef.current = {...playerData, id: parseInt(response.id)};
 
                 setEditData(data => ({...data, id: parseInt(response.id)}));
 
                 if (playerData.id) {
-                    const index = players.findIndex(item => item.id == response.id);
-
-                    players[index] = {...players[index], ...response};
-
-                    setPlayers(players);
+                    // A new array, so the list re-renders (and several saves in a row don't overwrite each other).
+                    setPlayers(prev => prev.map(item => item.id == response.id ? {...item, ...response, id: item.id} : item));
                 } else {
                     setPlayers(prevState => [{...response, id: parseInt(response.id)}, ...prevState]);
                 }
@@ -214,8 +229,8 @@ export default function App() {
                 }
 
                 Swal.fire({
-                    title: wp.i18n.__("Updated!", "radio-player"),
-                    text: wp.i18n.__("Player has been updated.", "radio-player"),
+                    title: playerData.id ? wp.i18n.__("Updated!", "radio-player") : wp.i18n.__("Player created", "radio-player"),
+                    text: playerData.id ? wp.i18n.__("Player has been updated.", "radio-player") : wp.i18n.__("Now choose where it appears on your site.", "radio-player"),
                     icon: 'success',
                     timer: 2000,
                     showConfirmButton: false,
@@ -249,6 +264,17 @@ export default function App() {
             });
 
     }
+
+    // Undo: go back to the last saved version.
+    const resetChanges = () => setEditData({...prevDataRef.current});
+
+    // Refresh the list quietly (keeps the builder mounted).
+    const refreshPlayers = () => wp.ajax
+        .post('rp_get_players', {page: 1, per_page: 9999, sort_by: sortBy, sort_order: sortOrder, nonce: radioPlayer.nonce})
+        .done(({players, total}) => {
+            setTotal(total);
+            setPlayers(players);
+        });
 
     // Delete Player
     const deletePlayer = id => {
@@ -316,16 +342,17 @@ export default function App() {
             page,
             setPage,
             isDirty,
+            resetChanges,
+            refreshPlayers,
+            pendingPlace,
+            setPendingPlace,
         }}>
             <div className="radio-player-app">
 
-                <Header/>
-
                 {!initialized && <div className="loading-spinner"><Spinner/></div>}
 
-                {initialized && !edit && !players.length && <Placeholder setEdit={setEdit}/>}
-                {initialized && !edit && !!players.length && <List/>}
-                {initialized && !!edit && <Form/>}
+                {initialized && !edit && <PlayersList/>}
+                {initialized && !!edit && <Builder/>}
 
             </div>
         </AppContext.Provider>

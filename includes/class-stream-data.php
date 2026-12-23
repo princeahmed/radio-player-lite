@@ -11,7 +11,7 @@ defined( 'ABSPATH' ) || exit();
  *
  * Improvements:
  *  - 30s transient caching of full stream data
- *  - safer WP HTTP usage for header checks
+ *  - public-IP-pinned HTTP transport for all metadata requests
  *  - per-URL instance caching (multiple URLs supported)
  *  - better null/array checks and early returns
  *  - small performance and readability improvements
@@ -30,11 +30,21 @@ class Radio_Player_Stream_Data {
 	}
 
 	/**
+	 * Validate user-provided stream URLs before making server-side requests.
+	 */
+	public static function is_safe_stream_url( string $url ): bool {
+		return Radio_Player_Safe_HTTP::is_safe_url( $url );
+	}
+
+	/**
 	 * Get (and cache for 30 seconds) stream data array.
 	 *
 	 * @return array{title?:string,artist?:string,art?:string}
 	 */
 	public function get_stream_data(): array {
+		if ( ! self::is_safe_stream_url( $this->url ) ) {
+			return [];
+		}
 
 		// transient key per-stream URL (hashed to avoid length issues)
 		$key    = 'radio_player_stream_data_' . md5( $this->url );
@@ -45,7 +55,7 @@ class Radio_Player_Stream_Data {
 			 * Allow external code to alter cached copy too.
 			 * Still return early to avoid extra network calls.
 			 */
-			return (array) apply_filters( 'radio_player/stream_data', $cached, $this->get_stream_type() );
+			return (array) apply_filters( 'radio_player/stream_data', $cached, $this->url );
 		}
 
 		$stream_type = $this->get_stream_type();
@@ -57,13 +67,14 @@ class Radio_Player_Stream_Data {
 			if ( preg_match( '/stream\/(\d+)/', $this->url, $m ) ) {
 				$sid = (int) $m[1];
 			}
-			$shoutcast_url = apply_filters( 'radio_player/shoutcast_metadata_url', $this->get_shoutcast_base_url() . "/currentsong?sid=$sid", $this->url );
+
+			$shoutcast_url = $this->get_shoutcast_base_url() . "/currentsong?sid=$sid";
 			$title         = $this->get_remote_response( $shoutcast_url );
 			if ( $title ) {
 				$stream_data['title'] = trim( wp_strip_all_tags( $title ) );
 			}
 		} elseif ( 'icecast' === $stream_type ) {
-			$icecast_url = apply_filters( 'radio_player/icecast_metadata_url', $this->get_icecast_base_url() . '/status-json.xsl', $this->url );
+			$icecast_url =  $this->get_icecast_base_url() . '/status-json.xsl';
 			$meta        = $this->fetch_and_decode( $icecast_url );
 
 			if ( is_array( $meta ) && isset( $meta['icestats'] ) ) {
@@ -100,25 +111,22 @@ class Radio_Player_Stream_Data {
 		// If still empty, try ICY metadata / direct stream probing
 		if ( empty( $stream_data['title'] ) ) {
 			$found = $this->fetch_stream_data( $this->url );
+
 			if ( is_array( $found ) && ! empty( $found['title'] ) ) {
 				$stream_data = array_merge( $stream_data, $found );
-				// try artwork if we have artist/title
-				$art = $this->find_track_artwork( $stream_data['artist'] ?? '', $stream_data['title'] ?? '' );
-				if ( $art ) {
-					$stream_data['art'] = $art;
-				}
 			}
 		}
 
-		// Fallback: fetch title via separate method (header-based)
-		if ( empty( $stream_data['title'] ) ) {
-			$maybe = $this->fetch_stream_title( $this->url );
-			if ( $maybe ) {
-				$stream_data['title'] = $maybe;
+		// try artwork if we have artist/title
+		if ( empty( $stream_data['art'] ) ) {
+			$art = $this->find_track_artwork( $stream_data['artist'] ?? '', $stream_data['title'] ?? '' );
+
+			if ( $art ) {
+				$stream_data['art'] = $art;
 			}
 		}
 
-		$stream_data = (array) apply_filters( 'radio_player/stream_data', $stream_data, $stream_type );
+		$stream_data = (array) apply_filters( 'radio_player/stream_data', $stream_data, $this->url );
 
 		// Store a short-lived cache to prevent frequent remote calls (30 sec)
 		set_transient( $key, $stream_data, 30 );
@@ -136,40 +144,47 @@ class Radio_Player_Stream_Data {
 	 *
 	 * @return array|null
 	 */
-	public function fetch_stream_data( string $streamUrl, int $timeout = 8 ): ?array {
-		if ( empty( $streamUrl ) ) {
+	public function fetch_stream_data( string $streamUrl, int $timeout = 8, int $redirects = 0 ): ?array {
+		if ( empty( $streamUrl ) || ! self::is_safe_stream_url( $streamUrl ) ) {
 			return null;
 		}
 
 		$metaInt        = null;
 		$bytesUntilMeta = null;
 		$found          = null;
+		$redirect       = null;
+		$status         = 0;
+		$metaRemaining  = null;
+		$metaBuffer     = '';
+		$headerBytes    = 0;
+		$bodyBytes      = 0;
 
-		$ch = curl_init( $streamUrl );
+		$ch = Radio_Player_Safe_HTTP::create_handle( $streamUrl, $timeout, [ 'Icy-MetaData: 1' ] );
 		if ( ! $ch ) {
 			return null;
 		}
 
-		// Basic cURL options for streaming
-		curl_setopt_array( $ch, [
-			CURLOPT_FOLLOWLOCATION => true,
-			CURLOPT_SSL_VERIFYHOST => 2,
-			CURLOPT_SSL_VERIFYPEER => true,
-			CURLOPT_RETURNTRANSFER => false,
-			CURLOPT_TIMEOUT        => $timeout,
-			CURLOPT_CONNECTTIMEOUT => $timeout,
-			CURLOPT_HTTPHEADER     => [ 'Icy-MetaData: 1' ],
-			CURLOPT_USERAGENT      => 'Mozilla/5.0 (PHP-ICY-Reader)',
-			CURLOPT_NOBODY         => false,
-			CURLOPT_HEADER         => false,
-		] );
+		// Security options and DNS pinning are owned by the shared transport.
 
 		// Capture headers (icy-metaint)
-		curl_setopt( $ch, CURLOPT_HEADERFUNCTION, function ( $ch, $header ) use ( &$metaInt, &$bytesUntilMeta ) {
+		$headers_configured = curl_setopt( $ch, CURLOPT_HEADERFUNCTION, function ( $ch, $header ) use ( &$metaInt, &$bytesUntilMeta, &$redirect, &$status, &$headerBytes ) {
 			$len = strlen( $header );
+			$headerBytes += $len;
+			if ( $headerBytes > 65536 ) {
+				return 0;
+			}
 			$h   = strtolower( $header );
-			if ( stripos( $h, 'icy-metaint:' ) === 0 ) {
-				$metaInt        = (int) trim( substr( $header, 11 ) );
+			if ( preg_match( '/^(?:HTTP\/\S+|ICY)\s+(\d+)/i', $header, $match ) ) {
+				$status = (int) $match[1];
+				$redirect = null;
+				$metaInt = null;
+				$bytesUntilMeta = null;
+			}
+			if ( stripos( $h, 'location:' ) === 0 ) {
+				$redirect = trim( substr( $header, 9 ) );
+			}
+			if ( stripos( $h, 'icy-metaint:' ) === 0 && (int) trim( substr( $header, 12 ) ) > 0 ) {
+				$metaInt        = (int) trim( substr( $header, 12 ) );
 				$bytesUntilMeta = $metaInt;
 			}
 
@@ -177,9 +192,17 @@ class Radio_Player_Stream_Data {
 		} );
 
 		// Stream the body and parse the first metadata block we can extract
-		curl_setopt( $ch, CURLOPT_WRITEFUNCTION, function ( $ch, $chunk ) use ( &$metaInt, &$bytesUntilMeta, &$found ) {
+		$body_configured = curl_setopt( $ch, CURLOPT_WRITEFUNCTION, function ( $ch, $chunk ) use ( &$metaInt, &$bytesUntilMeta, &$found, &$metaRemaining, &$metaBuffer, &$status, &$bodyBytes ) {
 			$len    = strlen( $chunk );
 			$offset = 0;
+			$bodyBytes += $len;
+			if ( $bodyBytes > 1048576 ) {
+				return 0;
+			}
+
+			if ( $status < 200 || $status >= 300 ) {
+				return 0;
+			}
 
 			// If server didn't send metaint, read a limited amount then give up
 			if ( $metaInt === null ) {
@@ -205,21 +228,25 @@ class Radio_Player_Stream_Data {
 					}
 				}
 
-				// Now at metadata length byte
-				if ( $offset >= $len ) {
-					break;
-				}
-				$metaLenByte = ord( $chunk[ $offset ] );
-				$offset      += 1;
-				$metaBytes   = $metaLenByte * 16;
-
-				if ( $metaBytes > 0 ) {
-					// If metadata spans beyond current chunk, abort cURL to allow re-request (we don't want complex buffering)
-					if ( $offset + $metaBytes > $len ) {
-						return 0;
+				// Keep partial metadata blocks until the next network chunk arrives.
+				if ( $metaRemaining === null ) {
+					if ( $offset >= $len ) {
+						break;
 					}
-					$raw    = substr( $chunk, $offset, $metaBytes );
-					$offset += $metaBytes;
+					$metaRemaining = ord( $chunk[ $offset++ ] ) * 16;
+					$metaBuffer = '';
+				}
+
+				$take = min( $metaRemaining, $len - $offset );
+				$metaBuffer .= substr( $chunk, $offset, $take );
+				$offset += $take;
+				$metaRemaining -= $take;
+				if ( $metaRemaining > 0 ) {
+					continue;
+				}
+
+				if ( $metaBuffer !== '' ) {
+					$raw = $metaBuffer;
 
 					if ( preg_match( "/StreamTitle='(.*?)';/i", $raw, $m ) ) {
 						$titleFull = trim( $m[1] );
@@ -241,84 +268,49 @@ class Radio_Player_Stream_Data {
 				}
 
 				// reset for next metadata block
+				$metaRemaining = null;
+				$metaBuffer = '';
 				$bytesUntilMeta = $metaInt;
 			}
 
 			return $len;
 		} );
 
+		if ( ! $headers_configured || ! $body_configured ) {
+			curl_close( $ch );
+			return null;
+		}
 		curl_exec( $ch );
 		curl_close( $ch );
+
+		// Live365's public stream URLs redirect to a CDN edge. Validate every hop
+		// rather than enabling automatic redirects for arbitrary stream URLs.
+		$host = strtolower( (string) wp_parse_url( $streamUrl, PHP_URL_HOST ) );
+		$is_live365 = $host === 'streaming.live365.com'
+			|| (bool) preg_match( '/^das-edge[a-z0-9-]+-live365-[a-z0-9-]+\.cdnstream\.com$/', $host );
+		if ( $is_live365 && $redirects < 5 && in_array( $status, [ 301, 302, 303, 307, 308 ], true ) && $redirect ) {
+			$target = WP_Http::make_absolute_url( $redirect, $streamUrl );
+			if ( self::is_safe_stream_url( $target ) ) {
+				return $this->fetch_stream_data( $target, $timeout, $redirects + 1 );
+			}
+		}
 
 		return is_array( $found ) ? $found : null;
 	}
 
 	/**
-	 * Fallback header-based attempt to find StreamTitle in a small read.
+	 * Compatibility wrapper using the same bounded, pinned ICY reader.
 	 *
 	 * @param string $stream_url
 	 *
 	 * @return string
 	 */
 	public function fetch_stream_title( string $stream_url ): string {
-		$result = '';
-
-		if ( empty( $stream_url ) ) {
-			return $result;
+		$data = $this->fetch_stream_data( $stream_url, 6 );
+		if ( empty( $data['title'] ) ) {
+			return '';
 		}
-
-		$ua   = 'Mozilla/5.0 (PHP-StreamTitleFetcher)';
-		$opts = [
-			'http' => [
-				'method'  => 'GET',
-				'header'  => "Icy-MetaData: 1\r\nUser-Agent: $ua\r\n",
-				'timeout' => 6,
-			],
-			'ssl'  => [
-				'verify_peer'      => false,
-				'verify_peer_name' => false,
-			],
-		];
-
-		stream_context_set_default( $opts );
-
-		$stream = @fopen( $stream_url, 'r' );
-		if ( ! $stream ) {
-			return $result;
-		}
-
-		$icy_metaint     = - 1;
-		$meta_identifier = 'StreamTitle=';
-
-		$meta_data = stream_get_meta_data( $stream );
-		if ( ! empty( $meta_data['wrapper_data'] ) ) {
-			foreach ( $meta_data['wrapper_data'] as $header ) {
-				if ( stripos( $header, 'icy-metaint' ) !== false ) {
-					$tmp = explode( ':', $header, 2 );
-					if ( isset( $tmp[1] ) ) {
-						$icy_metaint = intval( trim( $tmp[1] ) );
-					}
-					break;
-				}
-			}
-		}
-
-		if ( $icy_metaint > 0 ) {
-			$buffer = stream_get_contents( $stream, 300, $icy_metaint );
-			if ( $buffer && ( $pos = stripos( $buffer, $meta_identifier ) ) !== false ) {
-				$title = substr( $buffer, $pos + strlen( $meta_identifier ) );
-				// find ending semicolon
-				$end = strpos( $title, ';' );
-				if ( $end !== false ) {
-					$title = trim( substr( $title, 0, $end ), " \t\n\r\0\x0B'\"" );
-				}
-				$result = $title;
-			}
-		}
-
-		@fclose( $stream );
-
-		return (string) $result;
+		return empty( $data['artist'] ) ? $data['title'] : $data['artist'] . ' - ' . $data['title'];
 	}
 
 	/**
@@ -400,27 +392,11 @@ class Radio_Player_Stream_Data {
 	 * @return array
 	 */
 	public function curl_get_json( string $url, int $timeout = 6, array $headers = [] ): array {
-		$ch = curl_init( $url );
-		if ( ! $ch ) {
+		$response = Radio_Player_Safe_HTTP::request( $url, 'GET', $timeout, array_merge( [ 'Accept: application/json' ], $headers ) );
+		if ( false === $response ) {
 			return [];
 		}
-		curl_setopt_array( $ch, [
-			CURLOPT_RETURNTRANSFER => true,
-			CURLOPT_FOLLOWLOCATION => true,
-			CURLOPT_TIMEOUT        => $timeout,
-			CURLOPT_CONNECTTIMEOUT => max( 3, (int) $timeout ),
-			CURLOPT_SSL_VERIFYHOST => 2,
-			CURLOPT_SSL_VERIFYPEER => true,
-			CURLOPT_HTTPHEADER     => array_merge( [ 'Accept: application/json' ], $headers ),
-			CURLOPT_USERAGENT      => 'Mozilla/5.0 (PHP-cURL)',
-		] );
-		$res = curl_exec( $ch );
-		curl_close( $ch );
-		if ( ! $res ) {
-			return [];
-		}
-		$data = json_decode( $res, true );
-
+		$data = json_decode( $response['body'], true );
 		return is_array( $data ) ? $data : [];
 	}
 
@@ -450,27 +426,15 @@ class Radio_Player_Stream_Data {
 	}
 
 	/**
-	 * Use WP HTTP API to get a response body (string) or false.
+	 * Use the pinned public-network transport to get a response body or false.
 	 *
 	 * @param string $url
 	 *
 	 * @return string|false
 	 */
 	public function get_remote_response( string $url ) {
-		$response = wp_remote_get( $url, [
-			'timeout' => 8,
-			'headers' => [
-				'Accept' => 'application/json',
-			],
-		] );
-		if ( is_wp_error( $response ) ) {
-			return false;
-		}
-		if ( wp_remote_retrieve_response_code( $response ) !== 200 ) {
-			return false;
-		}
-
-		return wp_remote_retrieve_body( $response );
+		$response = Radio_Player_Safe_HTTP::request( $url, 'GET', 8, [ 'Accept: application/json' ] );
+		return false !== $response && 200 === $response['status'] ? $response['body'] : false;
 	}
 
 	/**
@@ -499,17 +463,21 @@ class Radio_Player_Stream_Data {
 	}
 
 	/**
-	 * Determine Shoutcast by checking server headers (uses WP HTTP HEAD).
+	 * Determine Shoutcast by checking server headers (uses a pinned HTTP HEAD request).
 	 *
 	 * @return bool
 	 */
 	public function is_shoutcast_url(): bool {
+		if ( ! self::is_safe_stream_url( $this->url ) ) {
+			return false;
+		}
+
 		try {
-			$res = wp_remote_head( $this->url, [ 'timeout' => 3 ] );
-			if ( is_wp_error( $res ) ) {
+			$res = Radio_Player_Safe_HTTP::request( $this->url, 'HEAD', 3 );
+			if ( false === $res ) {
 				return false;
 			}
-			$headers = wp_remote_retrieve_headers( $res );
+			$headers = $res['headers'];
 			if ( ! $headers ) {
 				return false;
 			}
@@ -530,17 +498,21 @@ class Radio_Player_Stream_Data {
 	}
 
 	/**
-	 * Determine Icecast by checking server headers (uses WP HTTP HEAD).
+	 * Determine Icecast by checking server headers (uses a pinned HTTP HEAD request).
 	 *
 	 * @return bool
 	 */
 	public function is_icecast_url(): bool {
+		if ( ! self::is_safe_stream_url( $this->url ) ) {
+			return false;
+		}
+
 		try {
-			$res = wp_remote_head( $this->url, [ 'timeout' => 3 ] );
-			if ( is_wp_error( $res ) ) {
+			$res = Radio_Player_Safe_HTTP::request( $this->url, 'HEAD', 3 );
+			if ( false === $res ) {
 				return false;
 			}
-			$headers = wp_remote_retrieve_headers( $res );
+			$headers = $res['headers'];
 			if ( ! $headers ) {
 				return false;
 			}
@@ -565,21 +537,12 @@ class Radio_Player_Stream_Data {
 	 * @return string|false
 	 */
 	public function get_shoutcast_base_url() {
-		if ( preg_match( '/^(https?:\/\/[^\/:]+)(?::(\d+))?/', $this->url, $matches ) ) {
-			$base_url = $matches[1];
-			if ( ! empty( $matches[2] ) ) {
-				$base_url .= ':' . $matches[2];
-			} else {
-				// heuristic: if path contains '/radio' we guess :8000 (existing behavior preserved)
-				if ( strpos( $this->url, '/radio' ) !== false ) {
-					$base_url .= ':8000';
-				}
-			}
-
-			return $base_url;
+		$parsed = wp_parse_url( $this->url );
+		if ( empty( $parsed['scheme'] ) || empty( $parsed['host'] ) ) {
+			return false;
 		}
-
-		return false;
+		$port = isset( $parsed['port'] ) ? ':' . $parsed['port'] : ( strpos( $this->url, '/radio' ) !== false ? ':8000' : '' );
+		return $parsed['scheme'] . '://' . $parsed['host'] . $port;
 	}
 
 	/**

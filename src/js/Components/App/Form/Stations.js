@@ -5,6 +5,7 @@ import Uploader from "./Uploader";
 import {showProModal} from "../../../includes/functions";
 import {arrayMoveImmutable} from "array-move";
 import {SortableContainer, SortableElement} from "react-sortable-hoc";
+import StationExtras, {StreamTester} from "./StationExtras";
 
 
 const {useState, useContext, useEffect} = React;
@@ -79,14 +80,10 @@ const SortableItem = SortableElement(({
     );
 
     const plsWarning = (
-        <div className="notice-wrap notice-warning">
-            <i className="notice-icon dashicons dashicons-warning"></i>
+        <div className="notice-wrap notice-info">
+            <i className="notice-icon dashicons dashicons-info"></i>
             <div className="notice-content">
-                <p>{wp.i18n.__('Sorry, it looks like the provided URL is a .pls file. In order to play the radio station, please use the direct stream URL instead of the .pls file.', 'radio-player')}</p>
-                <p>{wp.i18n.__('The direct stream URL should be something like:', 'radio-player')} <a
-                    href={stream.replace(/\/(listen)?\.pls/, '/;')}
-                    target={'_blank'}>{stream.replace(/\/(listen)?\.pls/, '/;')}</a>
-                </p>
+                <p>{wp.i18n.__('This is a playlist file. Radio Player will use the stream inside it automatically when you save or test the stream.', 'radio-player')}</p>
             </div>
         </div>
     );
@@ -212,7 +209,9 @@ const SortableItem = SortableElement(({
 
                                 {!!stream.match(/http:/) && !httpPlayer && !isHTTP && httpWarning}
 
-                                {!!stream.match(/\.pls/) && plsWarning}
+                                {!!stream.match(/\.(pls|m3u|xspf|asx)(\?|$)/i) && plsWarning}
+
+                                <StreamTester station={value} onChange={handleChange}/>
                             </div>
 
                             {'stream' === source_type &&
@@ -254,10 +253,10 @@ const SortableItem = SortableElement(({
                         </div>
                     </div>
 
-                    {/*--- Playlist ---*/}
-                    {'skin12' === skin &&
+                    {/*--- Categories ---*/}
+                    {length > 1 &&
                         <div className="form-group">
-                            <span className={'form-label'}>{wp.i18n.__('Playlist', 'radio-player')}</span>
+                            <span className={'form-label'}>{wp.i18n.__('Categories', 'radio-player')}</span>
 
                             <div className="form-field">
 
@@ -271,13 +270,15 @@ const SortableItem = SortableElement(({
                                     }}
                                     onCreateOption={handleCreate}
                                     value={playlist}
-                                    placeholder={wp.i18n.__("Select or create a playlist", "radio-player")}
+                                    placeholder={wp.i18n.__("Select or create a category", "radio-player")}
                                 />
 
-                                <p className="description">{wp.i18n.__('Create a playlist or select an existing playlist.', 'radio-player')}</p>
+                                <p className="description">{wp.i18n.__('Group stations (e.g. genre or language). Listeners can filter the station list by category.', 'radio-player')}</p>
                             </div>
                         </div>
                     }
+
+                    <StationExtras station={value} onChange={handleChange}/>
                 </div>
             }
         </div>
@@ -302,7 +303,7 @@ const SortableList = SortableContainer(({
 
                 return (
                     <SortableItem
-                        key={index}
+                        key={value.uid || index}
                         length={items.length}
                         skin={skin}
                         options={options}

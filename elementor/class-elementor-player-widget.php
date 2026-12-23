@@ -84,8 +84,9 @@ class Radio_Player_Elementor_Widget extends Widget_Base {
 	public function render() {
 		$settings = $this->get_settings_for_display();
 
-		$id    = ! empty( $settings['player_id'] ) ? $settings['player_id'] : 0;
-		$align = ! empty( $settings['align'] ) ? $settings['align'] : 'center';
+		$id    = ! empty( $settings['player_id'] ) ? absint( $settings['player_id'] ) : 0;
+		$align = ! empty( $settings['align'] ) ? sanitize_key( $settings['align'] ) : 'center';
+		$align = in_array( $align, [ 'left', 'center', 'right' ], true ) ? $align : 'center';
 
 		if ( empty( $id ) ) {
 			$html = '<p style="padding: 20px;border: 1px solid #ddd;margin: 20px;font-size: 1.5rem;font-weight: bold;border-radius: 0.3rem;text-align: center;">' . esc_html__( 'Please select a player.', 'radio-player' ) . '</p>';
@@ -93,7 +94,7 @@ class Radio_Player_Elementor_Widget extends Widget_Base {
 			echo wp_kses( $html, wp_kses_allowed_html( 'post' ) );
 
 		} else {
-			$html = sprintf( '<div class="align%s">%s</div>', $align, do_shortcode( "[radio_player id=$id]" ) );
+			$html = sprintf( '<div class="align%s">%s</div>', esc_attr( $align ), do_shortcode( sprintf( '[radio_player id="%d"]', $id ) ) );
 
 			echo wp_kses( $html, wp_kses_allowed_html( 'post' ) );
 		}

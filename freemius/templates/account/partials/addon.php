@@ -226,7 +226,18 @@
         $buttons = array();
         $is_license_activation_added = false;
 
-        if ( $is_addon_activated ) {
+        /**
+         * An active add-on that is not connected yet (for example while its license is being
+         * activated) has no instance in $fs_addon. Use the loaded instance when there is one,
+         * and skip the license buttons when there is none, instead of calling methods on false.
+         *
+         * Local patch for the Radio Player plugins. Re-apply after updating the SDK.
+         */
+        if ( $is_addon_activated && ! is_object( $fs_addon ) ) {
+            $fs_addon = freemius( $addon_id );
+        }
+
+        if ( $is_addon_activated && is_object( $fs_addon ) ) {
             if ( ! $is_whitelabeled ) {
                 if ( $is_paying ) {
                     $buttons[] = fs_ui_get_action_button(

@@ -7,21 +7,13 @@
 @import "components/notice";
 @import "components/chart-widget";
 @import "components/statistics";
+@import "components/statistics3";
 @import "components/datepicker";
+@import "components/rp";
+@import "components/admin3";
+@import "components/dashboard";
+@import "components/setup";
 
-@import "components/player/player";
-@import "components/player/skin1";
-@import "components/player/skin2";
-@import "components/player/skin3";
-@import "components/player/skin4";
-@import "components/player/skin5";
-@import "components/player/skin6";
-@import "components/player/skin7";
-@import "components/player/skin8";
-@import "components/player/skin9";
-@import "components/player/skin10";
-@import "components/player/skin11";
-@import "components/player/skin12";
 
 
 .menu-top#toplevel_page_radio-player {
@@ -136,4 +128,7 @@ body.radio-player_page_radio-player-settings, {
 
   }
 
-}
+}@import "components/builder";
+@import "components/players";
+@import "components/dialog";
+@import "components/settings3";

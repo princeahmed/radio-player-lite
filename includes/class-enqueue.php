@@ -19,6 +19,15 @@ class Radio_Player_Enqueue {
 		}
 
 		add_action('admin_enqueue_scripts', [$this, 'admin_enqueue']);
+
+		// Plugin pages don't need the 15-second heartbeat; fewer background requests keep pages snappy.
+		add_filter('heartbeat_settings', function ($settings) {
+			$page = isset($_GET['page']) ? sanitize_key(wp_unslash($_GET['page'])) : '';
+			if (0 === strpos($page, 'radio-player')) {
+				$settings['interval'] = 60;
+			}
+			return $settings;
+		});
 	}
 
 	/**
@@ -31,10 +40,10 @@ class Radio_Player_Enqueue {
 	 */
 	public function frontend_scripts() {
 
-		wp_enqueue_style('radio-player', RADIO_PLAYER_ASSETS . '/css/frontend.css', [], RADIO_PLAYER_VERSION);
-		wp_add_inline_style('radio-player', $this->get_custom_css());
+		wp_enqueue_style('radio-player-frontend', RADIO_PLAYER_ASSETS . '/css/frontend.css', [], RADIO_PLAYER_VERSION);
+		wp_add_inline_style('radio-player-frontend', $this->get_custom_css());
 
-		wp_style_add_data('radio-player', 'rtl', 'replace');
+		wp_style_add_data('radio-player-frontend', 'rtl', 'replace');
 
 		$deps = [
 			'react',
@@ -48,13 +57,13 @@ class Radio_Player_Enqueue {
 		$deps[] = 'radio-player-hls';
 
 		/* enqueue frontend script */
-		wp_enqueue_script('radio-player', RADIO_PLAYER_ASSETS . '/js/frontend.js', $deps, RADIO_PLAYER_VERSION, true);
+		wp_enqueue_script('radio-player-frontend', RADIO_PLAYER_ASSETS . '/js/frontend.js', $deps, RADIO_PLAYER_VERSION, true);
 
 		/* localized script attached to 'wp-radio' */
-		wp_localize_script('radio-player', 'radioPlayer', $this->get_localized_data());
+		wp_localize_script('radio-player-frontend', 'radioPlayer', $this->get_localized_data());
 
 		// set js translation text-domain
-		wp_set_script_translations('radio-player', 'radio-player', RADIO_PLAYER_PATH . '/languages');
+		wp_set_script_translations('radio-player-frontend', 'radio-player', RADIO_PLAYER_PATH . '/languages');
 
 		do_action('radio_player/frontend_scripts');
 	}
@@ -70,7 +79,6 @@ class Radio_Player_Enqueue {
 	public function admin_enqueue($hook) {
 
 		//admin styles
-		wp_enqueue_style('sweetalert2', RADIO_PLAYER_ASSETS . '/vendor/sweetalert2/sweetalert2.min.css');
 
 		wp_enqueue_style('radio-player-admin', RADIO_PLAYER_ASSETS . '/css/admin.css', ['wp-components',], RADIO_PLAYER_VERSION);
 		wp_style_add_data('radio-player-admin', 'rtl', 'replace');
@@ -80,12 +88,11 @@ class Radio_Player_Enqueue {
 			'wp-element',
 			'wp-components',
 			'wp-util',
+			'wp-api-fetch',
 		);
 
 		$page = isset($_GET['page']) ? wp_unslash($_GET['page']) : '';
 
-		wp_register_script('sweetalert2', RADIO_PLAYER_ASSETS . '/vendor/sweetalert2/sweetalert2.min.js', [], '11.4.8', true);
-		$deps[] = 'sweetalert2';
 
 		if ('radio-player' == $page) {
 			wp_enqueue_media();
@@ -110,9 +117,6 @@ class Radio_Player_Enqueue {
 			wp_enqueue_script('radio-player-chart', RADIO_PLAYER_ASSETS . '/vendor/Chart.bundle.min.js', ['jquery-ui-datepicker'], '2.8.0', true);
 		}
 
-		if ('radio-player-getting-started' == $page) {
-			wp_enqueue_script('freemius-checkout', RADIO_PLAYER_ASSETS . '/vendor/freemius-checkout.js', ['jquery'], false, true);
-		}
 
 
 		wp_register_script('radio-player-hls', RADIO_PLAYER_ASSETS . '/vendor/hls.min.js', [], false, true);
@@ -129,6 +133,30 @@ class Radio_Player_Enqueue {
 		do_action('radio_player/admin_scripts', $hook, $page);
 	}
 
+	/**
+	 * Popups open on the site's own address. Only a secure site that still has http:// streams and no relay
+	 * for them (Proxy add-on) falls back to an http:// popup, the one place where those streams can play.
+	 */
+	private static function popup_base() {
+		$url = site_url();
+
+		if ( 0 !== strpos( $url, 'https://' ) ) {
+			return $url;
+		}
+
+		if ( defined( 'RADIO_PLAYER_PROXY_VERSION' ) && radio_player_get_setting( 'httpPlayer' ) ) {
+			return $url;
+		}
+
+		foreach ( (array) Radio_Player_Stations::all() as $station ) {
+			if ( is_array( $station ) && 0 === stripos( (string) ( $station['stream'] ?? '' ), 'http://' ) ) {
+				return 'http://' . substr( $url, 8 );
+			}
+		}
+
+		return $url;
+	}
+
 	public function get_localized_data($hook = null) {
 
 		$data = array(
@@ -136,8 +164,12 @@ class Radio_Player_Enqueue {
 			'admin_url'              => admin_url(),
 			'ajax_url'               => admin_url('admin-ajax.php'),
 			'site_url'               => home_url(),
-			'popup_url'              => str_replace('https', 'http', site_url()),
+			'timezone'               => wp_timezone_string(),
+			'popup_url'              => self::popup_base(),
 			'nonce'                  => wp_create_nonce('radio-player'),
+			'rest_url'               => esc_url_raw(rest_url('radio-player/v1/')),
+			'version'                => RADIO_PLAYER_VERSION,
+			'is_ssl'                 => is_ssl(),
 			'isPro'                  => rp_fs()->can_use_premium_code__premium_only(),
 			'settings'               => radio_player_get_settings(),
 			'can_ads_player'         => function_exists('rpa_fs') && rpa_fs()->can_use_premium_code__premium_only(),
@@ -146,16 +178,21 @@ class Radio_Player_Enqueue {
 
 		if (is_admin()) {
 			$data['is_admin']        = is_admin();
+			$data['rest_nonce']      = wp_create_nonce('wp_rest');
+			$data['admin_email']     = current_user_can('manage_options') ? get_option('admin_email') : '';
+			$data['metadataProviders'] = array_map(function ($p) {
+				return $p['label'];
+			}, Radio_Player_Metadata::providers());
 			$data['upgrade_url']     = rp_fs()->get_upgrade_url();
 			$data['addons_url']      = rp_fs()->get_addons_url();
-			$data['showReviewPopup'] = current_user_can('manage_options') && 'off' != get_option('radio_player_rating_notice') && 'off' != get_transient('radio_player_rating_notice_interval');
 		} else {
 			if (! empty(radio_player_get_setting('stickyTriggers'))) {
 				$data['players'] = radio_player_get_players();
 			}
 		}
 
-		return $data;
+		// Add-ons add their own data here (ads, relay links).
+		return apply_filters('radio_player/localized_data', $data, $hook);
 	}
 
 	public function get_custom_css() {

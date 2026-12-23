@@ -1,0 +1,238 @@
+{
+  "name": "radio-player/divi-history",
+  "d4Shortcode": "radio_player_d5_history",
+  "moduleClassName": "radio_player_d5_history",
+  "moduleOrderClassName": "radio_player_d5_history",
+  "title": "Radio Player: Song History",
+  "titles": "Radio Player: Song History",
+  "description": "Recently played songs of a station (PRO).",
+  "moduleIcon": "radio-player/history",
+  "category": "module",
+  "attributes": {
+    "module": {
+      "type": "object",
+      "selector": "{{selector}}",
+      "default": {
+        "meta": {
+          "adminLabel": {
+            "desktop": {
+              "value": "Radio Player: Song History"
+            }
+          }
+        }
+      },
+      "settings": {
+        "meta": {
+          "meta": {}
+        },
+        "advanced": {
+          "html": {}
+        },
+        "decoration": {
+          "animation": {},
+          "attributes": {},
+          "background": {},
+          "border": {},
+          "boxShadow": {},
+          "conditions": {},
+          "disabledOn": {},
+          "filters": {},
+          "interactions": {},
+          "layout": {},
+          "order": {},
+          "overflow": {},
+          "position": {},
+          "scroll": {},
+          "sizing": {},
+          "spacing": {},
+          "sticky": {},
+          "transform": {},
+          "transition": {},
+          "zIndex": {}
+        }
+      }
+    },
+    "player": {
+      "type": "object",
+      "selector": "{{selector}} .radio_player_d5_inner",
+      "default": {
+        "advanced": {
+          "limit": {
+            "desktop": {
+              "value": "10"
+            }
+          },
+          "layout": {
+            "desktop": {
+              "value": "list"
+            }
+          },
+          "search": {
+            "desktop": {
+              "value": "off"
+            }
+          }
+        }
+      },
+      "settings": {
+        "advanced": {
+          "player": {
+            "groupType": "group-item",
+            "item": {
+              "groupSlug": "contentPlayer",
+              "attrName": "player.advanced.player",
+              "label": "Player",
+              "description": "Choose one of the players you built in Radio Player.",
+              "priority": 5,
+              "render": true,
+              "category": "basic_option",
+              "features": {
+                "responsive": false,
+                "hover": false,
+                "sticky": false,
+                "preset": "content"
+              },
+              "component": {
+                "type": "field",
+                "name": "divi/select",
+                "props": {
+                  "options": {}
+                }
+              }
+            }
+          },
+          "station": {
+            "groupType": "group-item",
+            "item": {
+              "groupSlug": "contentPlayer",
+              "attrName": "player.advanced.station",
+              "label": "Station",
+              "description": "Show one station, or leave it on all stations of the player.",
+              "priority": 10,
+              "render": true,
+              "category": "basic_option",
+              "features": {
+                "responsive": false,
+                "hover": false,
+                "sticky": false,
+                "preset": "content"
+              },
+              "component": {
+                "type": "field",
+                "name": "divi/select",
+                "props": {
+                  "options": {}
+                }
+              }
+            }
+          },
+          "limit": {
+            "groupType": "group-item",
+            "item": {
+              "groupSlug": "contentPlayer",
+              "attrName": "player.advanced.limit",
+              "label": "Songs to show",
+              "description": "How many songs to list, from 3 to 100.",
+              "priority": 15,
+              "render": true,
+              "category": "basic_option",
+              "features": {
+                "responsive": false,
+                "hover": false,
+                "sticky": false,
+                "preset": "content"
+              },
+              "component": {
+                "type": "field",
+                "name": "divi/text"
+              }
+            }
+          },
+          "layout": {
+            "groupType": "group-item",
+            "item": {
+              "groupSlug": "contentPlayer",
+              "attrName": "player.advanced.layout",
+              "label": "Style",
+              "description": "List, grid or compact rows.",
+              "priority": 20,
+              "render": true,
+              "category": "basic_option",
+              "features": {
+                "responsive": false,
+                "hover": false,
+                "sticky": false,
+                "preset": "content"
+              },
+              "component": {
+                "type": "field",
+                "name": "divi/select",
+                "props": {
+                  "options": {
+                    "list": {
+                      "label": "List"
+                    },
+                    "grid": {
+                      "label": "Grid"
+                    },
+                    "compact": {
+                      "label": "Compact"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "search": {
+            "groupType": "group-item",
+            "item": {
+              "groupSlug": "contentPlayer",
+              "attrName": "player.advanced.search",
+              "label": "Search and date filter",
+              "description": "Let visitors search the list and pick a date.",
+              "priority": 25,
+              "render": true,
+              "category": "basic_option",
+              "features": {
+                "responsive": false,
+                "hover": false,
+                "sticky": false,
+                "preset": "content"
+              },
+              "component": {
+                "type": "field",
+                "name": "divi/toggle",
+                "props": {
+                  "options": {
+                    "off": "No",
+                    "on": "Yes"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "customCssFields": {},
+  "settings": {
+    "content": "auto",
+    "design": "auto",
+    "advanced": "auto",
+    "groups": {
+      "contentPlayer": {
+        "panel": "content",
+        "priority": 5,
+        "groupName": "contentPlayer",
+        "multiElements": true,
+        "component": {
+          "name": "divi/composite",
+          "props": {
+            "groupLabel": "Radio Player"
+          }
+        }
+      }
+    }
+  }
+}

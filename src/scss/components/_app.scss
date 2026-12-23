@@ -736,19 +736,19 @@
             }
           }
 
-          &.tab-skins {
+          &.tab-skins, &.tab-design {
             .tab-icon {
               mask: url("../images/tabs/skins.svg") no-repeat center / contain;
             }
           }
 
-          &.tab-controls {
+          &.tab-controls, &.tab-features {
             .tab-icon {
               mask: url("../images/tabs/controls.svg") no-repeat center / contain;
             }
           }
 
-          &.tab-appearance {
+          &.tab-appearance, &.tab-behavior {
             .tab-icon {
               mask: url("../images/tabs/appearance.svg") no-repeat center / contain;
             }
@@ -794,7 +794,7 @@
         align-items: flex-start;
         width: 100%;
         margin-bottom: 15px;
-        background: #F7F8FA;
+        background: #f8f9f7;
         padding: 15px 20px;
         border-radius: 7px;
 
@@ -1203,7 +1203,7 @@
           cursor: pointer;
           position: relative;
           overflow: hidden;
-          background: #F7F8FA;
+          background: #f8f9f7;
 
           &:nth-child(3n) {
             margin-right: 0;
@@ -1793,7 +1793,7 @@
   margin-bottom: 15px;
   border: 1px solid rgba(#5CB85C, .5);
   border-radius: 5px;
-  background: #F7F8FA;
+  background: #f8f9f7;
 
   .station-item-header {
     display: flex;

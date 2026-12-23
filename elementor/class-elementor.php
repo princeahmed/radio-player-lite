@@ -25,6 +25,12 @@ class Radio_Player_Elementor {
 		require RADIO_PLAYER_PATH . '/elementor/class-elementor-player-widget.php';
 
 		$widgets_manager->register( new Radio_Player_Elementor_Widget() );
+
+		require_once RADIO_PLAYER_PATH . '/elementor/class-elementor-widgets.php';
+
+		$widgets_manager->register( new Radio_Player_Elementor_Now_Playing_Widget() );
+		$widgets_manager->register( new Radio_Player_Elementor_History_Widget() );
+		$widgets_manager->register( new Radio_Player_Elementor_Schedule_Widget() );
 	}
 
 	public static function instance() {

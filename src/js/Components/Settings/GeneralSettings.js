@@ -1,119 +1,86 @@
-const {
-    RangeControl,
-    FormToggle,
-    SelectControl,
-    __experimentalRadio: Radio,
-    __experimentalRadioGroup: RadioGroup,
+import {Field, Toggle, SectionHeader} from "./Field";
 
-} = wp.components;
+const {RangeControl} = wp.components;
+const {__, sprintf} = wp.i18n;
 
-export default function PlayerSettings({data, setData}) {
-
-    const {
-        resumeLocalPlayback = true,
-        volume = 80,
-        metadataRefreshFrequency = 60,
-        metaDataTextSpeed = 10,
-    } = data;
+export default function PlaybackSettings({data, setData}) {
+    const {volume = 80, persistentPlayback = false, persistentExclude = '', autoplay = false, autoplayTarget = 'player', autoplayPlayer = 0} = data;
+    const isPro = !!radioPlayer.isPro;
+    const players = (typeof radioPlayerPlayers !== 'undefined' && Array.isArray(radioPlayerPlayers) ? radioPlayerPlayers : []).filter(Boolean);
+    const set = patch => setData(d => ({...d, ...patch}));
 
     return (
         <div className="tab-content">
+            <SectionHeader icon="general" title={__('Playback', 'radio-player')}/>
 
-            <div className="settings-header">
+            <Field label={__('Autoplay', 'radio-player')} pro description={__('Start one player when a page opens. Only one player can autoplay at a time.', 'radio-player')}>
+                <div className="rp-autoplay">
+                    <label className="rp-autoplay__toggle">
+                        <Toggle data={data} setData={setData} name="autoplay" pro/>
+                        <span>{__('Autoplay on page load', 'radio-player')}</span>
+                    </label>
 
-                <img src={`${radioPlayer.plugin_url}/assets/images/settings/general.svg`}/>
+                    {autoplay && isPro && (
+                        <>
+                            <div className="rp-autoplay__label">{__('Player that starts', 'radio-player')}</div>
+                            <div className="rp-autoplay__options" role="radiogroup" aria-label={__('Player that starts', 'radio-player')}>
+                                {[
+                                    {value: 'any', title: __('All players', 'radio-player'), desc: __('The first player on each page starts.', 'radio-player')},
+                                    {value: 'sticky', title: __('Sticky player', 'radio-player'), desc: __('Starts on every page that shows the sticky player.', 'radio-player')},
+                                    {value: 'player', title: __('A specific player', 'radio-player'), desc: __('Starts wherever that player is placed.', 'radio-player')},
+                                ].map(o => (
+                                    <label key={o.value} className={`rp-autoplay__option ${autoplayTarget === o.value ? 'is-on' : ''}`}>
+                                        <input type="radio" name="rp-autoplay-target" value={o.value} checked={autoplayTarget === o.value} onChange={() => set({autoplayTarget: o.value})}/>
+                                        <span><b>{o.title}</b><small>{o.desc}</small></span>
+                                    </label>
+                                ))}
+                            </div>
 
-                <span>{wp.i18n.__('General Settings', 'radio-player')}</span>
-            </div>
+                            {autoplayTarget === 'player' && (
+                                <select className="rp-autoplay__select" value={autoplayPlayer || ''} onChange={e => set({autoplayPlayer: parseInt(e.target.value, 10) || 0})} aria-label={__('Player', 'radio-player')}>
+                                    <option value="">{__('Choose a player…', 'radio-player')}</option>
+                                    {players.map(p => <option key={p.id} value={p.id}>{p.title || sprintf(__('Player #%d', 'radio-player'), p.id)}</option>)}
+                                </select>
+                            )}
+                            {autoplayTarget === 'sticky' && !radioPlayer.settings?.stickyPlayer && !data.stickyPlayer && (
+                                <p className="rp-autoplay__warn">{__('No sticky player is set yet. Choose one under Sticky Player.', 'radio-player')}</p>
+                            )}
+                        </>
+                    )}
 
-            {/* Resume Local Playback */}
-            <div className="setting-field">
-                <h4 className={`setting-field-label`}>{wp.i18n.__('Resume Local Playback', 'radio-player')}</h4>
-
-                <div className={`setting-field-content `}>
-
-                    <div className={`input-group`}>
-                        <FormToggle
-                            checked={resumeLocalPlayback}
-                            onChange={() => {
-
-                                setData(data => ({...data, resumeLocalPlayback: !resumeLocalPlayback}))
-                            }}
-                        />
-                    </div>
-
-
-                    <p className="description">{wp.i18n.__('Enable to resume playback from the last position when playing local audio files.', 'radio-player')}</p>
-
+                    <p className="rp-autoplay__note">{__('Most browsers block sound until the visitor clicks once. The player then starts on that first click or key press.', 'radio-player')}</p>
                 </div>
-            </div>
+            </Field>
 
-            {/* Metadata Refresh Frequency */}
-            <div className="setting-field">
-                <label>{wp.i18n.__('Metadata Refresh Frequency', 'radio-player')}</label>
-                <div className="input-group">
-                    <SelectControl
-                        value={metadataRefreshFrequency}
-                        onChange={metadataRefreshFrequency => setData(data => ({...data, metadataRefreshFrequency}))}
-                        options={[
-                            {label: wp.i18n.__('Never', 'radio-player'), value: 'never'},
-                            {label: wp.i18n.__('30 seconds', 'radio-player'), value: 30},
-                            {label: wp.i18n.__('1 minute', 'radio-player'), value: 60},
-                            {label: wp.i18n.__('5 minutes', 'radio-player'), value: 120},
-                            {label: wp.i18n.__('10 minutes', 'radio-player'), value: 600},
-                        ]}
-                        __next40pxDefaultSize={true}
-                        __nextHasNoMarginBottom={true}
+            <Field label={__('Default volume', 'radio-player')} description={__('Starting volume for new listeners. Returning listeners keep their own level.', 'radio-player')}>
+                <RangeControl value={volume} onChange={v => setData(d => ({...d, volume: v}))} min={0} max={100} step={5} allowReset resetFallbackValue={80} __nextHasNoMarginBottom/>
+            </Field>
 
-                    />
+            <Field label={__('Auto-reconnect', 'radio-player')} description={__('When a stream drops or stalls, retry automatically (and try backup URLs) instead of stopping.', 'radio-player')}>
+                <Toggle data={data} setData={setData} name="autoReconnect" def/>
+            </Field>
 
-                    <p className="description">{wp.i18n.__('Set the frequency to refresh the metadata of the current song title.', 'radio-player')}</p>
-                </div>
-            </div>
+            <Field label={__('Resume audio files', 'radio-player')} description={__('Continue local audio files from where the listener stopped.', 'radio-player')}>
+                <Toggle data={data} setData={setData} name="resumeLocalPlayback" def/>
+            </Field>
 
-            {/*--- Metadata Scrolling Speed ---*/}
-            {'never' !== metadataRefreshFrequency &&
-                <div className="setting-field">
-                    <h4 className={`setting-field-label`}>{wp.i18n.__('Metadata Scrolling Speed', 'radio-player')}</h4>
+            <Field label={__('Keyboard shortcuts', 'radio-player')} description={__('Space or K: play/pause · M: mute · Arrow keys (when a player has focus): volume and station.', 'radio-player')}>
+                <Toggle data={data} setData={setData} name="keyboardShortcuts" def/>
+            </Field>
 
-                    <div className="input-group">
+            <Field label={__('Announce song changes', 'radio-player')} description={__('Screen readers announce each new song while playing.', 'radio-player')}>
+                <Toggle data={data} setData={setData} name="announceTracks"/>
+            </Field>
 
-                        <RadioGroup
-                            label={wp.i18n.__('Metadata Scrolling Speed', 'radio-player')}
-                            checked={metaDataTextSpeed.toString()}
-                            onChange={(value) => setData(data => ({...data, metaDataTextSpeed: value}))}
-                            className="radio-player-radio-group"
-                        >
-                            <Radio value="disabled">{wp.i18n.__('Disabled', 'radio-player')}</Radio>
-                            <Radio value="20">{wp.i18n.__('Slow', 'radio-player')}</Radio>
-                            <Radio value="10">{wp.i18n.__('Medium', 'radio-player')}</Radio>
-                            <Radio value="5">{wp.i18n.__('Fast', 'radio-player')}</Radio>
-                        </RadioGroup>
+            <Field label={__('Keep playing across pages', 'radio-player')} pro description={__('Experimental. While audio plays, internal links load without a full page reload so the music never stops. Pages that fail to load this way fall back to a normal reload. Test with your theme and plugins before enabling on a live site.', 'radio-player')}>
+                <Toggle data={data} setData={setData} name="persistentPlayback" pro/>
+            </Field>
 
-                        <p className="description">{wp.i18n.__('Adjust the scrolling speed of the current song title text.', 'radio-player')}</p>
-                    </div>
-                </div>
-            }
-
-            {/* Default Volume */}
-            <div className="setting-field">
-                <label>{wp.i18n.__('Default Volume', 'radio-player')}</label>
-                <div className="input-group">
-                    <RangeControl
-                        value={volume}
-                        onChange={volume => setData(data => ({...data, volume}))}
-                        min={0}
-                        max={100}
-                        step={5}
-                        allowReset={true}
-                        resetFallbackValue={80}
-                        __next40pxDefaultSize={true}
-                        __nextHasNoMarginBottom={true}
-                    />
-                    <p className="description">{wp.i18n.__('Set the default initial volume level for the radio player.', 'radio-player')}</p>
-                </div>
-            </div>
-
+            {persistentPlayback && radioPlayer.isPro && (
+                <Field label={__('Always reload these links', 'radio-player')} description={__('One per line: a URL part (e.g. /checkout) or a CSS selector (e.g. .no-ajax a). Admin, login, cart and file links always reload.', 'radio-player')}>
+                    <textarea rows={4} className="large-text code" value={persistentExclude} onChange={e => setData(d => ({...d, persistentExclude: e.target.value}))}/>
+                </Field>
+            )}
         </div>
-    )
+    );
 }

@@ -1,6 +1,11 @@
+import "./includes/dialog";
+import initTooltips from "./includes/tooltip";
+import describeAdminButton from "./includes/admin-tips";
 import App from "./Components/App";
 import Settings from "./Components/Settings";
 import Statistics from "./Components/Statistics";
+import Dashboard from "./Components/Dashboard";
+import Setup from "./Components/Setup";
 import ChartWidget from "./Components/Statistics/ChartWidget";
 import {showNotification, showProModal} from "./includes/functions";
 
@@ -8,7 +13,14 @@ import {showNotification, showProModal} from "./includes/functions";
 
     const app = {
         init: () => {
+            // Styled tooltips on every button of the plugin's own screens.
+            const ours = /radio-player/.test(document.body.className);
+            initTooltips({
+                scope: ours ? '#wpbody-content, .rp-popover__menu--portal, .rp-psheet' : '#radio_player_chart, .rp-popover__menu--portal',
+                describe: ours ? describeAdminButton : null,
+            });
             app.initApp();
+            app.initDashboard();
 
             app.initSettings();
             app.initStatistics();
@@ -112,6 +124,20 @@ import {showNotification, showProModal} from "./includes/functions";
                 ReactDOM.render(<App isAddNew={isAddNew}/>, appElement);
             }
 
+        },
+
+        initDashboard: () => {
+            const el = document.getElementById('radio-player-dashboard');
+
+            if (el) {
+                ReactDOM.render(<Dashboard/>, el);
+            }
+
+            const setupEl = document.getElementById('radio-player-setup');
+
+            if (setupEl) {
+                ReactDOM.render(<Setup/>, setupEl);
+            }
         },
 
         initSettings: () => {

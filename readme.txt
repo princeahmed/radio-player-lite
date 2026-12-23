@@ -1,10 +1,10 @@
 === Radio Player - Live Shoutcast, Icecast and Any Audio Stream Player ===
 Contributors: softlab, princeahmed
 Tags: radio player, shoutcast, icecast, stream, audio
-Requires at least: 5.0
-Tested up to: 6.9
-Requires PHP: 7.0
-Stable tag: 2.0.92
+Requires at least: 5.9
+Tested up to: 7.1.5
+Requires PHP: 7.4
+Stable tag: 3.0.2
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -17,11 +17,14 @@ The Radio Player plugin is a simple and efficient solution for adding live-strea
 With this plugin, you can easily broadcast live radio stations, podcasts, and other audio content. The plugin is highly customizable, with features such as a customizable player, playlist management, and more, making it a powerful tool for any website looking to enhance its audio streaming capabilities.
 
 == 🎥 VIDEO OVERVIEW ==
-https://youtu.be/60puFspgnK8
+https://youtu.be/jcM5ZzFOHfk
 
-🌐 [Try Live Demo](https://demo.softlabbd.com/?product=radio-player) | 🚀 [Get PRO](https://softlabbd.com/radio-player/)
+ 🚀 [Get PRO](https://softlabbd.com/radio-player/)
 
 == 🔥 RADIO PLAYER FEATURES: ==
+
+**🆕 New in 3.0**
+A full rebuild around the listener: 12 layouts and 12 colour styles, a setup wizard, a smarter Now Playing engine with artwork lookup, sleep timer, sharing, "find this song" links, auto-reconnect and a stream tester. Add the player with a shortcode, a block, or a module in Elementor, Divi, Beaver Builder, WPBakery or Bricks. PRO adds track history with Recently Played, a program schedule, favorites, quality switching and playback that continues across pages.
 
 **🎵 Shortcode Player**
 Allows you to easily embed a radio player anywhere on your website using a simple shortcode.
@@ -50,11 +53,17 @@ Allows you to add custom CSS code to further customize the player and make it fi
 **🔁 Multiple Instances**
 Allows you to add multiple instances of the player on a single page or post.
 
-**🏗️ Gutenberg Block**
-Comes with a Gutenberg block for easy integration with the WordPress block editor to add the player to any page or post.
+**🚀 Setup Wizard**
+Paste your stream link, check that it plays, choose a look and publish. Your first player is on air in three steps.
 
-**🔌 Elementor Widget**
-Comes with an Elementor widget for easy integration with the popular Elementor page builder plugin to add the player to any page or post.
+**🏗️ Gutenberg Blocks**
+Comes with blocks for the WordPress block editor: Radio Player, Now Playing, Song History and Program Schedule.
+
+**🔌 Page Builder Modules**
+Add the player, Now Playing, Song History and Program Schedule as native widgets or modules in Elementor, Divi (4 and 5), Beaver Builder, WPBakery and Bricks, plus classic widgets for sidebars.
+
+**🧩 Integrations Screen**
+Radio Player > Settings > Integrations lists every way to show the player, with steps for each page builder and an "Add to a page" button.
 
 
 
@@ -75,8 +84,8 @@ Comes with multiple player skins, allowing you to choose the look and feel that 
 **🕗 Player Display Schedule**
 Allows you to schedule the player to display at specific times.
 
-**🕰️ Recent Play History**
-Keeps track of the tracks played by the radio station and displays them to the user.
+**🕰️ Track History & Recently Played**
+Records every song each station plays, shows a Recently Played panel in the player, and adds top tracks and artists plus a searchable song log to Statistics, and a history widget for your site.
 
 **🎤 Artist Name**
 Displays the artist name of the current track being played on the radio station.
@@ -91,7 +100,7 @@ Allows you to add and play multiple radio stations on your website.
 Displays a playlist of the tracks being played on the selected radio station.
 
 **📊 Play Statistics**
-Keeps track of the number of times each track has been played.
+Tracks plays, listening time, listeners and the most played songs and artists.
 
 **📧 Statistics Email Report**
 Sends a report to the specified email address with the statistics of each track played on the radio station.
@@ -118,16 +127,16 @@ Provides a player embed code that you can use to display the player to any websi
 == 🎯 Basic Usage ==
 
 **🎧 Add a New Player**
-To play a radio station, you first need to add a new player. You can do this by navigating to the Radio Player page on your WordPress dashboard and clicking the Add New button. Here, you can enter the player details, such as the name, audio source, and player skin.
+Go to Radio Player > Players and click New player. Paste your stream link, check that it plays, then choose a layout, colours and features in the player builder. On a new site, the setup wizard walks you through the same steps.
 
 **💻 Display the Player**
-After adding a new player, you can display it on your website in various ways. The simplest way is to use the [radio_player id="player_id"] shortcode, where player_id is the ID of the player you want to display. You can also display the player on any page or post by using the Radio Player Gutenberg block or Elementor widget.
+Click Place on site in the player builder to add the player to a new page, an existing page or every page. You can also use the [radio_player id="player_id"] shortcode, the Radio Player block, or a module in Elementor, Divi, Beaver Builder, WPBakery or Bricks. Radio Player > Settings > Integrations lists every option with steps.
 
 **📌 Display the Sticky Player**
-To display the sticky player, you first need to select the player that you want to use as the sticky player from the Radio Player > Settings > Sticky Player Settings page. Here, you can also choose to display the sticky player only on specific pages by excluding them from the settings.
+Go to Radio Player > Settings > Sticky player, turn it on and choose the player to use. You can also choose the pages where the sticky player appears.
 
 **🌐 Play HTTP Streams**
-If you want to play HTTP streams on your website, you need to enable the HTTP player from the Radio Player > Settings > HTTP Player Settings page. Here, you can also specify the HTTP player buffer size and other settings.
+Browsers block HTTP streams on HTTPS sites. The Radio Player Proxy add-on plays them through your own server or the plugin relay. Set it up from Radio Player > Settings > HTTP streams.
 
 By following these simple steps, you can easily add and display a radio player on your WordPress website using the Radio Player plugin.
 
@@ -189,13 +198,20 @@ Apple iTunes API – Fetches album artwork and additional song metadata to displ
 Data Sent: Song or artist name
 Privacy: https://www.apple.com/legal/privacy/
 
-MusicBrainz API – Fetches song metadata (artist, title, album) for “Now Playing” info.
+Deezer API – Fallback album artwork lookup when iTunes has none.
+Data Sent: Song and artist name
+Privacy: https://www.deezer.com/legal/personal-datas
+
+MusicBrainz / Cover Art Archive – Fetches album artwork when iTunes and Deezer have none.
 Data Sent: Track title and artist name
 Privacy: https://musicbrainz.org/doc/About/Privacy_Policy
 
 IPLocate.io – Detects user’s approximate location (country) for analytics and customization.
 Data Sent: IP address
 Privacy: https://www.iplocate.io/privacy/
+
+Your stations' stream servers (Icecast, Shoutcast, AzuraCast, Radio.co or a custom URL you enter) – Read the current song, listener count and song history.
+Data Sent: None beyond a standard HTTP request from your server
 
 SoftLab API – Checks plugin version and offers updates or promotional info.
 Data Sent: Plugin version and site domain
@@ -257,6 +273,17 @@ You can customize the appearance of the radio player using custom CSS. Navigate 
 =10. Is the radio player compatible with mobile devices? =
 Yes, the radio player is compatible with mobile devices and supports mobile media notifications. The player will automatically adjust its size and appearance based on the device's screen size.
 
+=11. How do I show song info from my own JSON file or API? =
+Edit the player, open your station, then open **Now Playing metadata** and paste the address of your file into **Custom JSON URL**. Your server reads it, so it must be a public http(s) address.
+
+The simplest file needs only a title:
+
+`{"title": "Song name", "artist": "Artist", "art": "https://example.com/cover.jpg"}`
+
+If your JSON looks different, tell the player where the fields are with dot paths. For example, for `{"now_playing": {"song": {"title": "Song name", "artist": "Artist"}}}` set **Title path** to `now_playing.song.title` and **Artist path** to `now_playing.song.artist`. For a list, use the position: `data.0.title`.
+
+Click **Test URL** to see exactly what the player reads. If the file can't be read, or no title is found, the player shows the song info sent with the stream instead.
+
 == Screenshots ==
 1. Sticky Player
 2. Popup Player
@@ -265,10 +292,73 @@ Yes, the radio player is compatible with mobile devices and supports mobile medi
 5. Multiple Player Skins
 6. Player Embed Code
 7. Play Statistics
-8. Gutenberg Block + Elementor Widget
+8. Gutenberg Blocks + Page Builder Modules
 9. Compatible with any mp3, aac and any major radio providers
 
 == Changelog ==
+
+= 3.0.2 (10-12-2026) =
+* **Fix:** Song info, artwork and track history now load on sites that use Plain permalinks.
+* **Fix:** Radio Player Proxy: song info and Recently Played work again when your server can't reach the stream (for example when your host blocks the stream's port). The player now asks the Proxy relay when it finds no song title.
+* **Fix:** Player builder: a live stream is no longer shown as "Can't reach stream". The check is faster, tries again, and confirms the stream in your browser when your server can't reach it.
+* **Fix:** Song info could freeze on one song on busy sites, while the stream kept playing other songs. Saved song info now always refreshes on time.
+* **Fix:** Custom JSON URL: links that redirect (http to https, www) now work, and files that start with a byte order mark or blank lines are read correctly.
+* **New:** Custom JSON URL has a "Test URL" button that shows the song info it reads, or exactly what is wrong.
+* **New:** Height setting (Look > Fine-tune > Height) with Medium, Short and Shortest, and a separate value for phones.
+* **Improvement:** Custom JSON URL field shows an example format and example paths. New FAQ entry with examples.
+
+= 3.0.1 (21-11-2026) =
+* **Fix:** Features switched off in the player builder (song artwork, title, station status, volume, station list and others) now stay off on your site.
+* **Fix:** Song titles and artwork keep updating on phones while the screen is off or another app is open, including on the lock screen.
+* **Fix:** Song info no longer gets stuck on an old song on sites that use LiteSpeed Cache or another cache that keeps REST API responses.
+* **Fix:** Players now look the same on every page after you change them: page caches (LiteSpeed, WP Rocket, W3 Total Cache, WP Super Cache, WP Fastest Cache, SiteGround, Breeze, Hummingbird, Cache Enabler) are cleared when you save or delete a player, change the settings or update Radio Player.
+* **Fix:** The volume slider keeps its rounded look on themes that style range sliders.
+* **Fix:** The track history table is now created automatically if it is missing after an upgrade.
+* **Fix:** Track History widget: full song titles on phones, search and date filters fit the screen, and the list is no longer indented by the theme.
+* **Fix:** The Track History widget now keeps updating on phones and for site visitors, even when nothing is playing on the page.
+* **Improvement:** New dashboard stats widget: Today, 7 days and 30 days, totals compared with the previous period, a daily chart for plays, listening time or listeners, top stations with their player, and live listeners. It can turn statistics back on when they are paused.
+* **Improvement:** On phones, every layout shows a clear "Change" station button, and the sticky player has a compact, labelled Stations button instead of a full-width row.
+* **Improvement:** The visualizer works in all 12 layouts, and the Lock screen layout shows the live status.
+* **Improvement:** The Streaming bar fits on one row on narrow screens. On iPhone and iPad the volume slider is hidden, since only the device buttons change the volume there.
+* **Improvement:** The lock screen and Recently Played follow the song artwork, title and artist settings.
+
+= 3.0.0 (14-11-2026) =
+Radio Player 3.0 is a full rebuild of the player around the listener.
+
+* **New:** Track history (PRO): a Recently Played panel, top songs and artists, and a searchable song log with CSV export.
+* **New:** Now Playing engine for Icecast, Shoutcast, AzuraCast, Radio.co, custom JSON and in-stream metadata, with title cleanup and an ignore list.
+* **New:** Setup wizard: add and check your stream, pick a look, choose features and publish.
+* **New:** Dashboard with "On air now", weekly statistics, recently played songs and quick search (Cmd/Ctrl+K).
+* **New:** Artwork lookup via iTunes, Deezer and MusicBrainz.
+* **New:** 12 layouts (Bar, Card, Hero, Listen button, Station grid, Windows 11, macOS, Lock screen, Material You, Streaming bar, Vinyl and Retro radio) with 12 colour styles and light, dark and auto themes. Classic skins are mapped automatically.
+* **New:** Sticky player 2.0 with a full Now Playing sheet.
+* **New:** Listener features: sleep timer, share, find this song, lyrics, favorites, keyboard shortcuts, AirPlay, quality switcher and visualizer.
+* **New:** Auto-reconnect, backup stream URLs and quality options per station.
+* **New:** Keep playing across pages (PRO, opt-in).
+* **New:** Program schedule (PRO): add your shows and display them as a week view or a list.
+* **New:** Now Playing, Song History and Program Schedule as shortcodes, blocks and page builder modules.
+* **New:** Page builder support: Elementor, Divi 4 and 5, Beaver Builder, WPBakery and Bricks, plus classic widgets.
+* **New:** Integrations screen in Settings: every way to display the player, with steps and an "Add to a page" button.
+* **New:** Stream tester, new player builder, regrouped settings and a Diagnostics screen.
+* **New:** REST API and JavaScript API for developers.
+* **Improvement:** One audio engine per page, smarter metadata polling and server-side caching.
+* **Improvement:** .pls, .m3u, .xspf and .asx links are resolved automatically.
+* **Fix:** Now Playing no longer stops on cached pages.
+* **Fix:** Artist names are split from Shoutcast and Icecast titles.
+* **Fix:** Reordering stations no longer mixes up statistics.
+* **Fix:** Statistics no longer merge stations of different players.
+* **Fix:** Large cover art in local MP3 files no longer causes an error.
+
+= 2.0.94 (05-10-2026) =
+* **Security:** Pin metadata connections to validated public IP addresses, block unsafe destinations and restrict visitor metadata requests to configured stations.
+* **Update:** Updated the Freemius WordPress SDK to version 2.13.5.
+
+* **Fix:** Improved current song metadata fetching for Live365 streaming and CDN URLs.
+
+
+= 2.0.93 (03-08-2026) =
+* **Fix:** Fixed stream metadata fetching issue for some streams.
+* **Enhancement:** Improved overall plugin performance and security.
 
 = 2.0.90 (04-06-2025) =
 * **Fix:** Fixed M3U8 streams not playing properly in all browsers.

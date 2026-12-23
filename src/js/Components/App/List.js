@@ -2,6 +2,7 @@ import {Tooltip} from "react-tooltip";
 import AppContext from "../../contexts/AppContext";
 import {copyShortcode, formatDate, setIdParam, showProModal} from "../../includes/functions";
 import Pagination from "../../includes/Pagination/Pagination";
+import PlayerSummary from "./PlayerSummary";
 
 const {FormToggle, CheckboxControl, SelectControl} = wp.components;
 
@@ -350,7 +351,10 @@ export default function List() {
                                         setIdParam(id);
                                         setEdit(id);
                                     }}
-                                >{title}</td>
+                                >
+                                    <span className="rp-list-title">{title}</span>
+                                    <PlayerSummary config={config}/>
+                                </td>
 
                                 {/* Status */}
                                 {columns.includes('status') &&

@@ -2,46 +2,47 @@
 # This file is distributed under the GPL v2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Radio Player 2.0.92\n"
+"Project-Id-Version: Radio Player 3.0.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/radio-player\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-02-13T15:50:03+00:00\n"
+"POT-Creation-Date: 2026-11-23T08:12:56+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"X-Generator: WP-CLI 2.11.0\n"
+"X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: radio-player\n"
 
 #. Plugin Name of the plugin
-#: plugin.php
+#: plugin.php:3
 #: elementor/class-elementor-player-widget.php:15
 #: elementor/class-elementor-player-widget.php:34
-#: includes/class-admin.php:210
-#: includes/class-admin.php:211
+#: includes/class-admin.php:144
+#: includes/class-admin.php:145
+#: includes/class-setup-wizard.php:71
 #: includes/views/getting-started/index.php:61
-#: assets/js/admin.js:38
+#: integrations/class-integrations.php:36
 msgid "Radio Player"
 msgstr ""
 
 #. Plugin URI of the plugin
-#: plugin.php
+#: plugin.php:4
 msgid "https://softlabbd.com/radio-player"
 msgstr ""
 
 #. Description of the plugin
-#: plugin.php
+#: plugin.php:5
 msgid "Adds live audio streaming to WordPress, supporting Shoutcast, Icecast, and more for easy broadcasting."
 msgstr ""
 
 #. Author of the plugin
-#: plugin.php
+#: plugin.php:9
 msgid "SoftLab"
 msgstr ""
 
 #. Author URI of the plugin
-#: plugin.php
+#: plugin.php:10
 msgid "https://softlabbd.com/"
 msgstr ""
 
@@ -51,8 +52,8 @@ msgstr ""
 
 #: elementor/class-elementor-player-widget.php:49
 #: elementor/class-elementor-player-widget.php:53
+#: elementor/class-elementor-widgets.php:18
 #: includes/views/getting-started/basic-usage.php:194
-#: assets/js/admin.js:38
 msgid "Select Player"
 msgstr ""
 
@@ -72,236 +73,1060 @@ msgstr ""
 msgid "Right"
 msgstr ""
 
-#: elementor/class-elementor-player-widget.php:91
+#: elementor/class-elementor-player-widget.php:92
 msgid "Please select a player."
 msgstr ""
 
-#: includes/class-admin.php:220
-#: assets/js/admin.js:38
-msgid "All Players"
+#: elementor/class-elementor-widgets.php:28
+#: integrations/class-integrations.php:88
+#: block/widgets.js:21
+msgid "All stations of the player"
 msgstr ""
 
-#: includes/class-admin.php:223
-msgid "Getting Started - Radio Player"
+#: elementor/class-elementor-widgets.php:39
+#: includes/views/getting-started/ads-player-addon.php:226
+#: integrations/class-integrations.php:31
+#: block/widgets.js:37
+msgid "Player"
 msgstr ""
 
-#: includes/class-admin.php:223
-msgid "Getting Started"
+#: elementor/class-elementor-widgets.php:47
+#: integrations/class-integrations.php:32
+#: block/widgets.js:44
+msgid "Station"
 msgstr ""
 
-#: includes/class-admin.php:229
-msgid "Settings - Radio Player"
+#: elementor/class-elementor-widgets.php:63
+msgid "Radio Now Playing"
 msgstr ""
 
-#: includes/class-admin.php:229
-#: assets/js/admin.js:38
-msgid "Settings"
+#: elementor/class-elementor-widgets.php:76
+#: integrations/class-integrations.php:42
+#: block/widgets.js:78
+#: block/widgets.js:88
+msgid "Now Playing"
 msgstr ""
 
-#: includes/class-admin.php:237
-msgid "Statistics - Radio Player"
+#: elementor/class-elementor-widgets.php:83
+#: elementor/class-elementor-widgets.php:137
+#: integrations/class-integrations.php:48
+#: integrations/class-integrations.php:59
+#: block/widgets.js:81
+#: block/widgets.js:150
+msgid "Style"
 msgstr ""
 
-#: includes/class-admin.php:237
-msgid "Statistics"
+#: elementor/class-elementor-widgets.php:87
+#: integrations/class-integrations.php:48
+#: block/widgets.js:83
+msgid "Card"
 msgstr ""
 
-#: includes/class-ajax.php:34
-#: includes/class-ajax.php:64
-#: includes/class-ajax.php:119
-#: includes/class-ajax.php:129
+#: elementor/class-elementor-widgets.php:88
+#: integrations/class-integrations.php:48
+#: block/widgets.js:83
+msgid "Inline"
+msgstr ""
+
+#: elementor/class-elementor-widgets.php:109
+msgid "Radio Track History"
+msgstr ""
+
+#: elementor/class-elementor-widgets.php:122
+#: includes/class-admin.php:175
+#: block/widgets.js:142
+#: block/widgets.js:166
+msgid "Track History"
+msgstr ""
+
+#: elementor/class-elementor-widgets.php:129
+#: integrations/class-integrations.php:58
+#: block/widgets.js:145
+msgid "Songs to show"
+msgstr ""
+
+#: elementor/class-elementor-widgets.php:141
+#: elementor/class-elementor-widgets.php:199
+#: integrations/class-integrations.php:59
+#: integrations/class-integrations.php:70
+#: block/widgets.js:153
+msgid "List"
+msgstr ""
+
+#: elementor/class-elementor-widgets.php:142
+#: integrations/class-integrations.php:59
+#: block/widgets.js:154
+msgid "Grid"
+msgstr ""
+
+#: elementor/class-elementor-widgets.php:143
+#: integrations/class-integrations.php:59
+#: block/widgets.js:155
+msgid "Compact"
+msgstr ""
+
+#: elementor/class-elementor-widgets.php:148
+#: integrations/class-integrations.php:60
+#: block/widgets.js:160
+msgid "Search and date filter"
+msgstr ""
+
+#: elementor/class-elementor-widgets.php:178
+msgid "Radio Player: Program Schedule"
+msgstr ""
+
+#: elementor/class-elementor-widgets.php:187
+#: integrations/class-integrations.php:64
+#: block/widgets.js:109
+#: block/widgets.js:119
+msgid "Program Schedule"
+msgstr ""
+
+#: elementor/class-elementor-widgets.php:194
+#: integrations/class-integrations.php:70
+msgid "View"
+msgstr ""
+
+#: elementor/class-elementor-widgets.php:198
+#: integrations/class-integrations.php:70
+msgid "Week"
+msgstr ""
+
+#: elementor/class-elementor-widgets.php:204
+#: integrations/class-integrations.php:71
+msgid "Title"
+msgstr ""
+
+#: includes/class-admin.php:24
+#: includes/class-ajax.php:33
+#: includes/class-ajax.php:103
+#: includes/class-ajax.php:131
+#: includes/class-dashboard.php:26
+#: includes/class-notices.php:174
+#: includes/class-setup-wizard.php:162
 msgid "Permission denied."
 msgstr ""
 
-#: includes/class-ajax.php:100
+#: includes/class-admin.php:154
+msgid "Players"
+msgstr ""
+
+#: includes/class-admin.php:157
+msgid "Dashboard - Radio Player"
+msgstr ""
+
+#: includes/class-admin.php:157
+msgid "Dashboard"
+msgstr ""
+
+#: includes/class-admin.php:163
+msgid "Getting Started"
+msgstr ""
+
+#: includes/class-admin.php:169
+msgid "Settings - Radio Player"
+msgstr ""
+
+#: includes/class-admin.php:169
+#: includes/class-dashboard.php:251
+msgid "Settings"
+msgstr ""
+
+#: includes/class-admin.php:184
+msgid "Statistics - Radio Player"
+msgstr ""
+
+#: includes/class-admin.php:184
+msgid "Statistics"
+msgstr ""
+
+#: includes/class-ajax.php:69
+msgid "Save the player first."
+msgstr ""
+
+#: includes/class-ajax.php:77
+#: includes/class-setup-wizard.php:225
+msgid "Please choose a page you can edit."
+msgstr ""
+
+#: includes/class-ajax.php:107
+msgid "The sticky player is a PRO feature."
+msgstr ""
+
+#: includes/class-ajax.php:124
+msgid "Unknown action."
+msgstr ""
+
+#: includes/class-ajax.php:167
+msgid "Invalid stream list."
+msgstr ""
+
+#: includes/class-ajax.php:172
+msgid "Invalid stream URL."
+msgstr ""
+
+#: includes/class-ajax.php:181
 msgid "No URL provided!"
 msgstr ""
 
-#. translators: Site URL
-#: includes/class-ajax.php:140
-msgid "Feedback: %s"
-msgstr ""
-
-#. translators: Site URL
-#: includes/class-ajax.php:143
-msgid "Website URL: %s"
-msgstr ""
-
-#. translators: Plugin Name
-#: includes/class-ajax.php:147
-msgid "Feedback for %s"
-msgstr ""
-
-#: includes/class-ajax.php:166
+#: includes/class-ajax.php:233
 msgid "You do not have permission to import data"
 msgstr ""
 
-#: includes/class-ajax.php:217
+#: includes/class-ajax.php:243
+#: includes/class-ajax.php:311
+msgid "That file isn’t a Radio Player export."
+msgstr ""
+
+#: includes/class-ajax.php:355
+msgid "You can’t add more than 10 players in the free version."
+msgstr ""
+
+#: includes/class-ajax.php:371
 msgid "You do not have permission to export data"
 msgstr ""
 
-#: includes/class-ajax.php:242
+#: includes/class-ajax.php:396
 msgid "You do not have permission to get players"
 msgstr ""
 
-#: includes/class-ajax.php:280
+#: includes/class-ajax.php:444
 msgid "You do not have permission to update this player"
 msgstr ""
 
-#: includes/class-ajax.php:326
+#: includes/class-ajax.php:535
 msgid "You do not have permission to delete this player"
 msgstr ""
 
-#: includes/class-ajax.php:345
+#: includes/class-ajax.php:558
 msgid "You do not have permission to update settings"
 msgstr ""
 
-#: includes/class-email-report__premium_only.php:46
-msgid "Once Monthly"
+#: includes/class-dashboard.php:55
+msgid "This option cannot be turned on here."
 msgstr ""
 
-#. translators: %s is the number of days (e.g. "1 day", "5 days").
-#: includes/class-email-report__premium_only.php:102
-msgid " %s day"
-msgid_plural " %s days"
+#: includes/class-dashboard.php:106
+#, php-format
+msgid "Player #%d"
+msgstr ""
+
+#: includes/class-dashboard.php:234
+#: includes/class-notices.php:51
+#: includes/views/getting-started/add-ons.php:18
+msgid "Radio Player Ads"
+msgstr ""
+
+#: includes/class-dashboard.php:235
+msgid "Play audio and banner ads in your players, run campaigns and track how they perform."
+msgstr ""
+
+#: includes/class-dashboard.php:241
+msgid "Manage ads"
+msgstr ""
+
+#: includes/class-dashboard.php:244
+#: includes/class-notices.php:41
+#: includes/views/getting-started/add-ons.php:9
+msgid "Radio Player Proxy"
+msgstr ""
+
+#: includes/class-dashboard.php:245
+msgid "Play HTTP streams on HTTPS sites and fix missing song titles, artists and artwork."
+msgstr ""
+
+#. translators: %d: week number in the month.
+#: includes/class-email-report__premium_only.php:180
+#, php-format
+msgid "Wk %d"
+msgstr ""
+
+#: includes/class-email-report__premium_only.php:234
+msgid "Daily report"
+msgstr ""
+
+#: includes/class-email-report__premium_only.php:234
+msgid "yesterday"
+msgstr ""
+
+#: includes/class-email-report__premium_only.php:234
+msgid "the day before"
+msgstr ""
+
+#: includes/class-email-report__premium_only.php:234
+msgid "Plays by time of day"
+msgstr ""
+
+#: includes/class-email-report__premium_only.php:234
+msgid "vs. the day before"
+msgstr ""
+
+#: includes/class-email-report__premium_only.php:235
+msgid "Weekly report"
+msgstr ""
+
+#: includes/class-email-report__premium_only.php:235
+msgid "this week"
+msgstr ""
+
+#: includes/class-email-report__premium_only.php:235
+msgid "last week"
+msgstr ""
+
+#: includes/class-email-report__premium_only.php:235
+msgid "Plays per day"
+msgstr ""
+
+#: includes/class-email-report__premium_only.php:235
+msgid "vs. last week"
+msgstr ""
+
+#: includes/class-email-report__premium_only.php:236
+msgid "Monthly report"
+msgstr ""
+
+#: includes/class-email-report__premium_only.php:236
+msgid "the month before"
+msgstr ""
+
+#: includes/class-email-report__premium_only.php:236
+msgid "Plays per week"
+msgstr ""
+
+#: includes/class-email-report__premium_only.php:236
+msgid "vs. the month before"
+msgstr ""
+
+#: includes/class-email-report__premium_only.php:245
+msgid "Yesterday"
+msgstr ""
+
+#: includes/class-email-report__premium_only.php:249
+msgid "Your week"
+msgstr ""
+
+#: includes/class-email-report__premium_only.php:253
+msgid "no plays"
+msgstr ""
+
+#. translators: %s: number of plays.
+#: includes/class-email-report__premium_only.php:256
+#, php-format
+msgid "%s play"
+msgid_plural "%s plays"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/class-email-report__premium_only.php:103
-msgid "Radio player statistics of last "
+#. translators: %s: percentage.
+#: includes/class-email-report__premium_only.php:259
+#, php-format
+msgid "up %s%%"
+msgstr ""
+
+#. translators: %s: percentage.
+#: includes/class-email-report__premium_only.php:259
+#, php-format
+msgid "down %s%%"
+msgstr ""
+
+#: includes/class-email-report__premium_only.php:266
+msgid "1 stream needs attention"
+msgstr ""
+
+#: includes/class-email-report__premium_only.php:273
+msgid "There were no plays in the period before, so there’s nothing to compare yet."
+msgstr ""
+
+#. translators: %s: "last week", "the day before"…
+#: includes/class-email-report__premium_only.php:276
+#, php-format
+msgid "About the same as %s."
+msgstr ""
+
+#. translators: 1: percentage, 2: "last week", "the day before"…
+#: includes/class-email-report__premium_only.php:279
+#, php-format
+msgid "That’s %1$s%% more than %2$s."
+msgstr ""
+
+#. translators: 1: percentage, 2: "last week", "the day before"…
+#: includes/class-email-report__premium_only.php:279
+#, php-format
+msgid "That’s %1$s%% fewer than %2$s."
+msgstr ""
+
+#. translators: %s: day name.
+#: includes/class-email-report__premium_only.php:283
+#, php-format
+msgid "%s was your busiest day."
+msgstr ""
+
+#: includes/class-email-report__premium_only.php:292
+#, php-format
+msgid "Top station: %s"
+msgstr ""
+
+#: includes/class-email-report__premium_only.php:292
+msgid "Nobody pressed play in this period."
+msgstr ""
+
+#: includes/class-email-report__premium_only.php:304
+msgid "Plays"
+msgstr ""
+
+#: includes/class-email-report__premium_only.php:305
+msgid "Listening time"
+msgstr ""
+
+#: includes/class-email-report__premium_only.php:306
+msgid "Listeners"
+msgstr ""
+
+#: includes/class-email-report__premium_only.php:307
+msgid "Avg. session"
+msgstr ""
+
+#: includes/class-email-report__premium_only.php:327
+msgid "every day"
+msgstr ""
+
+#. translators: %s: day name.
+#: includes/class-email-report__premium_only.php:329
+#, php-format
+msgid "every %s"
+msgstr ""
+
+#: includes/class-email-report__premium_only.php:330
+msgid "on the first of every month"
+msgstr ""
+
+#. translators: %s: hours.
+#: includes/class-email-report__premium_only.php:346
+#, php-format
+msgid "%s h"
+msgstr ""
+
+#: includes/class-email-report__premium_only.php:412
+#: includes/class-statistics__premium_only.php:188
+#: includes/class-statistics__premium_only.php:208
+#: includes/class-statistics__premium_only.php:323
+#: includes/class-statistics__premium_only.php:905
+#: includes/class-statistics__premium_only.php:1131
+msgid "Unauthorized action."
+msgstr ""
+
+#: includes/class-email-report__premium_only.php:426
+msgid "The email could not be sent. Check your site’s mail setup."
 msgstr ""
 
 #: includes/class-hooks.php:61
 msgid "Invalid player ID."
 msgstr ""
 
-#: includes/class-statistics__premium_only.php:107
-#: includes/class-statistics__premium_only.php:129
-msgid "Unauthorized action."
-msgstr ""
-
-#: includes/class-statistics__premium_only.php:117
-msgid "Statistics cleared successfully."
-msgstr ""
-
-#: includes/class-statistics__premium_only.php:137
-#: includes/class-statistics__premium_only.php:247
-msgid "Invalid date range."
-msgstr ""
-
-#: includes/class-statistics__premium_only.php:166
-msgid "Invalid export type."
-msgstr ""
-
-#: includes/class-statistics__premium_only.php:527
-msgid "Anonymous"
-msgstr ""
-
-#: includes/class-statistics__premium_only.php:657
-msgid "Missing required fields."
-msgstr ""
-
-#: includes/class-statistics__premium_only.php:700
-msgid "Log saved"
-msgstr ""
-
-#: includes/class-statistics__premium_only.php:719
+#: includes/class-main.php:225
+#: includes/class-statistics__premium_only.php:1306
 msgid "Radio Player Stats"
 msgstr ""
 
-#. translators: %s is the number of days (e.g. "1 Day", "5 Days").
-#: includes/views/email-report.php:24
-msgid "%s Day"
-msgid_plural "%s Days"
+#: includes/class-metadata.php:26
+msgid "Custom JSON URL"
+msgstr ""
+
+#: includes/class-metadata.php:27
+msgid "In-stream (ICY)"
+msgstr ""
+
+#: includes/class-metadata.php:492
+msgid "Enter the URL of your JSON file first."
+msgstr ""
+
+#: includes/class-metadata.php:497
+msgid "This URL can’t be used: it must be a public http(s) address that resolves on the internet. Addresses that point to this server’s private or local network are blocked for security."
+msgstr ""
+
+#: includes/class-metadata.php:508
+msgid "The URL redirects too many times. Use the final address of the file."
+msgstr ""
+
+#: includes/class-metadata.php:511
+msgid "The file is larger than 1 MB. Send only the current song."
+msgstr ""
+
+#. translators: %d: HTTP status code
+#: includes/class-metadata.php:515
+#, php-format
+msgid "The server answered with HTTP %d instead of the file. Check that the URL opens in a browser."
+msgstr ""
+
+#: includes/class-metadata.php:518
+msgid "The URL could not be reached from your server (timeout or connection error)."
+msgstr ""
+
+#. translators: %s: the first characters of the response
+#: includes/class-metadata.php:528
+#, php-format
+msgid "The URL doesn’t return valid JSON. It starts with: %s"
+msgstr ""
+
+#. translators: 1: title path, 2: list of fields found
+#: includes/class-metadata.php:542
+#, php-format
+msgid "No song title found at “%1$s”. Fields at the top of your JSON: %2$s. Set the Title path to the field that holds the song, e.g. now_playing.title."
+msgstr ""
+
+#: includes/class-notices.php:47
+msgid "Open HTTP streams"
+msgstr ""
+
+#: includes/class-notices.php:57
+msgid "Open Ads"
+msgstr ""
+
+#: includes/class-notices.php:124
+msgid "Untitled station"
+msgstr ""
+
+#: includes/class-notices.php:181
+msgid "Unknown notice."
+msgstr ""
+
+#: includes/class-notices.php:232
+msgid "You are not allowed to update plugins on this site."
+msgstr ""
+
+#: includes/class-notices.php:239
+msgid "The add-on is not installed on this site."
+msgstr ""
+
+#: includes/class-notices.php:257
+msgid "No newer version was offered to this site. Download it from your account and upload it instead."
+msgstr ""
+
+#: includes/class-notices.php:258
+msgid "Updates need an active license for the add-on. Activate it, or download the new version and upload it."
+msgstr ""
+
+#: includes/class-notices.php:273
+#: includes/class-notices.php:634
+msgid "Your server couldn’t finish the update. Nothing was changed."
+msgstr ""
+
+#. translators: 1: add-on name, 2: version number
+#: includes/class-notices.php:286
+#, php-format
+msgid "%1$s is now %2$s"
+msgstr ""
+
+#. translators: 1: station name, 2: station name, 3: number of other stations
+#: includes/class-notices.php:301
+#, php-format
+msgid "%1$s, %2$s and %3$d more"
+msgstr ""
+
+#. translators: used between two station names
+#: includes/class-notices.php:305
+msgid "and"
+msgstr ""
+
+#: includes/class-notices.php:332
+msgid "Ads are off until you update Radio Player Ads"
+msgstr ""
+
+#: includes/class-notices.php:333
+msgid "Update Radio Player Proxy to 2.0"
+msgstr ""
+
+#. translators: %s: installed add-on version
+#: includes/class-notices.php:336
+#, php-format
+msgid "Version %s can’t play ads in Radio Player 3.0. Updating moves your ads across."
+msgstr ""
+
+#. translators: %s: installed add-on version
+#: includes/class-notices.php:338
+#, php-format
+msgid "You have %s. Streams keep playing, but relaying through your own server needs 2.0."
+msgstr ""
+
+#: includes/class-notices.php:340
+#: includes/class-notices.php:611
+msgid "Update now"
+msgstr ""
+
+#: includes/class-notices.php:364
+msgid "Activate your Ads license"
+msgstr ""
+
+#: includes/class-notices.php:364
+msgid "Activate your Proxy license"
+msgstr ""
+
+#: includes/class-notices.php:366
+msgid "The add-on is installed but not active, so no ads play."
+msgstr ""
+
+#: includes/class-notices.php:367
+msgid "The add-on is installed but not active, so http:// stations are still blocked."
+msgstr ""
+
+#: includes/class-notices.php:369
+msgid "Activate license"
+msgstr ""
+
+#. translators: %d: number of stations
+#: includes/class-notices.php:380
+#, php-format
+msgid "%d station won’t play on this site"
+msgid_plural "%d of your stations won’t play on this site"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/views/email-report.php:26
-msgid "Radio Player Statistics — Last"
+#. translators: %s: station names
+#: includes/class-notices.php:393
+#, php-format
+msgid "%s uses an http:// link, which browsers block on https:// sites. The Proxy add-on plays it through a secure relay."
+msgid_plural "%s use http:// links, which browsers block on https:// sites. The Proxy add-on plays them through a secure relay."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-notices.php:398
+#: includes/class-notices.php:417
+msgid "See the station"
+msgid_plural "See the stations"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-notices.php:399
+msgid "Get the Proxy add-on"
 msgstr ""
 
-#: includes/views/email-report.php:80
-msgid "Most Played Players"
+#. translators: %s: station names
+#: includes/class-notices.php:412
+#, php-format
+msgid "%s uses an http:// link and the relay is switched off."
+msgid_plural "%s use http:// links and the relay is switched off."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-notices.php:418
+msgid "Turn the relay on"
 msgstr ""
 
-#: includes/views/email-report.php:85
-#: includes/views/email-report.php:126
-#: includes/views/getting-started/ads-player-addon.php:226
-#: assets/js/admin.js:38
-msgid "Player"
+#: includes/class-notices.php:432
+msgid "Radio Player PRO offer"
+msgstr ""
+
+#: includes/class-notices.php:443
+msgid "See the offer"
+msgstr ""
+
+#: includes/class-notices.php:523
+msgid "Remind me tomorrow"
+msgstr ""
+
+#: includes/class-notices.php:524
+msgid "Remind me in a week"
+msgstr ""
+
+#: includes/class-notices.php:525
+msgid "Remind me in a month"
+msgstr ""
+
+#: includes/class-notices.php:526
+msgid "Don’t show this again"
+msgstr ""
+
+#: includes/class-notices.php:554
+msgid "Dismiss options"
+msgstr ""
+
+#. translators: %s: player name
+#: includes/class-notices.php:571
+#, php-format
+msgid "in %s"
+msgstr ""
+
+#: includes/class-notices.php:574
+msgid "Edit player"
+msgstr ""
+
+#: includes/class-notices.php:606
+msgid "Version 2.0 is ready. This version can’t play ads in Radio Player 3.0."
+msgstr ""
+
+#: includes/class-notices.php:607
+msgid "Version 2.0 is ready. It relays streams through your own server first."
+msgstr ""
+
+#: includes/class-notices.php:631
+msgid "Updating…"
+msgstr ""
+
+#: includes/class-notices.php:632
+msgid "Updating the add-on…"
+msgstr ""
+
+#: includes/class-notices.php:633
+msgid "The update didn’t finish"
+msgstr ""
+
+#: includes/class-notices.php:635
+msgid "Try again"
+msgstr ""
+
+#: includes/class-notices.php:636
+msgid "Download the zip"
+msgstr ""
+
+#: includes/class-notices.php:637
+msgid "Reload the page"
+msgstr ""
+
+#: includes/class-notices.php:638
+msgid "Updated"
+msgstr ""
+
+#: includes/class-rest.php:144
+msgid "Track history requires Radio Player PRO."
+msgstr ""
+
+#: includes/class-rest.php:213
+msgid "No station given."
+msgstr ""
+
+#: includes/class-rest.php:253
+msgid "PHP version"
+msgstr ""
+
+#: includes/class-rest.php:259
+msgid "cURL extension"
+msgstr ""
+
+#: includes/class-rest.php:260
+#: includes/class-rest.php:274
+msgid "Missing"
+msgstr ""
+
+#: includes/class-rest.php:262
+msgid "Metadata, artwork and the stream tester need the PHP cURL extension. Ask your host to enable it."
+msgstr ""
+
+#: includes/class-rest.php:266
+msgid "Outbound HTTPS requests"
+msgstr ""
+
+#: includes/class-rest.php:267
+msgid "Working"
+msgstr ""
+
+#: includes/class-rest.php:267
+msgid "Blocked"
+msgstr ""
+
+#: includes/class-rest.php:269
+msgid "Your server could not reach itunes.apple.com. A firewall or WP_HTTP_BLOCK_EXTERNAL may be blocking requests."
+msgstr ""
+
+#: includes/class-rest.php:273
+msgid "Track history table"
+msgstr ""
+
+#: includes/class-rest.php:274
+#: includes/views/getting-started/add-ons.php:48
+msgid "Installed"
+msgstr ""
+
+#: includes/class-rest.php:279
+msgid "History collector"
+msgstr ""
+
+#: includes/class-rest.php:280
+msgid "Off"
+msgstr ""
+
+#: includes/class-rest.php:280
+#, php-format
+msgid "Last run %s ago"
+msgstr ""
+
+#: includes/class-rest.php:280
+msgid "Not run yet"
+msgstr ""
+
+#: includes/class-rest.php:282
+msgid "WP-Cron only runs when someone visits your site. For gap-free history, disable WP-Cron and add a real server cron that calls wp-cron.php every minute."
+msgstr ""
+
+#: includes/class-rest.php:286
+msgid "WP-Cron"
+msgstr ""
+
+#: includes/class-rest.php:287
+msgid "Disabled (server cron expected)"
+msgstr ""
+
+#: includes/class-rest.php:287
+msgid "Enabled"
+msgstr ""
+
+#: includes/class-rest.php:292
+msgid "Site uses HTTPS"
+msgstr ""
+
+#: includes/class-rest.php:293
+#: integrations/beaver/class-fields.php:21
+#: integrations/class-integrations.php:341
+#: integrations/divi/modules.php:60
+msgid "Yes"
+msgstr ""
+
+#: includes/class-rest.php:293
+#: integrations/beaver/class-fields.php:21
+#: integrations/divi/modules.php:60
+#: assets/js/admin.js:31
+msgid "No"
+msgstr ""
+
+#: includes/class-rest.php:295
+msgid "HTTP-only streams need an HTTPS URL or the Proxy add-on."
+msgstr ""
+
+#: includes/class-setup-wizard.php:71
+#: includes/class-setup-wizard.php:84
+msgid "Setup wizard"
+msgstr ""
+
+#: includes/class-setup-wizard.php:121
+msgid "Setup wizard - Radio Player"
+msgstr ""
+
+#: includes/class-setup-wizard.php:186
+msgid "The player could not be found."
+msgstr ""
+
+#: includes/class-setup-wizard.php:207
+msgid "Listen live"
+msgstr ""
+
+#: includes/class-setup-wizard.php:237
+msgid "Every page"
+msgstr ""
+
+#. translators: %d: player ID
+#: includes/class-shortcode.php:50
+#, php-format
+msgid "Radio Player: player #%d was not found. It may have been deleted. Only editors see this note."
+msgstr ""
+
+#: includes/class-statistics__premium_only.php:196
+msgid "Statistics cleared successfully."
+msgstr ""
+
+#: includes/class-statistics__premium_only.php:216
+#: includes/class-statistics__premium_only.php:330
+#: includes/class-statistics__premium_only.php:912
+#: includes/class-statistics__premium_only.php:1138
+msgid "Invalid date range."
+msgstr ""
+
+#: includes/class-statistics__premium_only.php:245
+msgid "Invalid export type."
+msgstr ""
+
+#: includes/class-statistics__premium_only.php:610
+msgid "Anonymous"
+msgstr ""
+
+#: includes/class-statistics__premium_only.php:862
+#: includes/class-statistics__premium_only.php:1021
+#, php-format
+msgid "Station %d"
+msgstr ""
+
+#: includes/class-statistics__premium_only.php:862
+#: includes/class-statistics__premium_only.php:1021
+msgid "Deleted station"
+msgstr ""
+
+#: includes/class-statistics__premium_only.php:1051
+msgid "Deleted player"
+msgstr ""
+
+#: includes/class-statistics__premium_only.php:1079
+#: includes/views/getting-started/index.php:15
+msgid "Home"
+msgstr ""
+
+#: includes/class-statistics__premium_only.php:1237
+msgid "Missing required fields."
+msgstr ""
+
+#: includes/class-statistics__premium_only.php:1287
+msgid "Log saved"
+msgstr ""
+
+#: includes/class-stream-tester.php:42
+msgid "Enter a stream URL."
+msgstr ""
+
+#: includes/class-stream-tester.php:48
+msgid "This URL is not allowed. Use a public http(s) stream URL."
+msgstr ""
+
+#: includes/class-stream-tester.php:57
+msgid "This is a playlist file, but no stream URL could be found inside it."
+msgstr ""
+
+#: includes/class-stream-tester.php:76
+#, php-format
+msgid "The server answered with HTTP %d."
+msgstr ""
+
+#: includes/class-stream-tester.php:77
+msgid "The stream could not be reached from your server. It may be offline, or block server requests."
+msgstr ""
+
+#: includes/class-stream-tester.php:95
+#, php-format
+msgid "The URL returns \"%s\", which does not look like an audio stream. Check that this is the direct stream URL, not a web page."
+msgstr ""
+
+#: includes/class-stream-tester.php:99
+msgid "This is an HTTP stream on an HTTPS site. Browsers block it unless you use an HTTPS stream URL or the Proxy add-on."
+msgstr ""
+
+#: includes/class-stream-tester.php:109
+msgid "No song metadata was found. Set a fallback title, or choose a metadata source manually."
+msgstr ""
+
+#: includes/class-track-history.php:345
+msgid "Every minute (Radio Player)"
+msgstr ""
+
+#: includes/class-widgets.php:180
+msgid "Radio Player: choose a player or station for the Now Playing widget."
+msgstr ""
+
+#: includes/class-widgets.php:200
+msgid "Radio Player: the Track History widget requires PRO."
+msgstr ""
+
+#: includes/class-widgets.php:208
+msgid "Radio Player: enable \"Recently Played\" in the player's Features tab to collect track history for this station."
+msgstr ""
+
+#: includes/class-widgets.php:232
+msgid "Radio Player: the Program Schedule requires PRO."
+msgstr ""
+
+#: includes/class-widgets.php:252
+msgid "Radio Player: add programs to the station in the player builder (Schedule step) to show its schedule."
 msgstr ""
 
 #: includes/views/email-report.php:86
-#: includes/views/email-report.php:127
-#: includes/views/email-report.php:169
-#: includes/views/email-report.php:199
-msgid "Unique Listeners"
+msgid "No plays in this period"
 msgstr ""
 
-#: includes/views/email-report.php:87
-#: includes/views/email-report.php:128
-#: assets/js/admin.js:38
-msgid "Play Count"
+#. translators: 1: "last week"…, 2: number of plays.
+#: includes/views/email-report.php:91
+#, php-format
+msgid "Nobody pressed play. %1$s had %2$s plays, so something may have changed."
 msgstr ""
 
-#: includes/views/email-report.php:88
-#: includes/views/email-report.php:129
-#: assets/js/admin.js:38
-msgid "Play Duration"
+#: includes/views/email-report.php:93
+msgid "Nobody pressed play. Here are a few things to check."
 msgstr ""
 
-#: includes/views/email-report.php:110
-#: includes/views/email-report.php:152
-msgid "0s"
+#: includes/views/email-report.php:104
+msgid "Check your stream URLs"
 msgstr ""
 
-#: includes/views/email-report.php:120
-msgid "Most Played Stations"
+#: includes/views/email-report.php:104
+msgid "Tools & health tests every station in one click."
 msgstr ""
 
-#: includes/views/email-report.php:125
-#: assets/js/admin.js:38
-msgid "Station"
+#: includes/views/email-report.php:105
+msgid "Make sure a player is on a page"
 msgstr ""
 
-#: includes/views/email-report.php:162
-msgid "Play Count by Date"
+#: includes/views/email-report.php:105
+msgid "Plays are only counted where visitors can see a player."
 msgstr ""
 
-#: includes/views/email-report.php:167
-#: includes/views/email-report.php:197
-#: assets/js/admin.js:38
-msgid "Date"
+#: includes/views/email-report.php:106
+msgid "Is statistics still on?"
 msgstr ""
 
-#: includes/views/email-report.php:168
-#: assets/js/admin.js:38
-msgid "Total Plays"
+#: includes/views/email-report.php:106
+msgid "Counting stops when statistics is turned off."
 msgstr ""
 
-#: includes/views/email-report.php:192
-msgid "Play Duration by Date"
+#: includes/views/email-report.php:122
+msgid "Run a health check"
 msgstr ""
 
-#: includes/views/email-report.php:198
-#: assets/js/admin.js:38
-msgid "Total Duration"
+#: includes/views/email-report.php:135
+#, php-format
+msgid "Your stations were played %1$s %2$s"
 msgstr ""
 
-#: includes/views/email-report.php:219
-msgid "This email was generated by Radio Player on"
+#: includes/views/email-report.php:136
+#, php-format
+msgid "%s time"
+msgid_plural "%s times"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: 1: station name, 2: number of errors.
+#: includes/views/email-report.php:221
+#, php-format
+msgid "%1$s failed to load %2$s time"
+msgid_plural "%1$s failed to load %2$s times"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/views/email-report.php:223
+msgid "Check that the stream URL still works."
 msgstr ""
 
-#: includes/views/getting-started/add-ons.php:9
-msgid "Radio Player Proxy"
+#: includes/views/email-report.php:224
+msgid "See the errors"
+msgstr ""
+
+#: includes/views/email-report.php:238
+msgid "Top stations"
+msgstr ""
+
+#: includes/views/email-report.php:239
+msgid "Plays · change"
+msgstr ""
+
+#: includes/views/email-report.php:258
+msgid "play"
+msgid_plural "plays"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/views/email-report.php:270
+msgid "Open full statistics"
+msgstr ""
+
+#. translators: 1: "every Monday"…, 2: site name.
+#: includes/views/email-report.php:280
+#, php-format
+msgid "You get this %1$s because email reports are on for %2$s."
+msgstr ""
+
+#: includes/views/email-report.php:283
+msgid "Change how often"
+msgstr ""
+
+#: includes/views/email-report.php:285
+msgid "Turn off email reports"
 msgstr ""
 
 #: includes/views/getting-started/add-ons.php:10
 msgid "Enable seamless playback of HTTP (non-SSL) radio streams on HTTPS websites. The Proxy Add-on also resolves metadata issues including now-playing titles, artist details, and artwork ideal for servers that struggle to fetch stream data."
-msgstr ""
-
-#: includes/views/getting-started/add-ons.php:18
-msgid "Radio Player Ads"
 msgstr ""
 
 #: includes/views/getting-started/add-ons.php:19
@@ -316,10 +1141,6 @@ msgstr ""
 msgid "Enhance your Radio Player with powerful add-ons crafted to expand features, improve performance, and elevate the overall listening experience."
 msgstr ""
 
-#: includes/views/getting-started/add-ons.php:48
-msgid "Installed"
-msgstr ""
-
 #: includes/views/getting-started/add-ons.php:82
 #: includes/views/getting-started/help.php:125
 #: includes/views/getting-started/help.php:128
@@ -332,9 +1153,7 @@ msgstr ""
 msgid "Learn More"
 msgstr ""
 
-#. translators: Button text to purchase/download the add-on
 #: includes/views/getting-started/add-ons.php:101
-#: includes/views/notice/radio-player-proxy-addon.php:48
 msgid "Get Now"
 msgstr ""
 
@@ -414,7 +1233,6 @@ msgstr ""
 
 #: includes/views/getting-started/basic-usage.php:16
 #: includes/views/getting-started/basic-usage.php:18
-#: assets/js/admin.js:38
 msgid "Add New Player"
 msgstr ""
 
@@ -523,7 +1341,6 @@ msgid "Here's a quick rundown of the modes available:"
 msgstr ""
 
 #: includes/views/getting-started/basic-usage.php:171
-#: assets/js/admin.js:38
 msgid "Always"
 msgstr ""
 
@@ -532,7 +1349,6 @@ msgid "The player will always be displayed."
 msgstr ""
 
 #: includes/views/getting-started/basic-usage.php:175
-#: assets/js/admin.js:38
 msgid "Daily"
 msgstr ""
 
@@ -541,7 +1357,6 @@ msgid "Use the \"Daily\" mode to set specific times of a day to show/ hide the p
 msgstr ""
 
 #: includes/views/getting-started/basic-usage.php:179
-#: assets/js/admin.js:38
 msgid "Weekly"
 msgstr ""
 
@@ -550,7 +1365,6 @@ msgid "Use the \"Weekly\" mode to set specific days and times of the days to sho
 msgstr ""
 
 #: includes/views/getting-started/basic-usage.php:183
-#: assets/js/admin.js:38
 msgid "Monthly"
 msgstr ""
 
@@ -583,7 +1397,6 @@ msgid "After selecting the schedule type, set the times, days or dates for which
 msgstr ""
 
 #: includes/views/getting-started/basic-usage.php:206
-#: assets/js/admin.js:38
 msgid "Save Changes"
 msgstr ""
 
@@ -637,7 +1450,6 @@ msgstr ""
 
 #: includes/views/getting-started/get-pro.php:58
 #: includes/views/getting-started/introduction.php:46
-#: assets/js/admin.js:38
 msgid "Custom CSS"
 msgstr ""
 
@@ -659,7 +1471,6 @@ msgid "Multiple Player Skins"
 msgstr ""
 
 #: includes/views/getting-started/get-pro.php:83
-#: assets/js/admin.js:38
 msgid "Stations Playlist"
 msgstr ""
 
@@ -963,10 +1774,6 @@ msgstr ""
 msgid "Get Support"
 msgstr ""
 
-#: includes/views/getting-started/index.php:15
-msgid "Home"
-msgstr ""
-
 #: includes/views/getting-started/index.php:22
 msgid "Add-ons"
 msgstr ""
@@ -1112,7 +1919,6 @@ msgid "Let's explore the powerful features of the plugin"
 msgstr ""
 
 #: includes/views/getting-started/introduction.php:157
-#: assets/js/admin.js:38
 msgid "Sticky Player"
 msgstr ""
 
@@ -1201,6 +2007,7 @@ msgid "More extra valuable features to power up your website readability."
 msgstr ""
 
 #: includes/views/getting-started/introduction.php:307
+#, php-format
 msgid "%s Feature Icon"
 msgstr ""
 
@@ -1277,502 +2084,219 @@ msgstr ""
 msgid "Not all streams may have metadata for display."
 msgstr ""
 
-#: includes/views/getting-started/what-new.php:144
+#: includes/views/getting-started/what-new.php:156
 msgid "What's new in the latest changes"
 msgstr ""
 
-#: includes/views/getting-started/what-new.php:149
+#: includes/views/getting-started/what-new.php:161
 msgid "Check out the latest change logs."
 msgstr ""
 
-#: includes/views/getting-started/what-new.php:170
+#: includes/views/getting-started/what-new.php:182
 msgid "New Features"
 msgstr ""
 
-#: includes/views/getting-started/what-new.php:182
+#: includes/views/getting-started/what-new.php:194
 msgid "Fixes"
 msgstr ""
 
-#: includes/views/getting-started/what-new.php:194
+#: includes/views/getting-started/what-new.php:206
 msgid "Enhancements"
 msgstr ""
 
-#: includes/views/getting-started/what-new.php:206
+#: includes/views/getting-started/what-new.php:218
 msgid "Removes"
 msgstr ""
 
-#: includes/views/notice/radio-player-ads-update.php:18
-msgid "Radio Player Ads Icon"
+#: integrations/beaver/radio-player-history/radio-player-history.php:27
+#: integrations/beaver/radio-player-now-playing/radio-player-now-playing.php:27
+#: integrations/beaver/radio-player-player/radio-player-player.php:27
+#: integrations/beaver/radio-player-schedule/radio-player-schedule.php:27
+msgid "General"
 msgstr ""
 
-#: includes/views/notice/radio-player-ads-update.php:25
-msgid "Update Required for the \"Radio Player Ads\" Add-on"
+#: integrations/bricks/elements.php:48
+msgid "Choose a player in the settings."
 msgstr ""
 
-#: includes/views/notice/radio-player-ads-update.php:29
-msgid "A new version of the Radio Player Ads Add-on is available. Please update to the latest release to maintain full compatibility and optimal performance with the Radio Player plugin."
+#: integrations/class-classic-widget.php:48
+msgid "Widget title"
 msgstr ""
 
-#: includes/views/notice/radio-player-ads-update.php:35
-#: includes/views/notice/radio-player-proxy-update.php:33
-msgid "Dismiss"
+#: integrations/class-integrations.php:37
+msgid "A radio player you built in Radio Player."
 msgstr ""
 
-#: includes/views/notice/radio-player-ads-update.php:42
-#: includes/views/notice/radio-player-proxy-update.php:38
-msgid "Download Latest Version"
+#: integrations/class-integrations.php:43
+msgid "The song that is playing on a station."
 msgstr ""
 
-#: includes/views/notice/radio-player-proxy-addon.php:11
-msgid "Radio Player Proxy Add-on Icon"
+#: integrations/class-integrations.php:52
+msgid "Song History"
 msgstr ""
 
-#. translators: Title for the Radio Player Proxy Add-on notice
-#: includes/views/notice/radio-player-proxy-addon.php:19
-msgid "Radio Player Proxy Add-on"
+#: integrations/class-integrations.php:53
+msgid "Recently played songs of a station (PRO)."
 msgstr ""
 
-#. translators: Description of the Radio Player Proxy Add-on's main feature
-#: includes/views/notice/radio-player-proxy-addon.php:25
-msgid "Radio Player Proxy Add-on allows seamless playback of HTTP radio streams on HTTPS websites."
+#: integrations/class-integrations.php:65
+msgid "The programs of a station, by day (PRO)."
 msgstr ""
 
-#. translators: Additional features of the Radio Player Proxy Add-on
-#: includes/views/notice/radio-player-proxy-addon.php:30
-msgid "Additionally, it can also fix the metadata display including current track title, artist, artwork, and recent play history in the player."
+#: integrations/class-integrations.php:78
+msgid "Select a player"
 msgstr ""
 
-#. translators: Button text to permanently dismiss the notice
-#: includes/views/notice/radio-player-proxy-addon.php:36
-msgid "Never show this"
+#: integrations/class-integrations.php:137
+#: integrations/class-integrations.php:281
+msgid "Radio Player: choose a player."
 msgstr ""
 
-#. translators: Button text to view more information
-#: includes/views/notice/radio-player-proxy-addon.php:42
-msgid "More Details"
+#: integrations/class-integrations.php:280
+msgid "Loading Radio Player…"
 msgstr ""
 
-#: includes/views/notice/radio-player-proxy-update.php:22
-msgid "Update Required for the \"Radio Player Proxy\" Add-on"
+#: integrations/class-integrations.php:373
+msgid "Shortcode"
 msgstr ""
 
-#: includes/views/notice/radio-player-proxy-update.php:26
-msgid "A new version of the Radio Player Proxy add-on is available. Please update to the latest release to maintain full compatibility and optimal performance with the Radio Player plugin."
+#: integrations/class-integrations.php:374
+msgid "Block editor"
 msgstr ""
 
+#: integrations/class-integrations.php:380
+msgid "Widgets"
+msgstr ""
+
+#: integrations/class-integrations.php:613
+msgid "Unknown component or builder."
+msgstr ""
+
+#: integrations/class-integrations.php:617
+msgid "Choose a player first."
+msgstr ""
+
+#: integrations/class-integrations.php:625
+msgid "Choose a page first."
+msgstr ""
+
+#: assets/js/admin.js:31
+msgid "OK"
+msgstr ""
+
+#: assets/js/admin.js:31
+msgid "Cancel"
+msgstr ""
+
+#: assets/js/admin.js:31
 #: assets/js/admin.js:38
-#: assets/js/frontend.js:21
-msgid "OFFLINE"
+#: assets/js/frontend.js:9
+msgid "Listen Live"
 msgstr ""
 
-#: assets/js/admin.js:38
-#: assets/js/frontend.js:21
-msgid "LIVE"
-msgstr ""
-
-#: assets/js/admin.js:38
-#: assets/js/frontend.js:21
-msgid "Expand Player"
-msgstr ""
-
-#: assets/js/admin.js:38
-#: assets/js/frontend.js:21
-msgid "Minimize Player"
-msgstr ""
-
-#: assets/js/admin.js:38
-#: assets/js/frontend.js:21
-msgid "Close Sidebar"
-msgstr ""
-
-#: assets/js/admin.js:38
-#: assets/js/frontend.js:21
-msgid "Search"
-msgstr ""
-
-#: assets/js/admin.js:38
-#: assets/js/frontend.js:21
-msgid "Playlist"
-msgstr ""
-
-#: assets/js/admin.js:38
-#: assets/js/frontend.js:21
-msgid "Toggle Sidebar"
-msgstr ""
-
-#: assets/js/admin.js:38
-#: assets/js/frontend.js:21
-msgid "Sort by:"
-msgstr ""
-
-#: assets/js/admin.js:38
-#: assets/js/frontend.js:21
-msgid "A to Z"
-msgstr ""
-
-#: assets/js/admin.js:38
-#: assets/js/frontend.js:21
-msgid "Z to A"
-msgstr ""
-
-#: assets/js/admin.js:38
-#: assets/js/frontend.js:21
+#: assets/js/admin.js:31
+#: assets/js/frontend.js:9
 msgid "Stations"
 msgstr ""
 
-#: assets/js/admin.js:38
-#: assets/js/frontend.js:21
-msgid "Drag to move player"
+#: assets/js/admin.js:31
+#: assets/js/frontend.js:9
+msgid "Monday"
 msgstr ""
 
-#: assets/js/admin.js:38
+#: assets/js/admin.js:31
+#: assets/js/frontend.js:9
+msgid "Tuesday"
+msgstr ""
+
+#: assets/js/admin.js:31
+#: assets/js/frontend.js:9
+msgid "Wednesday"
+msgstr ""
+
+#: assets/js/admin.js:31
+#: assets/js/frontend.js:9
+msgid "Thursday"
+msgstr ""
+
+#: assets/js/admin.js:31
+#: assets/js/frontend.js:9
+msgid "Friday"
+msgstr ""
+
+#: assets/js/admin.js:31
+#: assets/js/frontend.js:9
+msgid "Saturday"
+msgstr ""
+
+#: assets/js/admin.js:31
+#: assets/js/frontend.js:9
+msgid "Sunday"
+msgstr ""
+
+#: assets/js/admin.js:31
+#: assets/js/frontend.js:9
+msgid "Mon"
+msgstr ""
+
+#: assets/js/admin.js:31
+#: assets/js/frontend.js:9
+msgid "Tue"
+msgstr ""
+
+#: assets/js/admin.js:31
+#: assets/js/frontend.js:9
+msgid "Wed"
+msgstr ""
+
+#: assets/js/admin.js:31
+#: assets/js/frontend.js:9
+msgid "Thu"
+msgstr ""
+
+#: assets/js/admin.js:31
+#: assets/js/frontend.js:9
+msgid "Fri"
+msgstr ""
+
+#: assets/js/admin.js:31
+#: assets/js/frontend.js:9
+msgid "Sat"
+msgstr ""
+
+#: assets/js/admin.js:31
+#: assets/js/frontend.js:9
+msgid "Sun"
+msgstr ""
+
+#: assets/js/admin.js:31
 msgid "Copied"
 msgstr ""
 
-#: assets/js/admin.js:38
+#: assets/js/admin.js:31
 msgid "Shortcode copied to clipboard"
 msgstr ""
 
-#: assets/js/admin.js:38
+#: assets/js/admin.js:31
 msgid "Upgrade to PRO to use this feature."
 msgstr ""
 
-#: assets/js/admin.js:38
+#: assets/js/admin.js:31
 msgid "Unlock PRO Features"
 msgstr ""
 
-#: assets/js/admin.js:38
+#: assets/js/admin.js:31
 msgid "GET PRO"
 msgstr ""
 
-#: assets/js/admin.js:38
-msgid "Skin 1"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Skin 2"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Skin 3"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Skin 4"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Skin 5"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Skin 6"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Skin 7"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Skin 8"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Skin 9"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Skin 10"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Skin 11"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Skin 12"
-msgstr ""
-
+#: assets/js/admin.js:31
 #: assets/js/admin.js:38
 msgid "Error!"
 msgstr ""
 
+#: assets/js/admin.js:31
 #: assets/js/admin.js:38
 msgid "Something went wrong."
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Select a Page"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Select a page to embed the shortcode."
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Search and select a page..."
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Please select a page."
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Let's Go"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Back"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Back to players list"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Edit Player"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Enter Player Title"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Shortcode Actions"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "View"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Embed"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Copy Shortcode"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Embed Code"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Insert the following code into any webpage to showcase the player."
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Copy"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Copied!"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Embed code copied to clipboard"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Upgrade to PRO to embed the player on any website or page."
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Embed in Page"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Select Existing Page"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Create New Page"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Enter the title for the new page."
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Enter page title"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Failed to create page."
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Save"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Saved"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "You can't add more than 10 players in the free version."
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Success"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Player duplicated successfully"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Item"
-msgid_plural "Items"
-msgstr[0] ""
-msgstr[1] ""
-
-#: assets/js/admin.js:38
-msgid "Columns"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Items Per Page"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Sort By"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "ID"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Name"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Date Created"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Sort Order"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Ascending"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Descending"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Item(s) selected"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Clear Selection"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "PRO Feature"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Upgrade to PRO to duplicate player."
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Duplicate"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Are you sure?"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "You will not be able to recover this shortcode!"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Yes, delete it!"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Delete"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Title"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Status"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Shortcode active/inactive status"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Shortcode"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Locations"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "The locations where the shortcode is used"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Created at"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Actions"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Player status"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Player Locations"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "0"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Edit"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Duplicate Player"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Get Embed Code"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "You won't be able to revert this!"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "No, cancel!"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "No, Players!"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "You have not created any player yet."
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Add new player"
 msgstr ""
 
 #: assets/js/admin.js:38
@@ -1788,571 +2312,11 @@ msgid "Insert"
 msgstr ""
 
 #: assets/js/admin.js:38
-msgid "It appears you're using an HTTP stream URL, which may not play on sites loaded via HTTPS."
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Sorry, it looks like the provided URL is a .pls file. In order to play the radio station, please use the direct stream URL instead of the .pls file."
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "The direct stream URL should be something like:"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Would you like to delete this station?"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Enter the station title."
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Source"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Source Type"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Stream URL"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Local Audio"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Enter the station stream url"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Select File"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Select"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Select Local Media"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Enter a playable live stream URL."
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Example:"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Provide a direct MP3 URL or select one from the media library."
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Art"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Upload a station logo or image."
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Select or create a playlist"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Create a playlist or select an existing playlist."
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Station Title"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Radio Stations"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Add your radio stations here. You can add multiple radio stations with title, stream and logo."
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Multiple Stations - Pro Feature"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Upgrade to PRO to add multiple stations in the same player."
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Add New Station"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Choose Player Skin"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Skins will be applied to the shortcode and popup players but not to the sticky player."
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Upgrade to PRO to use this skin"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "PRO"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Preview"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Player Controls"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Customize the different controls and elements of the player."
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Autoplay"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Upgrade to PRO to enable autoplay."
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Enable to start playing the radio automatically when the page loads."
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Autoplay may not work as expected, as modern browsers block it for user experience and security."
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Progressbar"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Show/hide the playback progress bar in the player."
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "The progress bar is available only for local files and not for live streams."
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Popup Icon"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Upgrade to PRO to use the popup player."
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Show/ hide the popup player icon in the player."
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Upgrade to PRO to use the playlist."
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "If player has multiple radio stations, playlist icon could be show/hide."
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Volume Control"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Show/hide the volume control button."
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Player Status"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Show/hide the player status."
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Show Track Title"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Show/ hide the currently playing track title in the player."
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Fallback Title"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Enter a default title when the stream does not provide metadata."
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Not all streams may provide metadata for the currently playing content."
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "If metadata isn't visible, ensure \"allow_url_fopen\" is enabled on your server. We advise contacting your web host to activate this setting."
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "If the \"allow_url_fopen\" is enabled on the server, but still the metadata not displaying, try to enable the \"Metadata Proxy\" option in the plugin settings page. "
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Show Artist Name"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Upgrade to PRO to show the artist name."
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Show/ hide the currently playing track artist name in the player."
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Fallback Artist"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Enter a default artist when the stream does not provide metadata."
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Artwork Image"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Upgrade to PRO to show the artwork image."
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Show/ hide the currently playing track artwork image in the player."
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Note: The artwork image will replace the station logo image."
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Player Button Text"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Enter the text for the player button."
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Reset"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Player Appearance"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Customize the player appearance."
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Station List Title"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Enter the station list title."
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Player Width"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Devices"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Desktop"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Mobile"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Set the player width on "
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Background Type"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Upgrade to PRO to customize the player background."
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Color"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Image"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Blur"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Select the player background type color/ image."
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Note:"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Blur background will be automatically applied based on the station thumbnail/ artwork."
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Background Image"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Set the player background image."
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Background Color"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Background Color Type"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Solid"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Gradient"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Select the background color type solid/ gradient."
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Upgrade to PRO to customize the player background color."
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Customize the player background color."
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Text & Button Color"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Upgrade to PRO to customize the player colors."
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Customize the player text and button color."
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Border Radius"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Set border radius in pixels."
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Box Shadow"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Horizontal"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Vertical"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Spread"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Shadow Color"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Shadow Type"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Inset"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Outset"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Set Player Box Shadow."
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Monday"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Tuesday"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Wednesday"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Thursday"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Friday"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Saturday"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Sunday"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Schedules"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Set up player display schedules for specific times."
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Display Schedule"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Pro Feature"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Upgrade to PRO to display the player at specific times."
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Select when the player will be displayed."
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Daily Play Time Slots"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Set the time when the player will be displayed."
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Start Time"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "End Time"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Add Time"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Days"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Select the days when the player will be displayed."
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Time Slots"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Dates"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Select the dates when the player will be displayed."
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Date Time Slots"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Skins"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Controls"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Appearance"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Previous step"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Next step"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Next"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Live Preview"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Player Title"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Listen Live"
-msgstr ""
-
-#: assets/js/admin.js:38
 msgid "Add New Player - Radio Player"
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Edit Player"
 msgstr ""
 
 #: assets/js/admin.js:38
@@ -2364,7 +2328,15 @@ msgid "Updated!"
 msgstr ""
 
 #: assets/js/admin.js:38
+msgid "Player created"
+msgstr ""
+
+#: assets/js/admin.js:38
 msgid "Player has been updated."
+msgstr ""
+
+#: assets/js/admin.js:38
+msgid "Now choose where it appears on your site."
 msgstr ""
 
 #: assets/js/admin.js:38
@@ -2376,599 +2348,62 @@ msgid "Player has been deleted."
 msgstr ""
 
 #: assets/js/admin.js:38
-msgid "General Settings"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Resume Local Playback"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Enable to resume playback from the last position when playing local audio files."
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Metadata Refresh Frequency"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Never"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "30 seconds"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "1 minute"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "5 minutes"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "10 minutes"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Set the frequency to refresh the metadata of the current song title."
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Metadata Scrolling Speed"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Disabled"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Slow"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Medium"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Fast"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Adjust the scrolling speed of the current song title text."
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Default Volume"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Set the default initial volume level for the radio player."
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "None"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Sticky Player Settings"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Always Play in Sticky"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Upgrade to PRO to use the sticky player feature."
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Enable this option to play all streams using the sticky player automatically."
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Default Sticky Player"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Upgrade to PRO to use Sticky Player."
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Upgrade to PRO to customize the sticky player."
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Select the default sticky player to use."
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Select the player to display as the sticky player."
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Sticky Player Style"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Upgrade to PRO to customize the sticky player style."
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Fullwidth"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Mini Fullwidth"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Floating"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Select the sticky player style."
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Sticky Player Position"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Top"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Bottom"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Set the fullwidth sticky player position."
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Floating Position"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Top Left"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Top Right"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Bottom Left"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Bottom Right"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Set the floating sticky player position."
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Draggable Floating Player"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Upgrade to PRO to make the floating player draggable."
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Make the floating sticky player draggable to let your users move it around the screen."
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Display On Mobile"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Upgrade to PRO to use the sticky player."
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Display the sticky player on mobile devices."
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Exclude Pages"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Select the posts/pages, where the sticky player will be hidden."
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Exclude All : "
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Upgrade to PRO to use Sticky Player"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Except : "
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "When Excluded All, the sticky player will only show on the exceptions posts/pages."
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Minimized Player Image"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Show the image when the sticky player is in minimized state."
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Custom Sticky Triggers"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Allow any element on your website to open and play any player in the sticky player mode when clicked."
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Element Selector"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Upgrade to PRO to use the Popup Player."
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Add New Trigger"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Statistics Settings"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Enable Statistics"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Enable/disable the radio players playing statistics."
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Enable Dashboard Widget"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Enable/disable the Dashboard statistics widget."
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Enable Email Report"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Enable/disable the statistics email reporting."
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Reporting Email"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Enter the email to receive the player statistics report."
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Email Report Interval"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Select the email reporting interval."
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Radio Player Settings"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Add custom CSS for the Radio Players."
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Popup Settings"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Always Popup"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Turn it ON to play the player always in the popup window when the user clicks on the play button."
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Customize Popup Player Size"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Upgrade to PRO to customize the popup player size."
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Turn ON to customize the popup player width and height."
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Popup Player Size"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Player Height"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Custom Popup Triggers"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Allow any element on your website to open and play any player in the popup player mode when clicked."
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Popup Header Content"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Add any custom content to the popup header. You can use HTML tags."
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Popup Footer Content"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Add any custom content to the popup footer. You can use HTML tags."
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Tools"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Export Data"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Players"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Export All ( Players, Settings )"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Select the data you want to export."
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Export"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Export the selected data to a JSON file."
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Import Data"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Imported!"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Data imported successfully."
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Select the exported JSON file you would like to import. Please note that the import will replace the current data"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Reset Settings"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "We recommend you to export your current settings before resetting them."
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Reset all settings to default."
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Opened Playlist"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Enable to keep open the station playlist by default."
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Playlist Height"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Full"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Custom"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Select the height of the station playlist."
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Playlist Custom Height"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Set the custom height of the playlist in px."
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Popup Player Settings"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Playlist Settings"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Settings saved successfully"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Radio Player Statistics"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Filter"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Export Statistics"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "All statistics data has been deleted."
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Clear Statistics"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Total Play Time"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Total Listeners"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Play Count / Day"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Top Players"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "No data found!"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Play Times (Minutes)"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Play Times / Day"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Top Stations"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Event Logs"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Description"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Page"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "IP"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Country"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Duration"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "A visitor"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "started playing"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "stopped playing"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Top Users"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "No data found"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Top Countries"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Total Users"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Top Browsers"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Browser"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Top Devices"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Device"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Last 7 days"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "Last 30 days"
-msgstr ""
-
-#: assets/js/admin.js:38
-msgid "View full statistics"
-msgstr ""
-
-#: assets/js/admin.js:38
 msgid "Upgrade to PRO to access this feature"
+msgstr ""
+
+#: block/widgets.js:14
+msgid "— Select a player —"
+msgstr ""
+
+#: block/widgets.js:28
+msgid "Choose a player in the block settings."
+msgstr ""
+
+#: block/widgets.js:64
+msgid "Radio Player – Now Playing"
+msgstr ""
+
+#: block/widgets.js:65
+msgid "Shows the song playing right now on one or more stations, with a play button."
+msgstr ""
+
+#: block/widgets.js:95
+msgid "Radio Player – Program Schedule"
+msgstr ""
+
+#: block/widgets.js:96
+msgid "The weekly program schedule of a station, with what’s on air now (PRO)."
+msgstr ""
+
+#: block/widgets.js:112
+msgid "Layout"
+msgstr ""
+
+#: block/widgets.js:114
+#: block/widgets.js:119
+msgid "Week grid"
+msgstr ""
+
+#: block/widgets.js:114
+#: block/widgets.js:119
+msgid "List by day"
+msgstr ""
+
+#: block/widgets.js:119
+#: block/widgets.js:166
+msgid "Requires Radio Player PRO."
+msgstr ""
+
+#: block/widgets.js:126
+msgid "Radio Player – Track History"
+msgstr ""
+
+#: block/widgets.js:127
+msgid "Recently played songs for a station, with optional search (PRO)."
+msgstr ""
+
+#: block/widgets.js:166
+msgid "songs"
 msgstr ""
 
 #: block.json

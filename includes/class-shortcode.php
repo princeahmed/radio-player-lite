@@ -33,6 +33,17 @@ class Radio_Player_Shortcode {
         ), $atts );
         $id = intval( $atts['id'] );
         $player = radio_player_get_players( $id );
+        // Unknown or deleted player: nothing for visitors, a short hint for people who can edit the page.
+        if ( empty( $player ) || !is_array( $player ) || empty( $player['config'] ) ) {
+            if ( current_user_can( 'edit_posts' ) ) {
+                return sprintf( 
+                    '<p class="radio-player-missing" style="padding:10px 14px;border:1px dashed #d1d5db;border-radius:8px;font-size:14px;color:#6b7280">%s</p>',
+                    /* translators: %d: player ID */
+                    esc_html( sprintf( __( 'Radio Player: player #%d was not found. It may have been deleted. Only editors see this note.', 'radio-player' ), $id ) )
+                 );
+            }
+            return '';
+        }
         if ( empty( $player['status'] ) ) {
             if ( !$is_preview || $is_preview && !current_user_can( 'edit_posts' ) ) {
                 return;
@@ -44,7 +55,7 @@ class Radio_Player_Shortcode {
                 return;
             }
         }
-        $config['id'] = $id;
+        $config = self::prepare_config( $config, $id );
         // Enqueue frontend scripts
         Radio_Player_Enqueue::instance()->frontend_scripts();
         $shortcode_output = sprintf( '<div class="radio_player" data-player-type="%1$s" data-data="%2$s"></div>', esc_attr( $atts['player_type'] ), esc_attr( base64_encode( json_encode( $config ) ) ) );
@@ -55,6 +66,21 @@ class Radio_Player_Shortcode {
             $config,
             $is_preview
         );
+    }
+
+    /**
+     * Config the frontend player needs (normalized, with ids and history flags).
+     */
+    public static function prepare_config( $config, $id ) {
+        $config = Radio_Player_Stations::normalize_config( Radio_Player_Stations::ensure_uids( (array) $config ) );
+        $config['id'] = $id;
+        $config['tz'] = wp_timezone_string();
+        // Program schedule times are in the site time zone.
+        $has_history = Radio_Player_Stations::player_has_history( $config );
+        foreach ( (array) $config['stations'] as $i => $station ) {
+            $config['stations'][$i]['history'] = $has_history;
+        }
+        return $config;
     }
 
     private function is_current_time_in_range( $start, $end, $current ) {

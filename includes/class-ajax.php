@@ -17,8 +17,7 @@ class Radio_Player_Ajax {
 		add_action( 'wp_ajax_rp_import_data', [ $this, 'import_data' ] );
 		add_action( 'wp_ajax_rp_get_pages', [ $this, 'get_pages' ] );
 		add_action( 'wp_ajax_rp_create_page', [ $this, 'create_page' ] );
-		add_action( 'wp_ajax_radio_player_hide_review_notice', [ $this, 'hide_review_notice' ] );
-		add_action( 'wp_ajax_radio_player_review_feedback', [ $this, 'handle_review_feedback' ] );
+		add_action( 'wp_ajax_rp_place_player', [ $this, 'place_player' ] );
 		add_action( 'wp_ajax_radio_player_get_streams_data', [ $this, 'get_streams_data' ] );
 		add_action( 'wp_ajax_nopriv_radio_player_get_streams_data', [ $this, 'get_streams_data' ] );
 	}
@@ -57,6 +56,74 @@ class Radio_Player_Ajax {
 	/*--------------------------------------------------------------
 	# GET PAGES
 	--------------------------------------------------------------*/
+	/**
+	 * Place a player from the builder: add it to an existing page, or turn the sticky player on/off.
+	 */
+	public function place_player() {
+		check_ajax_referer( 'radio-player', 'nonce' );
+
+		$mode      = sanitize_key( $_POST['mode'] ?? '' );
+		$player_id = absint( $_POST['id'] ?? 0 );
+
+		if ( ! $player_id || ! radio_player_get_players( $player_id ) ) {
+			wp_send_json_error( esc_html__( 'Save the player first.', 'radio-player' ) );
+		}
+
+		if ( 'existing_page' === $mode ) {
+			$page_id = absint( $_POST['page_id'] ?? 0 );
+			$page    = $page_id ? get_post( $page_id ) : null;
+
+			if ( ! $page || 'page' !== $page->post_type || ! current_user_can( 'edit_post', $page_id ) ) {
+				wp_send_json_error( esc_html__( 'Please choose a page you can edit.', 'radio-player' ) );
+			}
+
+			$block     = sprintf( '<!-- wp:radio-player/radio-player {"id":%d} /-->', $player_id );
+			$shortcode = sprintf( '[radio_player id="%d"]', $player_id );
+			$insert    = ( has_blocks( $page->post_content ) || ( '' === trim( $page->post_content ) && function_exists( 'use_block_editor_for_post_type' ) && use_block_editor_for_post_type( 'page' ) ) ) ? $block : $shortcode;
+
+			$updated = wp_update_post( [
+				'ID'           => $page_id,
+				'post_content' => $insert . "\n\n" . $page->post_content,
+			], true );
+
+			if ( is_wp_error( $updated ) ) {
+				wp_send_json_error( $updated->get_error_message() );
+			}
+
+			wp_send_json_success( [
+				'id'    => $page_id,
+				'title' => get_the_title( $page_id ),
+				'url'   => get_permalink( $page_id ),
+				'edit'  => get_edit_post_link( $page_id, 'raw' ),
+			] );
+		}
+
+		if ( in_array( $mode, [ 'sticky_on', 'sticky_off' ], true ) ) {
+			if ( ! current_user_can( 'manage_options' ) ) {
+				wp_send_json_error( esc_html__( 'Permission denied.', 'radio-player' ) );
+			}
+
+			if ( 'sticky_on' === $mode && ! radio_player()->is_pro_active() ) {
+				wp_send_json_error( esc_html__( 'The sticky player is a PRO feature.', 'radio-player' ) );
+			}
+
+			$settings = (array) get_option( 'radio_player_settings', [] );
+
+			if ( 'sticky_on' === $mode ) {
+				$settings['stickyPlayer'] = $player_id;
+			} elseif ( (int) ( $settings['stickyPlayer'] ?? 0 ) === $player_id ) {
+				$settings['stickyPlayer'] = '';
+			}
+
+			update_option( 'radio_player_settings', $settings );
+			delete_transient( 'radio_player_dashboard_stats' );
+
+			wp_send_json_success( [ 'stickyPlayer' => $settings['stickyPlayer'] ?? '' ] );
+		}
+
+		wp_send_json_error( esc_html__( 'Unknown action.', 'radio-player' ) );
+	}
+
 	public function get_pages() {
 		check_ajax_referer( 'radio-player', 'nonce' );
 
@@ -89,71 +156,71 @@ class Radio_Player_Ajax {
 	# STREAM DATA
 	--------------------------------------------------------------*/
 
+	/**
+	 * Legacy metadata endpoint (2.x). 3.0 players use the REST route /radio-player/v1/now-playing.
+	 * The nonce is not enforced: this is read-only public data, and nonces expire on cached pages.
+	 */
 	public function get_streams_data() {
-		check_ajax_referer( 'radio-player', 'nonce' );
 
-		$streams = ! empty( $_REQUEST['streams'] )
-			? array_filter( array_map( 'sanitize_text_field', wp_unslash( (array) $_REQUEST['streams'] ) ) )
-			: [];
+		$requested = $_REQUEST['streams'] ?? [];
+		if ( ! is_array( $requested ) || count( $requested ) > 50 ) {
+			wp_send_json_error( esc_html__( 'Invalid stream list.', 'radio-player' ), 400 );
+		}
+		$streams = [];
+		foreach ( $requested as $stream ) {
+			if ( ! is_string( $stream ) || strlen( $stream ) > 4096 ) {
+				wp_send_json_error( esc_html__( 'Invalid stream URL.', 'radio-player' ), 400 );
+			}
+			$stream = wp_unslash( $stream );
+			if ( '' !== $stream ) {
+				$streams[ $stream ] = $stream;
+			}
+		}
 
 		if ( empty( $streams ) ) {
 			wp_send_json_error( esc_html__( 'No URL provided!', 'radio-player' ) );
 		}
 
+		// A frontend nonce is public. Visitors may only request configured stations;
+		// administrators can also preview unsaved URLs, using the same safe transport.
+		$allowed = [];
+		if ( ! current_user_can( 'manage_options' ) ) {
+			foreach ( radio_player_get_players() as $player ) {
+				if ( empty( $player['status'] ) || empty( $player['config']['stations'] ) || ! is_array( $player['config']['stations'] ) ) {
+					continue;
+				}
+				foreach ( $player['config']['stations'] as $station ) {
+					if ( is_array( $station ) && ! empty( $station['stream'] ) && is_string( $station['stream'] ) && 'local' !== ( $station['source_type'] ?? 'stream' ) ) {
+						$allowed[ $station['stream'] ] = true;
+					}
+				}
+			}
+			$streams = array_intersect_key( $streams, $allowed );
+		}
+
 		$data = [];
 		foreach ( $streams as $stream ) {
-			$instance        = new Radio_Player_Stream_Data( $stream );
-			$data[ $stream ] = $instance->get_stream_data();
+			if ( ! Radio_Player_Stream_Data::is_safe_stream_url( $stream ) ) {
+				continue;
+			}
+
+			$station = [ 'stream' => $stream ];
+			foreach ( Radio_Player_Stations::all() as $configured ) {
+				if ( ( $configured['stream'] ?? '' ) === $stream ) {
+					$station = $configured;
+					break;
+				}
+			}
+
+			$track           = Radio_Player_Metadata::get_now_playing( $station );
+			$data[ $stream ] = [
+				'title'  => $track['title'],
+				'artist' => $track['artist'],
+				'art'    => $track['art'],
+			];
 		}
 
 		wp_send_json_success( $data );
-	}
-
-	/*--------------------------------------------------------------
-	# REVIEW FEEDBACK
-	--------------------------------------------------------------*/
-	public function hide_review_notice() {
-		check_ajax_referer( 'radio-player', 'nonce' );
-
-		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_send_json_error( esc_html__( 'Permission denied.', 'radio-player' ) );
-		}
-
-		update_option( 'radio_player_rating_notice', 'off' );
-	}
-
-	public function handle_review_feedback() {
-		check_ajax_referer( 'radio-player', 'nonce' );
-
-		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_send_json_error( esc_html__( 'Permission denied.', 'radio-player' ) );
-		}
-
-		$feedback = sanitize_textarea_field( $_POST['feedback'] ?? '' );
-		if ( empty( $feedback ) ) {
-			wp_send_json_error();
-		}
-
-		$website_url = get_bloginfo( 'url' );
-		$body        = sprintf(
-		               /* translators: Site URL */
-			               esc_html__( 'Feedback: %s', 'radio-player' ), $feedback ) . '<br>';
-		$body        .= sprintf(
-		/* translators: Site URL */
-			esc_html__( 'Website URL: %s', 'radio-player' ), $website_url );
-
-		$subject = sprintf(
-		/* translators: Plugin Name */
-			esc_html__( 'Feedback for %s', 'radio-player' ), 'Radio Player' );
-		$headers = [
-			'Content-Type: text/html; charset=UTF-8',
-			'From: ' . get_bloginfo( 'name' ) . ' <' . get_bloginfo( 'admin_email' ) . '>',
-		];
-
-		wp_mail( 'israilahmed5@gmail.com', $subject, $body, $headers );
-		$this->hide_review_notice();
-
-		wp_send_json_success();
 	}
 
 	/*--------------------------------------------------------------
@@ -166,9 +233,20 @@ class Radio_Player_Ajax {
 			wp_send_json_error( __( 'You do not have permission to import data', 'radio-player' ) );
 		}
 
-		$post_data       = isset( $_POST['data'] ) ? radio_player_sanitize_array( $_POST['data'] ) : [];
-		$import_settings = ! empty( $post_data['settings'] ) ? radio_player_sanitize_array( $post_data['settings'] ) : [];
-		$import_players  = ! empty( $post_data['players'] ) ? radio_player_sanitize_array( $post_data['players'] ) : [];
+		$raw = isset( $_POST['data'] ) ? wp_unslash( $_POST['data'] ) : []; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- sanitized below.
+
+		// Only accept what an export produces: a list of players and/or a settings map.
+		$has_players  = is_array( $raw ) && isset( $raw['players'] ) && is_array( $raw['players'] );
+		$has_settings = is_array( $raw ) && isset( $raw['settings'] ) && is_array( $raw['settings'] );
+
+		if ( ! $has_players && ! $has_settings ) {
+			wp_send_json_error( __( 'That file isn’t a Radio Player export.', 'radio-player' ) );
+		}
+
+		$import_settings = $has_settings ? radio_player_sanitize_array( $raw['settings'] ) : [];
+		$import_players  = $has_players ? radio_player_sanitize_array( $raw['players'] ) : [];
+
+		$result = [ 'players' => 0, 'skipped' => 0, 'limit' => 0, 'settings' => false ];
 
 		/*--------------------------------------------------------------
 		# MERGE SETTINGS
@@ -176,22 +254,37 @@ class Radio_Player_Ajax {
 		if ( ! empty( $import_settings ) ) {
 			$current_settings = get_option( 'radio_player_settings', [] );
 
-			$merged_settings = array_merge(
-				is_array( $current_settings ) ? $current_settings : [],
-				$import_settings
-			);
+			// Only known settings are taken over.
+			$known           = array_keys( radio_player_get_settings() );
+			$import_settings = $known ? array_intersect_key( $import_settings, array_flip( $known ) ) : $import_settings;
 
-			update_option( 'radio_player_settings', $merged_settings );
+			if ( ! empty( $import_settings ) ) {
+				update_option( 'radio_player_settings', array_merge( is_array( $current_settings ) ? $current_settings : [], $import_settings ) );
+				$result['settings'] = true;
+			}
 		}
 
 		/*--------------------------------------------------------------
 		# IMPORT PLAYERS — ALWAYS INSERT NEW PLAYERS
 		   Because imported IDs may conflict with existing IDs.
+		   Players this site already has (same name and same streams) are skipped,
+		   so importing a file twice doesn't double them.
 		--------------------------------------------------------------*/
 		if ( ! empty( $import_players ) ) {
+			$existing = [];
+			foreach ( (array) radio_player_get_players() as $current ) {
+				$existing[ self::player_fingerprint( $current ) ] = true;
+			}
 
 			foreach ( $import_players as $player ) {
-				if ( ! is_array( $player ) ) {
+				if ( ! is_array( $player ) || empty( $player['config'] ) || ! is_array( $player['config'] ) || empty( $player['config']['stations'] ) || ! is_array( $player['config']['stations'] ) ) {
+					$result['skipped'] ++;
+					continue;
+				}
+
+				$print = self::player_fingerprint( $player );
+				if ( isset( $existing[ $print ] ) ) {
+					$result['skipped'] ++;
 					continue;
 				}
 
@@ -202,11 +295,72 @@ class Radio_Player_Ajax {
 				}
 
 				// Insert new player
-				$this->update_player( $player );
+				$saved = $this->update_player( $player );
+
+				if ( is_wp_error( $saved ) ) {
+					$result['limit'] ++;
+					continue;
+				}
+
+				$existing[ $print ] = true;
+				$result['players'] ++;
 			}
 		}
 
-		wp_send_json_success();
+		if ( ! $result['players'] && ! $result['settings'] && ! $result['skipped'] && ! $result['limit'] ) {
+			wp_send_json_error( __( 'That file isn’t a Radio Player export.', 'radio-player' ) );
+		}
+
+		wp_send_json_success( $result );
+	}
+
+	/**
+	 * Name + stream addresses of a player: two players with the same fingerprint are the same player.
+	 */
+	private static function player_fingerprint( $player ) {
+		$config  = isset( $player['config'] ) && is_array( $player['config'] ) ? $player['config'] : [];
+		$streams = [];
+
+		foreach ( (array) ( $config['stations'] ?? [] ) as $station ) {
+			$streams[] = is_array( $station ) ? strtolower( trim( (string) ( $station['stream'] ?? '' ) ) ) : '';
+		}
+
+		return md5( strtolower( trim( (string) ( $player['title'] ?? ( $config['title'] ?? '' ) ) ) ) . '|' . implode( '|', $streams ) );
+	}
+
+	/**
+	 * Limits of the free version, also for requests that don't come from the builder.
+	 *
+	 * @return array|WP_Error The config to save, or an error when no more players can be added.
+	 */
+	private function apply_free_limits( $config, $id ) {
+		if ( rp_fs()->can_use_premium_code() ) {
+			return $config;
+		}
+
+		$is_new  = $id < 1;
+		$allowed = 1;
+
+		if ( ! $is_new ) {
+			// A player made with PRO keeps the stations it already has.
+			$current = radio_player_get_players( $id );
+			$allowed = max( 1, is_array( $current ) && ! empty( $current['config']['stations'] ) ? count( (array) $current['config']['stations'] ) : 1 );
+		}
+
+		if ( $is_new ) {
+			global $wpdb;
+			$count = (int) $wpdb->get_var( "SELECT COUNT(*) FROM {$wpdb->prefix}radio_player_players" ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+
+			if ( $count >= 10 ) {
+				return new WP_Error( 'rp_free_limit', __( 'You can’t add more than 10 players in the free version.', 'radio-player' ) );
+			}
+		}
+
+		if ( is_array( $config ) && ! empty( $config['stations'] ) && is_array( $config['stations'] ) && count( $config['stations'] ) > $allowed ) {
+			$config['stations'] = array_slice( array_values( $config['stations'] ), 0, $allowed );
+		}
+
+		return $config;
 	}
 
 
@@ -247,6 +401,16 @@ class Radio_Player_Ajax {
 		$order_by = sanitize_key( $_POST['sort_by'] ?? 'created_at' );
 		$order    = sanitize_key( $_POST['sort_order'] ?? 'desc' );
 
+		$allowed_order_by = [
+			'id'         => 'id',
+			'title'      => 'title',
+			'status'     => 'status',
+			'created_at' => 'created_at',
+			'updated_at' => 'updated_at',
+		];
+		$order_by         = $allowed_order_by[ $order_by ] ?? 'created_at';
+		$order            = 'asc' === strtolower( $order ) ? 'ASC' : 'DESC';
+
 		$offset = max( 0, ( $page - 1 ) * $per_page );
 
 		global $wpdb;
@@ -254,7 +418,7 @@ class Radio_Player_Ajax {
 
 		// Safe SQL query with placeholders
 		$sql = $wpdb->prepare(
-			"SELECT * FROM `{$table}` ORDER BY {$order_by} {$order} LIMIT %d, %d",
+			"SELECT * FROM `{$table}` ORDER BY `{$order_by}` {$order} LIMIT %d, %d",
 			$offset,
 			$per_page
 		);
@@ -281,9 +445,9 @@ class Radio_Player_Ajax {
 		}
 
 		if ( ! $data ) {
-			$posted = isset( $_POST['data'] )
-				? radio_player_sanitize_array( json_decode( base64_decode( sanitize_text_field( $_POST['data'] ) ), true ) )
-				: [];
+			$raw_data = isset( $_POST['data'] ) ? sanitize_text_field( wp_unslash( $_POST['data'] ) ) : '';
+			$decoded  = $raw_data ? base64_decode( $raw_data, true ) : '';
+			$posted   = $decoded ? radio_player_sanitize_array( json_decode( $decoded, true ) ) : [];
 		} else {
 			$posted = $data;
 		}
@@ -292,6 +456,21 @@ class Radio_Player_Ajax {
 		$title  = sanitize_text_field( $posted['title'] ?? '' );
 		$status = ! empty( $posted['status'] ) ? 1 : 0;
 		$config = $posted['config'] ?? $posted;
+
+		$config = $this->apply_free_limits( $config, $id );
+
+		if ( is_wp_error( $config ) ) {
+			if ( $data ) {
+				return $config;
+			}
+
+			wp_send_json_error( $config->get_error_message(), 403 );
+		}
+
+		if ( is_array( $config ) ) {
+			$config = Radio_Player_Stations::ensure_uids( $config );
+			$config = $this->resolve_playlist_streams( $config );
+		}
 
 		global $wpdb;
 		$table = $wpdb->prefix . 'radio_player_players';
@@ -309,6 +488,10 @@ class Radio_Player_Ajax {
 			$id = $wpdb->insert_id;
 		}
 
+		Radio_Player_Stations::flush();
+
+		do_action( 'radio_player/players_changed', $id );
+
 		$insert_data['id']     = $id;
 		$insert_data['config'] = $config;
 
@@ -317,6 +500,32 @@ class Radio_Player_Ajax {
 		}
 
 		wp_send_json_success( $insert_data );
+	}
+
+	/**
+	 * Replace .pls/.m3u/.xspf/.asx stream URLs with the stream they point to.
+	 */
+	private function resolve_playlist_streams( array $config ): array {
+		if ( empty( $config['stations'] ) || ! is_array( $config['stations'] ) ) {
+			return $config;
+		}
+
+		foreach ( $config['stations'] as $i => $station ) {
+			$stream = $station['stream'] ?? '';
+
+			if ( ! is_string( $stream ) || 'local' === ( $station['source_type'] ?? 'stream' ) || ! Radio_Player_Playlist_Resolver::is_playlist_url( $stream ) ) {
+				continue;
+			}
+
+			$resolved = Radio_Player_Playlist_Resolver::resolve( $stream );
+
+			if ( $resolved ) {
+				$config['stations'][ $i ]['playlist_url'] = $stream;
+				$config['stations'][ $i ]['stream']       = $resolved;
+			}
+		}
+
+		return $config;
 	}
 
 	public function delete_player() {
@@ -332,6 +541,10 @@ class Radio_Player_Ajax {
 		$table = $wpdb->prefix . 'radio_player_players';
 		$wpdb->delete( $table, [ 'id' => $player_id ], [ '%d' ] );
 
+		Radio_Player_Stations::flush();
+
+		do_action( 'radio_player/players_changed', $player_id );
+
 		wp_send_json_success( [ 'success' => true ] );
 	}
 
@@ -345,7 +558,7 @@ class Radio_Player_Ajax {
 			wp_send_json_error( esc_html__( 'You do not have permission to update settings', 'radio-player' ) );
 		}
 
-		$data = isset( $_POST['data'] ) ? radio_player_sanitize_array( $_POST['data'] ) : [];
+		$data = isset( $_POST['data'] ) ? radio_player_sanitize_array( wp_unslash( $_POST['data'] ) ) : [];
 		update_option( 'radio_player_settings', $data );
 
 		wp_send_json_success( [ 'success' => true ] );

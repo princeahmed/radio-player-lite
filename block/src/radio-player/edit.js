@@ -1,5 +1,9 @@
 import Player from "../../../src/js/player/Player";
-import {useMounted} from "../../../src/js/includes/functions";
+const useMounted = () => {
+    const [m, setM] = React.useState(false);
+    React.useEffect(() => setM(true), []);
+    return m;
+};
 
 import {Placeholder, Spinner, PanelBody, SelectControl, ToolbarGroup, ToolbarButton} from '@wordpress/components';
 import {useBlockProps, InspectorControls, BlockControls} from '@wordpress/block-editor';
@@ -23,7 +27,7 @@ export default function Edit({attributes, setAttributes}) {
             .done(({players, total}) => {
 
                 if (attributes.id && !data) {
-                    setData(players.find(player => player.id == attributes.id)['config']);
+                    setData((players.find(player => player.id == attributes.id) || {})['config'] || null);
                 }
 
                 setPlayers(players);
@@ -42,7 +46,7 @@ export default function Edit({attributes, setAttributes}) {
             setData(null);
         } else {
             setEdit(false);
-            setData(players.find(player => player.id == attributes.id)['config']);
+            setData((players.find(player => player.id == attributes.id) || {})['config'] || null);
         }
 
     }, [attributes.id])

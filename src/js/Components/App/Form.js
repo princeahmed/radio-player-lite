@@ -2,12 +2,11 @@ import {Tooltip} from "react-tooltip";
 
 import AppContext from "../../contexts/AppContext";
 import Stations from "./Form/Stations";
-import Skins from "./Form/Skins";
-import Controls from "./Form/Controls";
-import Appearance from "./Form/Appearance";
+import Design from "./Form/Design";
+import Features from "./Form/Features";
+import Behavior from "./Form/Behavior";
 import Schedules from "./Form/Schedules";
-import {base64Encode, useMounted} from "../../includes/functions";
-import metadataHandler from "../../includes/metadata-handler";
+import {base64Encode} from "../../includes/functions";
 import Player from "../../player/Player";
 
 const {Spinner} = wp.components;
@@ -30,10 +29,10 @@ export default function Form() {
 
     const tabs = {
         stations: wp.i18n.__('Stations', 'radio-player'),
-        skins: wp.i18n.__('Skins', 'radio-player'),
-        controls: wp.i18n.__('Controls', 'radio-player'),
-        appearance: wp.i18n.__('Appearance', 'radio-player'),
-        schedules: wp.i18n.__('Schedules', 'radio-player'),
+        design: wp.i18n.__('Design', 'radio-player'),
+        features: wp.i18n.__('Features', 'radio-player'),
+        behavior: wp.i18n.__('Behavior', 'radio-player'),
+        schedules: wp.i18n.__('Visibility', 'radio-player'),
     }
 
     useEffect(() => {
@@ -46,24 +45,6 @@ export default function Form() {
     useEffect(() => {
         setPreviewDevice(editData.width_device || 'desktop');
     }, [editData.width_device]);
-
-    const isMounted = useMounted();
-
-    useEffect(() => {
-
-        if (!isMounted) return;
-
-        // Metadata Handler
-        metadataHandler.init();
-
-        return (() => {
-            if (window.radioPlayerMetadataInterval) {
-                clearInterval(window.radioPlayerMetadataInterval);
-            }
-
-        });
-
-    }, [editData.stations]);
 
     return (
         <div className="radio-player-form">
@@ -84,9 +65,9 @@ export default function Form() {
                     </div>
 
                     {'stations' === tab && <Stations/>}
-                    {'skins' === tab && <Skins/>}
-                    {'controls' === tab && <Controls/>}
-                    {'appearance' === tab && <Appearance/>}
+                    {'design' === tab && <Design/>}
+                    {'features' === tab && <Features/>}
+                    {'behavior' === tab && <Behavior/>}
                     {'schedules' === tab && <Schedules/>}
 
                     <div className="settings-footer">

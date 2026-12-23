@@ -1,185 +1,132 @@
-import RadioPlayerInit from './player';
-import { openPopup, openStickyPlayer } from "./includes/functions";
-import metadataHandler from "./includes/metadata-handler";
+/**
+ * Radio Player 3.0 frontend entry.
+ */
+import RadioPlayerInit, {initKeyboard, unmountDetached} from './player';
+import Toast from "./player/parts/Toast";
+import {engine, engineStore} from "./player/core/engine";
+import {normalizeConfig} from "./player/core/config";
+import {openPopup, ensureStickyPlayer} from "./player/core/placements";
+import {initPersistentPlayback} from "./player/core/persistent";
+import {nowPlayingStore} from "./player/core/nowplaying";
+import {mountReact, settings} from "./player/core/utils";
+import initTooltips from "./includes/tooltip";
 
-const { isPro, settings } = radioPlayer;
+(function () {
+    const isPro = !!window.radioPlayer?.isPro;
 
-; (function ($) {
-
-    const app = {
-
-        init: function () {
-
-            window.RadioPlayerInit = RadioPlayerInit;
-            RadioPlayerInit();
-
-            $(window).on('elementor/frontend/init', function () {
-                window.elementorFrontend.hooks.addAction('frontend/element_ready/radio_player.default', RadioPlayerInit);
-            });
-
+    // Styled tooltips on player buttons, with the keyboard shortcut when shortcuts are on.
+    initTooltips({
+        scope: '.rp-player, .rp-widget, .rp-popover__menu--portal, .rp-psheet, .rp-sticky-restore',
+        shortcuts: (el) => {
+            if (settings().keyboardShortcuts === false || !el.closest('.rp-player')) return '';
+            if (el.matches('.rp-play')) return 'K';
+            if (el.matches('.rp-volume__toggle')) return 'M';
+            if (el.matches('.rp-next')) return '→';
+            if (el.matches('.rp-prev')) return '←';
+            return '';
         },
+    });
 
-        ready: function () {
-
-            metadataHandler.init();
-
-            if (isPro) {
-                // Handle popup triggers
-                app.handlePopupTriggers();
-
-                // Handle sticky triggers
-                app.handleStickyTriggers();
-
-                // Handle sticky draggable
-                app.handleStickyDraggable();
-            }
-
-        },
-
-        handlePopupTriggers: () => {
-            const { popupTriggers = [] } = settings;
-
-            if (popupTriggers.length) {
-                const selectors = popupTriggers.map((trigger) => trigger.selector);
-                const playerIds = popupTriggers.map((trigger) => parseInt(trigger.player));
-
-                selectors.forEach((selector, index) => {
-
-                    if (!selector) return;
-
-                    $(document).on('click', selector, function (e) {
-                        e.preventDefault();
-                        openPopup(playerIds[index]);
-                    });
-                });
-            }
-        },
-
-        handleStickyTriggers: () => {
-            const players = window.radioPlayer?.players;
-            const { stickyTriggers = [] } = settings;
-
-            if (stickyTriggers.length) {
-                const selectors = stickyTriggers.map((trigger) => trigger.selector);
-                const playerIds = stickyTriggers.map((trigger) => parseInt(trigger.player));
-
-                selectors.forEach((selector, index) => {
-                    const player = players.find(player => player.id === playerIds[index]);
-                    let data = player?.config;
-
-                    if (!selector || !data) return;
-
-                    $(document).on('click', selector, function (e) {
-                        e.preventDefault();
-
-                        // open sticky player
-                        openStickyPlayer(data);
-                    });
-                });
-            }
-        },
-
-        handleStickyDraggable: () => {
-
-            const { draggableFloating = true } = settings;
-            if (!isPro || !draggableFloating) return;
-
-            let element = document.querySelector('.radio-player.floating.draggable');
-
-            if (!element) {
-                // if element not found then try again
-                setTimeout(() => {
-                    app.handleStickyDraggable();
-                }, 100);
-                return;
-            }
-
-            // Restore saved position
-            const saved = localStorage.getItem('radio_player_sticky_position');
-            if (saved) {
-                const pos = JSON.parse(saved);
-                element.style.position = 'fixed';
-                element.style.top = pos.top + 'px';
-                element.style.left = pos.left + 'px';
-            }
-
-            let isDragging = false;
-            let offsetX = 0, offsetY = 0;
-            let startX = 0, startY = 0;
-
-            const DRAG_THRESHOLD = 6;
-
-            const startDrag = (clientX, clientY) => {
-                isDragging = true;
-                const rect = element.getBoundingClientRect();
-                offsetX = clientX - rect.left;
-                offsetY = clientY - rect.top;
-            };
-
-            const moveDrag = (clientX, clientY) => {
-                if (!isDragging) return;
-
-                const left = clientX - offsetX;
-                const top = clientY - offsetY;
-
-                element.style.position = 'fixed';
-                element.style.left = left + 'px';
-                element.style.top = top + 'px';
-
-                localStorage.setItem(
-                    'radio_player_sticky_position',
-                    JSON.stringify({ top, left })
-                );
-            };
-
-            const endDrag = () => {
-                isDragging = false;
-            };
-
-            // Mouse events (unchanged)
-            element.addEventListener('mousedown', e => {
-                startDrag(e.clientX, e.clientY);
-            });
-
-            document.addEventListener('mousemove', e => {
-                moveDrag(e.clientX, e.clientY);
-            });
-
-            document.addEventListener('mouseup', endDrag);
-
-            // Touch events (FIXED)
-            element.addEventListener('touchstart', e => {
-                if (!e.touches || !e.touches[0]) return;
-
-                const t = e.touches[0];
-                startX = t.clientX;
-                startY = t.clientY;
-                isDragging = false; // IMPORTANT
-            }, { passive: true }); // allow scroll initially
-
-            element.addEventListener('touchmove', e => {
-                if (!e.touches || !e.touches[0]) return;
-
-                const t = e.touches[0];
-                const dx = Math.abs(t.clientX - startX);
-                const dy = Math.abs(t.clientY - startY);
-
-                // only start dragging after threshold
-                if (!isDragging && (dx > DRAG_THRESHOLD || dy > DRAG_THRESHOLD)) {
-                    startDrag(t.clientX, t.clientY);
-                }
-
-                if (!isDragging) return;
-
-                moveDrag(t.clientX, t.clientY);
-                e.preventDefault(); // only while dragging
-            }, { passive: false });
-
-            element.addEventListener('touchend', endDrag);
-        }
+    function mountToast() {
+        if (document.querySelector('.rp-toast-root')) return;
+        const el = document.createElement('div');
+        el.className = 'rp-toast-root';
+        document.body.appendChild(el);
+        mountReact(el, <Toast/>);
     }
 
-    app.init();
-    $(document).ready(app.ready);
+    function findPlayerConfig(id) {
+        const players = window.radioPlayer.players || [];
+        const p = players.find(item => parseInt(item.id) === parseInt(id));
+        return p ? normalizeConfig({...p.config, id: p.id}) : null;
+    }
 
-})(jQuery);
+    function initTriggers() {
+        const {popupTriggers = [], stickyTriggers = []} = settings();
+
+        if (!isPro) return;
+
+        popupTriggers.forEach(({selector, player}) => {
+            if (!selector) return;
+            document.addEventListener('click', (e) => {
+                if (e.target.closest && e.target.closest(selector)) {
+                    e.preventDefault();
+                    openPopup(parseInt(player));
+                }
+            });
+        });
+
+        stickyTriggers.forEach(({selector, player}) => {
+            if (!selector) return;
+            document.addEventListener('click', (e) => {
+                if (!(e.target.closest && e.target.closest(selector))) return;
+                const config = findPlayerConfig(player);
+                if (!config) return;
+                e.preventDefault();
+                ensureStickyPlayer(config);
+                engine.play(config, 0);
+            });
+        });
+    }
+
+    /**
+     * Public developer API: window.RadioPlayer
+     */
+    window.RadioPlayer = {
+        version: window.radioPlayer?.version,
+        init: RadioPlayerInit,
+        play(playerId, station = 0) {
+            const config = findPlayerConfig(playerId) || (engineStore.get().playerId == playerId ? engineStore.get().player : null);
+            const el = config ? null : document.querySelector(`.radio-player[data-id="${playerId}"] .rp-play`);
+            if (config) engine.play(config, station);
+            else if (el) el.click();
+        },
+        pause: () => engine.pause(),
+        resume: () => engine.resume(),
+        toggle: () => (engine.isActiveStatus(engineStore.get().status) ? engine.pause() : engine.resume()),
+        next: () => engine.next(),
+        prev: () => engine.prev(),
+        setVolume: (v) => engine.setVolume(v),
+        mute: () => engine.toggleMute(),
+        sleep: (minutes) => engine.setSleep(minutes),
+        getState: () => ({...engineStore.get(), station: engine.station}),
+        getNowPlaying: () => nowPlayingStore.get(),
+        on(event, callback) {
+            const map = {statechange: 'radioplayer:statechange', trackchange: 'radioplayer:trackchange', pageload: 'radioplayer:pageload'};
+            const name = map[event] || event;
+            const handler = (e) => callback(e.detail);
+            window.addEventListener(name, handler);
+            return () => window.removeEventListener(name, handler);
+        },
+    };
+
+    // Back-compat global
+    window.RadioPlayerInit = RadioPlayerInit;
+
+    function boot() {
+        mountToast();
+        RadioPlayerInit(document);
+        initKeyboard();
+        initTriggers();
+        initPersistentPlayback({
+            beforeSwap: () => null,
+            onPageLoaded: () => {
+                unmountDetached();
+                RadioPlayerInit(document);
+            },
+        });
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', boot, {once: true});
+    } else {
+        boot();
+    }
+
+    // Elementor editor / popups
+    window.addEventListener('elementor/frontend/init', () => {
+        ['radio_player', 'radio_player_now_playing', 'radio_player_history', 'radio_player_schedule'].forEach(name => {
+            window.elementorFrontend?.hooks?.addAction(`frontend/element_ready/${name}.default`, ($el) => RadioPlayerInit($el && $el[0] ? $el[0] : document));
+        });
+    });
+})();

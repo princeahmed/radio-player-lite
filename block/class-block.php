@@ -10,6 +10,17 @@ class Radio_Player_Block {
 
 	public function __construct() {
 		add_action( 'init', [ $this, 'register_block' ] );
+
+		// Player styles inside the (iframed) block editor canvas.
+		add_action( 'enqueue_block_assets', [ $this, 'editor_canvas_styles' ] );
+	}
+
+	public function editor_canvas_styles() {
+		if ( ! is_admin() ) {
+			return;
+		}
+
+		wp_enqueue_style( 'radio-player-frontend', RADIO_PLAYER_ASSETS . '/css/frontend.css', [], RADIO_PLAYER_VERSION );
 	}
 
 	public function register_block() {
@@ -20,10 +31,11 @@ class Radio_Player_Block {
 
 	public function radio_player_render_block( $attributes ) {
 
-		$id        = ! empty( $attributes['id'] ) ? $attributes['id'] : '';
-		$alignment = ! empty( $attributes['align'] ) ? $attributes['align'] : 'center';
+		$id        = ! empty( $attributes['id'] ) ? absint( $attributes['id'] ) : 0;
+		$alignment = ! empty( $attributes['align'] ) ? sanitize_key( $attributes['align'] ) : 'center';
+		$alignment = in_array( $alignment, [ 'left', 'center', 'right', 'wide', 'full' ], true ) ? $alignment : 'center';
 
-		return sprintf( '<div class="align%s">%s</div>', esc_attr( $alignment ), do_shortcode( "[radio_player id=$id]" ) );
+		return sprintf( '<div class="align%s">%s</div>', esc_attr( $alignment ), do_shortcode( sprintf( '[radio_player id="%d"]', $id ) ) );
 	}
 
 	/**
@@ -40,5 +52,4 @@ class Radio_Player_Block {
 }
 
 Radio_Player_Block::instance();
-
 

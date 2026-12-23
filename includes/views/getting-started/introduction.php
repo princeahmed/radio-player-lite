@@ -117,7 +117,7 @@ $plugins = [
                      alt="<?php echo esc_attr__( 'Radio Player Quick Overview', 'radio-player' ); ?>"/>
 
                 <button class="rp-play" type="button"
-                        data-video-id="60puFspgnK8"
+                        data-video-id="jcM5ZzFOHfk"
                         aria-label="<?php echo esc_attr__( 'Play Overview Video', 'radio-player' ); ?>"
                         data-title="<?php echo esc_attr__( 'Radio Player Quick Overview', 'radio-player' ); ?>"
                 >

@@ -26,17 +26,34 @@ function radio_player_get_setting(  $key, $default = ''  ) {
 
 function radio_player_get_settings() {
     $default_settings = [
-        'httpPlayer'            => false,
-        'volume'                => 80,
-        'customPopupSize'       => false,
-        'popupWidth'            => 420,
-        'popupHeight'           => 330,
-        'excludeAll'            => false,
-        'excludePages'          => [],
-        'stickyStyle'           => 'fullwidth',
-        'excludeExceptPages'    => [],
-        'enableStats'           => false,
-        'ads_report_recipients' => get_bloginfo( 'admin_email' ),
+        'httpPlayer'               => false,
+        'volume'                   => 80,
+        'customPopupSize'          => false,
+        'popupWidth'               => 420,
+        'popupHeight'              => 330,
+        'excludeAll'               => false,
+        'excludePages'             => [],
+        'stickyStyle'              => 'fullwidth',
+        'excludeExceptPages'       => [],
+        'enableStats'              => false,
+        'ads_report_recipients'    => get_bloginfo( 'admin_email' ),
+        'metadataRefreshFrequency' => 30,
+        'metadataIgnore'           => '',
+        'deleteDataOnUninstall'    => false,
+        'artworkLookup'            => true,
+        'historyRetention'         => 90,
+        'historyCollector'         => false,
+        'keyboardShortcuts'        => true,
+        'announceTracks'           => false,
+        'autoReconnect'            => true,
+        'persistentPlayback'       => false,
+        'persistentExclude'        => '',
+        'stickyLayout'             => 'player',
+        'autoplayTarget'           => 'player',
+        'autoplayPlayer'           => 0,
+        'proxyMode'                => 'auto',
+        'proxyMaxListeners'        => 10,
+        'proxyWebServer'           => false,
     ];
     $saved_settings = get_option( 'radio_player_settings', [] );
     $settings = array_merge( $default_settings, $saved_settings );
@@ -88,11 +105,17 @@ function radio_player_get_stations(  $player_id, $station_index = false  ) {
 }
 
 function radio_player_sanitize_array(  $array  ) {
+    if ( !is_array( $array ) ) {
+        return [];
+    }
     foreach ( $array as $key => &$value ) {
         if ( is_array( $value ) ) {
             $value = radio_player_sanitize_array( $value );
+        } elseif ( is_bool( $value ) || is_int( $value ) || is_float( $value ) || null === $value ) {
+            // Real booleans and numbers from JSON stay as they are (wp_kses_post would turn false into '').
+            continue;
         } else {
-            if ( in_array( $value, ['true', 'false'] ) ) {
+            if ( in_array( $value, ['true', 'false'], true ) ) {
                 $value = filter_var( $value, FILTER_VALIDATE_BOOLEAN );
             } elseif ( is_numeric( $value ) ) {
                 if ( strpos( $value, '.' ) !== false ) {
@@ -103,6 +126,9 @@ function radio_player_sanitize_array(  $array  ) {
                     // Keep large integers or non-integer values as string
                     $value = $value;
                 }
+            } elseif ( is_string( $value ) && preg_match( '#^https?://\\S+$#i', trim( $value ) ) ) {
+                // Links keep their "&" (wp_kses_post would turn it into "&amp;" and break streams with several parameters).
+                $value = esc_url_raw( trim( $value ) );
             } else {
                 $value = wp_kses_post( $value );
             }
@@ -135,4 +161,51 @@ function radio_players_format_duration(  $seconds  ) {
         STR_PAD_LEFT
     );
     return "{$h}:{$m}:{$s}";
+}
+
+/**
+ * Autoplay moved from each player to Settings › Playback (3.0).
+ * Runs once: if any player had autoplay on, turn the site setting on for the
+ * most recently edited one.
+ */
+function radio_player_migrate_autoplay() {
+    $settings = (array) get_option( 'radio_player_settings', [] );
+    if ( array_key_exists( 'autoplay', $settings ) ) {
+        return;
+    }
+    $players = (array) radio_player_get_players();
+    $chosen = null;
+    foreach ( $players as $player ) {
+        if ( empty( $player['config'] ) || !is_array( $player['config'] ) || empty( $player['config']['autoplay'] ) ) {
+            continue;
+        }
+        $time = ( strtotime( $player['updated_at'] ?? $player['created_at'] ?? '' ) ?: 0 );
+        if ( !$chosen || $time >= $chosen['time'] ) {
+            $chosen = [
+                'id'   => intval( $player['id'] ),
+                'time' => $time,
+            ];
+        }
+    }
+    $settings['autoplay'] = !empty( $chosen );
+    $settings['autoplayTarget'] = 'player';
+    $settings['autoplayPlayer'] = ( $chosen ? $chosen['id'] : 0 );
+    update_option( 'radio_player_settings', $settings );
+}
+
+add_action( 'admin_init', 'radio_player_migrate_autoplay' );
+/**
+ * How long the server keeps a station's now-playing data.
+ *
+ * Half the "Check for new songs" interval (at least 5 seconds), so a new song
+ * shows within about one and a half intervals while each stream is still asked
+ * at most twice per interval, however many people are listening.
+ * "Once" keeps it a minute.
+ *
+ * @return int Seconds.
+ */
+function radio_player_metadata_cache_ttl() {
+    $frequency = radio_player_get_setting( 'metadataRefreshFrequency', 30 );
+    $ttl = ( is_numeric( $frequency ) ? (int) ceil( (int) $frequency / 2 ) : 60 );
+    return (int) apply_filters( 'radio_player/metadata_cache_ttl', max( 5, min( 300, $ttl ) ) );
 }

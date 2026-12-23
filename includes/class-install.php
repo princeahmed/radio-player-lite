@@ -42,7 +42,7 @@ class Radio_Player_Install {
 		flush_rewrite_rules();
 	}
 
-	private static function create_tables() {
+	public static function create_tables() {
 		global $wpdb;
 		$wpdb->hide_errors();
 
@@ -91,6 +91,19 @@ class Radio_Player_Install {
 		foreach ( $tables as $table ) {
 			dbDelta( $table );
 		}
+
+		// 3.0.0: track history table (no IF NOT EXISTS so dbDelta can upgrade it later).
+		if ( ! class_exists( 'Radio_Player_Track_History' ) ) {
+			require_once RADIO_PLAYER_INCLUDES . '/class-track-history.php';
+		}
+		dbDelta( Radio_Player_Track_History::table_sql( $charset_collate ) );
+
+		// 3.0.0: stable station ids on statistics rows.
+		$stats = $wpdb->prefix . 'radio_player_statistics';
+		$column = $wpdb->get_var( $wpdb->prepare( "SHOW COLUMNS FROM $stats LIKE %s", 'station_uid' ) );
+		if ( ! $column ) {
+			$wpdb->query( "ALTER TABLE $stats ADD COLUMN station_uid VARCHAR(32) NOT NULL DEFAULT '' AFTER station, ADD INDEX station_uid_idx (station_uid)" );
+		}
 	}
 
 	/**
@@ -113,8 +126,6 @@ class Radio_Player_Install {
 
 			update_option( 'radio_player_install_time', date( $date_format . ' ' . $time_format ) );
 		}
-
-		set_transient( 'radio_player_rating_notice_interval', 'off', 10 * DAY_IN_SECONDS );
 
 	}
 
